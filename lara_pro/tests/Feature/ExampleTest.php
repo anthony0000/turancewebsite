@@ -5,9 +5,9 @@ it('returns a successful response', function () {
 
     $response
         ->assertStatus(200)
-        ->assertSee('Excellence<br>Delivered', false)
+        ->assertSee('aria-label="Excellence, delivered."', false)
         ->assertSee('Start your project')
-        ->assertSee('turance-editorial-hero-clean.png', false)
+        ->assertSee('data-silk', false)
         ->assertDontSee('Web Authority Sharper')
         ->assertDontSee('home-luxury');
 });
@@ -16,7 +16,7 @@ it('shows attributed client testimonials on the home page', function () {
     $this->get('/')
         ->assertOk()
         ->assertSee('id="testimonials"', false)
-        ->assertSee('Words that<br><em>matter.</em>', false)
+        ->assertSee('In their words')
         ->assertSee('Oluwafemi Oluwole')
         ->assertSee('Oracode Limited')
         ->assertSee('Joy Ugoyah')

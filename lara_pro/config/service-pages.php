@@ -2,12 +2,14 @@
 
 return [
     'web' => [
+        'accent' => '#4a5fe6',
         'name' => 'Web Development',
         'eyebrow' => 'Web experiences',
         'title' => 'Websites engineered to earn attention and turn it into action.',
         'lead' => 'We design and build distinctive, fast and conversion-focused websites for organisations that need their digital presence to carry real commercial weight.',
-        'image' => 'assets/img/service/service-inner-hero-thumb.jpg',
-        'image_alt' => 'Premium website design interface',
+        'image' => 'assets/img/project/3hjobs-live.webp',
+        'image_alt' => '3Hjobs website, designed and built by Turance',
+        'screenshot' => 'assets/img/project/3hjobs-mobile.webp',
         'engagement' => '8–16 weeks',
         'fit' => 'Growth-minded teams',
         'hero_word' => 'Digital',
@@ -45,6 +47,7 @@ return [
         ],
     ],
     'mobile' => [
+        'accent' => '#2f8f9d',
         'name' => 'Mobile Development',
         'eyebrow' => 'Mobile products',
         'title' => 'Mobile experiences people understand from the first tap.',
@@ -88,12 +91,14 @@ return [
         ],
     ],
     'saas' => [
+        'accent' => '#b0567a',
         'name' => 'SaaS Development',
         'eyebrow' => 'Scalable platforms',
         'title' => 'SaaS products that make complicated work feel controlled.',
         'lead' => 'We shape and build digital platforms around real workflows—bringing product strategy, interface clarity and scalable engineering into one coherent system.',
-        'image' => 'assets/img/service/service-single4.jpg',
-        'image_alt' => 'SaaS platform dashboard experience',
+        'image' => 'assets/img/project/tailorsmind-live.webp',
+        'image_alt' => 'TailorsMind platform, designed and built by Turance',
+        'screenshot' => 'assets/img/project/tailorsmind-mobile.webp',
         'engagement' => '12–28 weeks',
         'fit' => 'Founders and operators',
         'hero_word' => 'Systems',
@@ -131,6 +136,7 @@ return [
         ],
     ],
     'branding' => [
+        'accent' => '#d08a3c',
         'name' => 'Branding & Identity',
         'eyebrow' => 'Brand systems',
         'title' => 'Make your brand unmistakable.',

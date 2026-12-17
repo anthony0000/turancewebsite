@@ -1,24 +1,30 @@
 @extends('layouts.master')
 @section('minimal_page', 'true')
+@section('body_class', 'tn-page')
+@section('theme_color', '#07070a')
 @section('seo_description', 'Turance Technologies designs and builds thoughtful websites, digital products, mobile applications and software for ambitious teams.')
 @push('styles')
-<link rel="preload" as="font" type="font/ttf" crossorigin href="{{ asset('/assets/fonts/Urbanist-Regular.ttf') }}">
-<link rel="preload" as="image" media="(min-width: 651px)" href="{{ asset('/assets/img/hero/turance-editorial-hero-clean.png') }}" fetchpriority="high">
-<link rel="preload" as="image" media="(max-width: 650px)" href="{{ asset('/assets/img/hero/turance-editorial-ribbon.png') }}" fetchpriority="high">
-<link rel="stylesheet" href="{{ asset('/assets/css/editorial-home.css') }}?v=3.9">
+<x-obsidian.head :intro="true" />
 @endpush
 @push('scripts')
-<script src="{{ asset('/assets/js/editorial-home.js') }}?v=2.0" defer></script>
+<script src="{{ asset('/assets/js/obsidian.js') }}?v=1.0" defer></script>
 @endpush
 @section('content')
 @php
-    $projects = array_values(config('portfolio.projects'));
+    $projects = config('portfolio.projects');
+    $work = [
+        [...$projects['tailorsmind'], 'accent' => '#b0567a', 'mobile' => 'assets/img/project/tailorsmind-mobile.webp'],
+        [...$projects['3hjobs'], 'accent' => '#4a5fe6', 'mobile' => 'assets/img/project/3hjobs-mobile.webp'],
+        ['name' => '36 Plus One', 'category' => 'Live website', 'description' => 'A live web presence designed and built by Turance.', 'url' => 'https://www.36plusone.org/', 'accent' => '#d08a3c'],
+        ['name' => 'KiddoVista', 'category' => 'UK website', 'description' => 'A live UK site designed and built by Turance.', 'url' => 'https://kiddovista.co.uk/', 'accent' => '#9a4fc4', 'logo' => 'assets/img/partners/kiddovista.png'],
+        ['name' => 'IHcPro Store', 'category' => 'E-commerce', 'description' => 'An online store for IHcPro, live in the UK.', 'url' => 'https://shop.ihcpro.co.uk/', 'accent' => '#3aa36b', 'logo' => 'assets/img/partners/ihcpro.webp'],
+    ];
     $services = [
-        ['name' => 'Digital product design', 'detail' => 'Research / Experience / Interface', 'route' => 'service.show'],
-        ['name' => 'Websites & platforms', 'detail' => 'Digital presence / Web applications', 'route' => 'services.web'],
-        ['name' => 'Mobile applications', 'detail' => 'iOS / Android / Cross-platform', 'route' => 'services.mobile'],
-        ['name' => 'Custom software & automation', 'detail' => 'Systems / Integrations / Workflows', 'route' => 'services.saas'],
-        ['name' => 'Branding & identity', 'detail' => 'Positioning / Visual systems', 'route' => 'services.branding'],
+        ['name' => 'Digital product design', 'detail' => 'Research, experience and interface', 'route' => 'service.show'],
+        ['name' => 'Websites & platforms', 'detail' => 'Digital presence and web applications', 'route' => 'services.web'],
+        ['name' => 'Mobile applications', 'detail' => 'iOS, Android and cross-platform', 'route' => 'services.mobile'],
+        ['name' => 'Custom software & automation', 'detail' => 'Systems, integrations and workflows', 'route' => 'services.saas'],
+        ['name' => 'Branding & identity', 'detail' => 'Positioning and visual systems', 'route' => 'services.branding'],
     ];
     $steps = [
         ['name' => 'Discover', 'detail' => 'Understand the people, the challenge and the opportunity.'],
@@ -32,126 +38,157 @@
         ['quote' => 'Their design and execution turned our idea into a product customers actually use. Communication was clear every step of the way.', 'name' => 'Joy Ugoyah', 'company' => 'Stavmia Technologies'],
         ['quote' => 'Professional and responsive. The new site improved lead quality and made our listings easier to manage.', 'name' => 'Chirdan John', 'company' => 'Homafella Realty'],
     ];
-    $partners = [
-        ['name' => 'Rex Insurance', 'logo' => 'assets/img/partners/rex-insurance.svg', 'square' => false],
-        ['name' => '3Hjobs', 'logo' => 'assets/img/partners/3hjobs.png', 'square' => true],
-        ['name' => 'IHcPro', 'logo' => 'assets/img/partners/ihcpro.webp', 'square' => false],
-        ['name' => 'KiddoVista', 'logo' => 'assets/img/partners/kiddovista.png', 'square' => false],
-        ['name' => 'Million Dollars Photography', 'logo' => 'assets/img/partners/million-dollars-photography.png', 'square' => false, 'tall' => true],
+    $partnerNames = ['Rex Insurance', '3Hjobs', 'IHcPro', 'KiddoVista', 'Million Dollars Photography', 'TailorsMind', '36 Plus One'];
+    $partnerLogos = [
+        ['logo' => 'assets/img/partners/rex-insurance.svg', 'shape' => 'wide'],
+        ['logo' => 'assets/img/partners/3hjobs.png', 'shape' => 'square', 'name' => '3Hjobs'],
+        ['logo' => 'assets/img/partners/ihcpro.webp', 'shape' => 'wide'],
+        ['logo' => 'assets/img/partners/kiddovista.png', 'shape' => 'wide'],
+        ['logo' => 'assets/img/partners/million-dollars-photography.png', 'shape' => 'tall'],
     ];
+    $plans = config('pricing.plans', []);
     $anniversaryPromo = app(\App\Support\AnniversaryPromotion::class)->current();
+    $promoIsActive = $anniversaryPromo['is_active'];
+    $planPrice = fn (array $plan) => $promoIsActive ? $plan['price'] * (1 - $anniversaryPromo['discount_percent'] / 100) : $plan['price'];
+    $contactParameters = $promoIsActive ? ['promo' => $anniversaryPromo['code']] : [];
 @endphp
-<a class="ed-skip" href="#main-content">Skip to content</a>
-<div class="ed-site" id="top">
-    <header class="ed-header" data-header>
-        <a class="ed-brand" href="{{ route('home') }}" aria-label="Turance Technologies home"><img src="{{ asset('/assets/img/logo/logo.png') }}" width="694" height="178" alt="" decoding="async"></a>
-        <nav class="ed-nav" id="ed-nav" aria-label="Primary navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a class="ed-nav__mobile-contact" href="{{ route('contact.show') }}">Contact <span aria-hidden="true">↗</span></a></nav>
-        <a class="ed-header__contact" href="{{ route('contact.show') }}" data-conversion="header_contact">Contact <span aria-hidden="true">✦</span></a>
-        <button class="ed-menu" type="button" aria-label="Open navigation menu" aria-controls="tt-mobile-navigation" aria-expanded="false" data-menu-open><span></span><span></span></button>
-    </header>
-    <x-home.mobile-navigation />
+<a class="tn-skip ed-skip" href="#main-content">Skip to content</a>
+<div class="tn-home" id="top" data-site>
+    <div class="tn-loader" data-loader aria-hidden="true"><span data-loader-count>0</span><small>Excellence, delivered</small><i data-loader-bar></i></div>
+    <x-obsidian.header />
+
     <main id="main-content" tabindex="-1">
-        <section class="ed-hero" aria-labelledby="hero-title">
-            <div class="ed-hero__art" aria-hidden="true" data-hero-art><picture><source media="(max-width: 650px)" srcset="{{ asset('/assets/img/hero/turance-editorial-ribbon.png') }}"><img src="{{ asset('/assets/img/hero/turance-editorial-hero-clean.png') }}" width="1672" height="941" alt="" fetchpriority="high" decoding="sync"></picture></div>
-            <div class="ed-hero__content">
-                <h1 id="hero-title" class="ed-hero__title"><span class="ed-mask"><span>TU<span class="ed-gold">RA</span>NCE</span></span><small>TECHNOLOGIES</small></h1>
-                <p class="ed-hero__tagline">Excellence<br>Delivered</p>
-                <p class="ed-hero__descriptor">Websites · Mobile apps · Software</p>
-                <a class="ed-circle-link ed-hero__cta" href="{{ route('contact.show') }}" data-conversion="hero_project"><span class="ed-circle-link__icon" aria-hidden="true">↗</span><span>Start your project</span></a>
+        <section class="tn-hero" aria-labelledby="hero-title">
+            <canvas class="tn-hero__silk" data-silk aria-hidden="true"></canvas>
+            <div class="tn-hero__vignette" aria-hidden="true"></div>
+            <div class="tn-wrap tn-hero__content" data-hero-content>
+                <p class="tn-label">Creative technology company, Abuja</p>
+                <h1 id="hero-title" aria-label="Excellence, delivered."><span class="tn-line" data-depth="14"><span data-split>Excellence,</span></span> <span class="tn-line" data-depth="30"><span class="tn-line__gold" data-split>delivered.</span></span></h1>
+                <div class="tn-hero__row">
+                    <p>We design and build <span class="tn-visually-hidden">websites, mobile apps, custom software, SaaS platforms and brand identities</span><span class="tn-slot" aria-hidden="true"><span data-slot>websites</span></span><br>for businesses that intend to lead.</p>
+                    <a class="tn-ring" href="{{ route('contact.show') }}" data-conversion="hero_project" data-magnet>
+                        <span class="tn-visually-hidden">Start your project</span>
+                        <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="tn-ring-path" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text><textPath href="#tn-ring-path" textLength="458">START YOUR PROJECT ✦ START YOUR PROJECT ✦</textPath></text></svg>
+                        <span class="tn-ring__arrow" aria-hidden="true">↗</span>
+                    </a>
+                </div>
             </div>
+            <div class="tn-wrap tn-hero__meta" aria-hidden="true"><span>9.0765° N, 7.3986° E</span><span class="tn-hero__clock" data-clock>Abuja</span><span class="tn-hero__cue">Scroll to explore</span></div>
         </section>
-        @if ($anniversaryPromo['is_active'])
-        <aside class="ed-promo tt-hero__anniversary tt-reveal" aria-label="Current anniversary offer"><span>{{ $anniversaryPromo['years'] }} years of Turance · {{ $anniversaryPromo['discount_percent'] + 0 }}% anniversary offer</span><a href="{{ route('contact.show', ['promo' => $anniversaryPromo['code']]) }}" data-conversion="anniversary_offer">Explore the offer <span aria-hidden="true">↗</span></a></aside>
+
+        @if ($promoIsActive)
+        <aside class="tn-promo" aria-label="Current anniversary offer"><span>{{ $anniversaryPromo['years'] }} years of Turance · {{ $anniversaryPromo['discount_percent'] + 0 }}% anniversary offer</span><a href="{{ route('contact.show', $contactParameters) }}" data-conversion="anniversary_offer">Explore the offer <span aria-hidden="true">↗</span></a></aside>
         @endif
-        <section class="ed-section ed-intro" id="about" aria-labelledby="intro-title">
-            <div class="ed-section__top"><span>01 / Head office</span><span>Creative technology company · Abuja</span></div>
-            <div class="ed-intro__grid"><h2 id="intro-title" class="ed-display" data-reveal>Everything<br><em>considered.</em></h2><p data-reveal>We turn complex challenges into beautifully simple digital experiences. Thoughtful in design. Precise in execution.</p></div>
-            <div class="ed-section__bottom"><span>Strategy / Design / Technology</span><a href="#work">Scroll to explore <span aria-hidden="true">↓</span></a></div>
-        </section>
-        <section class="ed-section ed-work" id="work" aria-labelledby="work-title">
-            <div class="ed-section__top"><span>02 / Selected work</span><span>A small selection of what we build</span></div>
-            <div class="ed-section__heading"><h2 id="work-title" class="ed-display" data-reveal>Made to matter.</h2><p data-reveal>Thoughtful digital products, designed with care and built for real-world use.</p></div>
-            <div class="ed-work__grid">
-                @foreach ($projects as $project)
-                <a class="ed-project" href="{{ route('work.show', ['slug' => $project['slug']]) }}" aria-label="Read about {{ $project['name'] }}" data-reveal>
-                    <div class="ed-project__image"><img src="{{ asset($project['image']) }}" alt="{{ $project['image_alt'] }}" width="1440" height="1800" loading="lazy" decoding="async"><span class="ed-project__number">{{ $project['number'] }} / {{ $project['category'] }}</span><span class="ed-project__view">View project ↗</span></div>
-                    <div class="ed-project__caption"><span><strong>{{ $project['name'] }}</strong><small>{{ $project['description'] }}</small></span><span aria-hidden="true">↗</span></div>
-                </a>
-                @endforeach
-            </div>
-            <div class="ed-more-work" aria-label="More live projects" data-reveal>
-                <span>More live work</span>
-                <a href="https://www.36plusone.org/" target="_blank" rel="noopener noreferrer">36 Plus One <span aria-hidden="true">↗</span></a>
-                <a href="https://kiddovista.co.uk/" target="_blank" rel="noopener noreferrer">KiddoVista <span aria-hidden="true">↗</span></a>
-                <a href="https://shop.ihcpro.co.uk/" target="_blank" rel="noopener noreferrer">IHcPro Store <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="ed-section__bottom"><span>Every detail has a purpose.</span><a href="{{ route('contact.show') }}">Explore what we can build <span aria-hidden="true">↗</span></a></div>
-        </section>
-        <section class="ed-section ed-services" id="services" aria-labelledby="services-title">
-            <div class="ed-section__top"><span>03 / Capabilities</span><span>From first idea to finished product</span></div>
-            <div class="ed-section__heading"><h2 id="services-title" class="ed-display" data-reveal>What we<br>bring to life.</h2><p data-reveal>From the first idea to the finished product, our work brings design thinking and engineering together.</p></div>
-            <div class="ed-service-list">
-                @foreach ($services as $service)
-                <a class="ed-service" href="{{ route($service['route']) }}" data-reveal><span class="ed-service__number">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><strong>{{ $service['name'] }}</strong><small>{{ $service['detail'] }}</small><span class="ed-service__arrow" aria-hidden="true">↗</span></a>
-                @endforeach
+
+        <section class="tn-manifesto" id="about" aria-labelledby="about-title">
+            <div class="tn-manifesto__orb" aria-hidden="true"></div>
+            <div class="tn-wrap">
+                <h2 class="tn-label" id="about-title">Everything considered</h2>
+                <p class="tn-manifesto__copy" data-manifesto="beautifully simple Thoughtful Precise clarity, craft">We turn complex challenges into beautifully simple digital experiences. Thoughtful in design. Precise in execution. No clutter, no complexity for its own sake. Just clarity, craft and technology working together, so every interaction earns its place.</p>
+                <ul class="tn-facts">
+                    <li data-reveal><b class="tn-gold">{{ count($work) }}</b><span>live products in the world</span></li>
+                    <li data-reveal><b class="tn-gold">2</b><span>countries with live work, Nigeria and the UK</span></li>
+                    <li data-reveal><b class="tn-gold">2–12</b><span>weeks for a typical build</span></li>
+                    @if ($plans)
+                    <li data-reveal><b class="tn-gold">${{ number_format($planPrice($plans[0])) }}</b><span>starting price, published openly</span></li>
+                    @endif
+                </ul>
             </div>
         </section>
-        <section class="ed-section ed-process" id="approach" aria-labelledby="process-title">
-            <div class="ed-section__top"><span>04 / Our approach</span><span>Clarity from beginning to beyond launch</span></div>
-            <h2 id="process-title" class="ed-display" data-reveal>Nothing<br><em>unnecessary.</em></h2>
-            <div class="ed-process__intro" data-reveal><p>The thoughtful details<br>make all the difference.</p><p>No clutter. No complexity for its own sake. Just clarity, craft and technology working together—so every interaction earns its place.</p></div>
-            <ol class="ed-process__steps" aria-label="Our process">@foreach ($steps as $step)<li data-reveal><span>{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><strong>{{ $step['name'] }}</strong><small>{{ $step['detail'] }}</small></li>@endforeach</ol>
-        </section>
-        <section class="ed-section ed-credibility" id="perspectives" aria-labelledby="credibility-title">
-            <span id="insights" class="ed-anchor-alias" aria-hidden="true"></span>
-            <div class="ed-section__top"><span>05 / In practice</span><span>Real products, real purpose</span></div>
-            <div class="ed-credibility__grid"><h2 id="credibility-title" class="ed-display" data-reveal>Built for<br><em>real use.</em></h2><div data-reveal><p>Our work is visible in live products—from TailorsMind’s fashion workspace to 3Hjobs’ local services marketplace.</p><a href="#work">See selected work <span aria-hidden="true">↗</span></a></div></div>
-        </section>
-        <section class="ed-section ed-partners" id="partners" aria-labelledby="partners-title">
-            <div class="ed-section__top"><span>06 / Partners</span><span>People and teams we have worked with</span></div>
-            <div class="ed-section__heading"><h2 id="partners-title" class="ed-display" data-reveal>In good<br><em>company.</em></h2><p data-reveal>A selection of the brands and teams we have worked alongside.</p></div>
-            <div class="ed-partners__control-row"><span>Selected collaborators / {{ str_pad(count($partners), 2, '0', STR_PAD_LEFT) }}</span><button class="ed-partners__motion" type="button" data-partners-motion aria-pressed="false" hidden>Pause motion</button></div>
-            <div class="ed-partners__marquee">
-                <div class="ed-partners__track">
-                    @for ($copy = 0; $copy < 2; $copy++)
-                    <ul class="ed-partners__group" @if ($copy === 0) aria-label="Our partners" @else aria-hidden="true" @endif>
-                        @foreach ($partners as $partner)
-                        <li class="ed-partner">
-                            <div class="ed-partner__identity">
-                                <img class="{{ $partner['square'] ? 'ed-partner__logo--square' : '' }} {{ ($partner['tall'] ?? false) ? 'ed-partner__logo--tall' : '' }}" src="{{ asset($partner['logo']) }}" alt="{{ $partner['square'] || $copy === 1 ? '' : $partner['name'] }}" loading="{{ $copy === 0 ? 'eager' : 'lazy' }}" decoding="sync">
-                                @if ($partner['square']) <strong>{{ $partner['name'] }}</strong> @endif
+
+        <section class="tn-work" id="work" aria-labelledby="work-title" data-work>
+            <div class="tn-work__pin" data-work-pin>
+                <div class="tn-wrap tn-work__head">
+                    <div><p class="tn-label">Selected work</p><h2 id="work-title">Made to <span class="tn-gold">matter.</span></h2></div>
+                    <p>Live products, in real use. Keep scrolling to move through the work.</p>
+                </div>
+                <div class="tn-work__track" data-work-track>
+                    @foreach ($work as $project)
+                    @php($isCaseStudy = isset($project['slug']))
+                    <a class="tn-card" href="{{ $isCaseStudy ? route('work.show', ['slug' => $project['slug']]) : $project['url'] }}" @unless ($isCaseStudy) target="_blank" rel="noopener noreferrer" @endunless style="--accent:{{ $project['accent'] }}" data-work-card>
+                        <div class="tn-card__panel">
+                            <span class="tn-card__index" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                            <div class="tn-card__stage">
+                                @if ($isCaseStudy)
+                                <div class="tn-screen"><div class="tn-screen__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="{{ asset($project['image']) }}" alt="{{ $project['image_alt'] }}" width="1440" height="1800" loading="lazy" decoding="async"></div>
+                                <div class="tn-phone"><img src="{{ asset($project['mobile']) }}" alt="" width="480" height="780" loading="lazy" decoding="async"></div>
+                                @else
+                                <div class="tn-screen tn-screen--plate" aria-hidden="true"><div class="tn-screen__bar"><i></i><i></i><i></i></div><div class="tn-screen__plate">@isset($project['logo'])<img src="{{ asset($project['logo']) }}" alt="" loading="lazy" decoding="async">@else<span>{{ $project['name'] }}</span>@endisset</div></div>
+                                @endif
                             </div>
-                        </li>
-                        @endforeach
-                    </ul>
-                    @endfor
+                            <div class="tn-card__meta">
+                                <div><h3>{{ $project['name'] }}</h3><p>{{ $project['description'] }}</p></div>
+                                <span class="tn-card__tag">{{ $project['category'] }} <span aria-hidden="true">↗</span></span>
+                            </div>
+                        </div>
+                    </a>
+                    @endforeach
+                </div>
+                <div class="tn-wrap"><div class="tn-work__progress" aria-hidden="true"><i data-work-progress></i></div></div>
+            </div>
+        </section>
+
+        <section class="tn-partners" id="partners" aria-label="Clients and partners">
+            <ul class="tn-visually-hidden">@foreach ($partnerNames as $partner)<li>{{ $partner }}</li>@endforeach</ul>
+            <div class="tn-marquee" aria-hidden="true"><div class="tn-marquee__track">@for ($copy = 0; $copy < 2; $copy++)@foreach ($partnerNames as $partner)<span>{{ $partner }}</span><em>✦</em>@endforeach @endfor</div></div>
+            <div class="tn-marquee tn-marquee--logos" aria-hidden="true"><div class="tn-marquee__track">@for ($copy = 0; $copy < 4; $copy++)@foreach ($partnerLogos as $partner)<span class="tn-partner tn-partner--{{ $partner['shape'] }}"><img src="{{ asset($partner['logo']) }}" alt="" decoding="async">{{ $partner['name'] ?? '' }}</span>@endforeach @endfor</div></div>
+            <div class="tn-wrap"><button class="tn-pause" type="button" data-pause hidden>Pause motion</button></div>
+        </section>
+
+        <section class="tn-services" id="services" aria-labelledby="services-title">
+            <div class="tn-glow" aria-hidden="true"></div>
+            <div class="tn-wrap">
+                <p class="tn-label" data-reveal>What we bring to life</p>
+                <h2 id="services-title" data-reveal>From first idea<br>to <span class="tn-gold">finished product.</span></h2>
+                <div class="tn-services__list">
+                    @foreach ($services as $service)
+                    <a class="tn-service" href="{{ route($service['route']) }}" data-peek-icon="{{ $loop->index }}" data-reveal><span class="tn-service__number" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><h3>{{ $service['name'] }}</h3><span class="tn-service__detail">{{ $service['detail'] }}</span><span class="tn-service__arrow" aria-hidden="true">↗</span></a>
+                    @endforeach
                 </div>
             </div>
         </section>
-        <section class="ed-section ed-testimonials" id="testimonials" aria-labelledby="testimonials-title">
-            <div class="ed-section__top"><span>07 / Client perspectives</span><span>In their words</span></div>
-            <div class="ed-section__heading"><h2 id="testimonials-title" class="ed-display" data-reveal>Words that<br><em>matter.</em></h2><p data-reveal>What our clients say about the work, the process and the result.</p></div>
-            <div class="ed-testimonials__grid">
-                @foreach ($testimonials as $testimonial)
-                <figure class="ed-testimonial" data-reveal>
-                    <span class="ed-testimonial__index" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }} / 0{{ count($testimonials) }}</span>
-                    <blockquote><p>“{{ $testimonial['quote'] }}”</p></blockquote>
-                    <figcaption><strong>{{ $testimonial['name'] }}</strong><span>{{ $testimonial['company'] }}</span></figcaption>
-                </figure>
-                @endforeach
+
+        <section class="tn-approach" id="approach" aria-labelledby="approach-title">
+            <div class="tn-wrap tn-approach__grid">
+                <div class="tn-approach__lead">
+                    <p class="tn-label">Our approach</p>
+                    <h2 id="approach-title">Clarity from beginning to beyond launch.</h2>
+                    <div class="tn-approach__counter" aria-hidden="true"><b class="tn-gold" data-step-number>01</b><span data-step-name>{{ $steps[0]['name'] }}</span></div>
+                </div>
+                <ol class="tn-approach__steps">
+                    @foreach ($steps as $step)
+                    <li data-step><h3>{{ $step['name'] }}</h3><p>{{ $step['detail'] }}</p></li>
+                    @endforeach
+                </ol>
             </div>
         </section>
-        <section class="ed-section ed-faq" id="faq" aria-labelledby="faq-title">
-            <div class="ed-section__top"><span>Questions / Answers</span><span>Before we begin</span></div>
-            <div class="ed-faq__grid"><h2 id="faq-title" class="ed-display" data-reveal>Good to<br><em>know.</em></h2><div class="ed-faq__items" data-reveal>@foreach (config('seo.home_faqs', []) as $faq)<details><summary>{{ $faq['question'] }}<span aria-hidden="true">+</span></summary><p>{{ $faq['answer'] }}</p></details>@endforeach</div></div>
+
+        <x-obsidian.pricing id="pricing" />
+
+        <section class="tn-quotes" id="testimonials" aria-labelledby="testimonials-title" data-quotes>
+            <span id="perspectives" class="tn-anchor" aria-hidden="true"></span><span id="insights" class="tn-anchor" aria-hidden="true"></span>
+            <div class="tn-glow" aria-hidden="true"></div>
+            <div class="tn-wrap">
+                <h2 class="tn-label" id="testimonials-title">In their words</h2>
+                <span class="tn-quotes__mark tn-gold" aria-hidden="true">“</span>
+                <div class="tn-quotes__stage">
+                    @foreach ($testimonials as $testimonial)
+                    <figure data-quote>
+                        <blockquote><p>{{ $testimonial['quote'] }}</p></blockquote>
+                        <figcaption><span class="tn-quotes__initials" aria-hidden="true">{{ collect(explode(' ', $testimonial['name']))->map(fn ($part) => $part[0])->implode('') }}</span><span><strong>{{ $testimonial['name'] }}</strong>{{ $testimonial['company'] }}</span></figcaption>
+                    </figure>
+                    @endforeach
+                </div>
+                <div class="tn-quotes__nav" data-quote-nav hidden><button type="button" aria-label="Previous testimonial" data-quote-previous>←</button><span class="tn-quotes__bar" aria-hidden="true"><i data-quote-bar></i></span><button type="button" aria-label="Next testimonial" data-quote-next>→</button></div>
+            </div>
         </section>
-        <section class="ed-section ed-contact" id="contact" aria-labelledby="contact-title">
-            <div class="ed-section__top"><span>08 / The next chapter</span><span>Have a project in mind?</span></div>
-            <h2 id="contact-title" class="ed-display" data-reveal>Something<br><em>remarkable.</em></h2>
-            <div class="ed-contact__action" data-reveal><div><p>Good ideas deserve to become great experiences.<br>Tell us what you’re building.</p><div class="ed-contact__channels"><a href="mailto:{{ config('seo.email') }}">Email us</a><a href="{{ config('seo.whatsapp_url') }}" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div><a class="ed-circle-link" href="{{ route('contact.show') }}" data-conversion="final_project"><span>Start a conversation</span><span class="ed-circle-link__icon" aria-hidden="true">↗</span></a></div>
-            <aside class="ed-contact__notice" aria-label="Proposal confidentiality"><span class="ed-contact__notice-label">Proposal confidentiality</span><p>Proposal materials are confidential. Please review our <a href="{{ route('terms.show') }}#proposal-design-rights">proposal and design rights terms</a> before sharing materials.</p></aside>
-            <x-home.footer :embedded="true" />
-        </section>
+
+        <x-obsidian.faq :faqs="config('seo.home_faqs', [])" />
+
+        <x-obsidian.contact label="Have a project in mind?" title="Something" accent="remarkable." conversion="final_project"
+            copy="Good ideas deserve to become great experiences. Tell us what you are building, and we will come back with a clear scope, timeline and next step.">
+            <aside class="tn-contact__notice" aria-label="Proposal confidentiality">Proposal materials are confidential. Please review our <a href="{{ route('terms.show') }}#proposal-design-rights">proposal and design rights terms</a> before sharing materials.</aside>
+        </x-obsidian.contact>
     </main>
 </div>
 @endsection

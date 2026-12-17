@@ -216,7 +216,7 @@
     <meta name="keywords" content="{{ $keywords }}">
     <meta name="robots" content="{{ $robots }}">
     <meta name="author" content="{{ config('seo.site_name') }}">
-    <meta name="theme-color" content="#071426">
+    <meta name="theme-color" content="@yield('theme_color', '#071426')">
     <link rel="canonical" href="{{ $canonical }}">
     <link rel="alternate" hreflang="en" href="{{ $canonical }}">
     <link rel="alternate" hreflang="x-default" href="{{ $canonical }}">
@@ -264,7 +264,7 @@
     <link rel="stylesheet" href="{{ asset('/assets/css/cookie-consent.css') }}?v=1.4">
 </head>
 
-<body class="{{ $minimalPage ? 'tt-minimal-page' : 'page-wrapper wt-magic-cursor' }}">
+<body class="{{ $minimalPage ? 'tt-minimal-page' : 'page-wrapper wt-magic-cursor' }} @yield('body_class')">
     <!-- Start Content Area-->
 
     @unless ($minimalPage)

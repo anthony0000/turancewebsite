@@ -17,8 +17,8 @@ it('renders page specific seo metadata on public pages', function () {
             ->assertSee('"@type": "Service"', false)
             ->assertSee('"@type": "FAQPage"', false)
             ->assertSee('"@type": "BreadcrumbList"', false)
-            ->assertSee('tt-detail-hero', false)
-            ->assertSee('tt-header', false)
+            ->assertSee('tn-detail-hero', false)
+            ->assertSee('tn-header', false)
             ->assertSee('ed-footer', false)
             ->assertDontSee('wt-breadcrumb', false);
     }
@@ -34,7 +34,7 @@ it('presents a search focused homepage with direct conversion paths', function (
         ->assertSee('Excellence Delivered')
         ->assertSee('Start your project')
         ->assertSee('data-conversion="hero_project"', false)
-        ->assertSee('ed-contact__notice', false)
+        ->assertSee('tn-contact__notice', false)
         ->assertSee('Proposal materials are confidential.')
         ->assertSee(route('terms.show', absolute: false).'#proposal-design-rights', false)
         ->assertSee('https://wa.me/2348061209440', false)
@@ -112,6 +112,26 @@ it('links every detailed service from the home page', function () {
         ->assertDontSee('/assets/img/project/36plusone-live.webp', false);
 });
 
+it('shows the same starting prices on the home page and services overview', function () {
+    $home = $this->get('/')->assertOk()->assertSee('id="pricing"', false);
+    $services = $this->get('/service')->assertOk();
+
+    expect(config('pricing.plans'))->toHaveCount(3);
+
+    foreach (config('pricing.plans') as $plan) {
+        $home->assertSee($plan['name'])->assertSee('$'.number_format($plan['price']));
+        $services->assertSee($plan['name'])->assertSee('$'.number_format($plan['price']));
+    }
+});
+
+it('keeps every anchor that menus and redirects point to on the home page', function () {
+    $response = $this->get('/')->assertOk();
+
+    foreach (['top', 'about', 'work', 'services', 'insights', 'perspectives', 'testimonials', 'faq', 'contact'] as $anchor) {
+        $response->assertSee('id="'.$anchor.'"', false);
+    }
+});
+
 it('opens the featured project details without inventing project data', function () {
     foreach (['tailorsmind', '3hjobs'] as $slug) {
         $project = config('portfolio.projects')[$slug];
@@ -128,15 +148,15 @@ it('opens the featured project details without inventing project data', function
 it('renders the services overview with the current public design system', function () {
     $this->get('/service')
         ->assertOk()
-        ->assertSee('tt-services-overview-hero', false)
-        ->assertSee('tt-capability-deck', false)
-        ->assertSee('tt-header', false)
+        ->assertSee('tn-hero--page', false)
+        ->assertSee('tn-capability', false)
+        ->assertSee('tn-header', false)
         ->assertSee('ed-footer', false)
         ->assertSee('id="service-pricing"', false)
         ->assertSee('data-mobile-sales-bar', false)
-        ->assertSee('From $500')
-        ->assertSee('From $2,500')
-        ->assertSee('From $6,500')
+        ->assertSee('$500')
+        ->assertSee('$2,500')
+        ->assertSee('$6,500')
         ->assertSee('These are starting prices, not fixed packages.')
         ->assertDontSee('wt-header-area', false)
         ->assertDontSee('tt-service-hero', false);
@@ -191,10 +211,11 @@ it('serves one self-hosted display face across public brand typography', functio
         ->assertOk()
         ->assertSee('/assets/fonts/HelveticaNeueThin.otf', false)
         ->assertSee('/assets/css/typography.css?v=1.5', false)
-        ->assertSee('/assets/css/editorial-home.css?v=3.7', false);
+        ->assertSee('/assets/css/obsidian.css', false);
 
     $assetRoot = dirname(base_path()).DIRECTORY_SEPARATOR.'assets';
     $displayStylesheets = [
+        'css/obsidian.css',
         'css/editorial-home.css',
         'css/editorial-public.css',
         'css/public-menu.css',
