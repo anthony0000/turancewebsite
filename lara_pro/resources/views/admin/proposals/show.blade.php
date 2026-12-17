@@ -4,6 +4,7 @@
 
 @section('content')
     <style>
+@layer admin-base {
         @include('admin.proposals.partials.document-styles', ['proposal' => $proposal])
 
         .proposal-preview-shell {
@@ -16,7 +17,7 @@
         .proposal-document-stage {
             padding: 24px;
             overflow-x: auto;
-            background: #e9ecef;
+            background: #ece6d9;
         }
 
         .proposal-document-stage .proposal-document {
@@ -44,7 +45,8 @@
                 grid-template-columns: 1fr;
             }
         }
-    </style>
+    }
+</style>
 
     <section class="panel hero-banner">
         <div>

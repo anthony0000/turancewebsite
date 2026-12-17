@@ -29,7 +29,7 @@
         </div>
 
         <nav aria-label="Menu navigation">
-            <a href="{{ $homeAnchor('about') }}" data-nav-link>
+            <a href="{{ route('about.show') }}" data-nav-link>
                 <span class="tt-mobile-navigation__index" aria-hidden="true">01</span>
                 <span class="tt-mobile-navigation__link-copy">
                     <span class="tt-mobile-navigation__label">About Us</span>

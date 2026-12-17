@@ -4,6 +4,7 @@
 
 @section('content')
     <style>
+@layer admin-base {
         .staff-contract-preview-shell {
             display: grid;
             grid-template-columns: minmax(0, 1fr) 320px;
@@ -14,7 +15,7 @@
         .staff-contract-document-stage {
             padding: 24px;
             overflow-x: auto;
-            background: #e9ecef;
+            background: #ece6d9;
         }
 
         .staff-contract-document-stage .staff-contract-document {
@@ -26,9 +27,9 @@
             display: inline-flex;
             padding: 8px 12px;
             border-radius: 999px;
-            background: rgba(184, 134, 11, 0.1);
+            background: rgba(184, 137, 43, 0.1);
             color: var(--accent-soft);
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -42,7 +43,7 @@
             border-radius: 999px;
             background: rgba(47, 128, 84, 0.1);
             color: var(--success);
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 800;
             letter-spacing: 0.05em;
             text-transform: uppercase;
@@ -59,9 +60,9 @@
         .signed-document-preview {
             overflow: hidden;
             margin-top: 18px;
-            border: 1px solid rgba(25, 31, 39, 0.12);
+            border: 1px solid rgba(23, 21, 15, 0.12);
             border-radius: 14px;
-            background: #f5f6f7;
+            background: #fbf9f4;
         }
 
         .signed-document-preview iframe {
@@ -85,11 +86,14 @@
                 grid-template-columns: 1fr;
             }
         }
-    </style>
+    }
+</style>
 
     <style>
+@layer admin-base {
         @include('admin.staff-contracts.partials.document-styles')
-    </style>
+    }
+</style>
 
     <section class="panel hero-banner">
         <div>

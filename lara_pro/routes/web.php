@@ -10,14 +10,17 @@ use App\Http\Controllers\AdminProjectManagementController;
 use App\Http\Controllers\AdminProjectPaymentInvoiceController;
 use App\Http\Controllers\AdminProjectPaymentReceiptController;
 use App\Http\Controllers\AdminProposalController;
+use App\Http\Controllers\AdminSearchController;
 use App\Http\Controllers\AdminStaffContractController;
 use App\Http\Controllers\AdminSubaccountController;
 use App\Http\Controllers\AdminVisitAnalyticsController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\PublicMcpController;
 use App\Http\Controllers\ProjectManagementApiController;
 use App\Http\Middleware\EnsureLuxuryQuoteAdminAuthenticated;
 use App\Support\AdminAccess;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
 Route::get('/sitemap.xml', function () {
     $siteUrl = rtrim(config('seo.site_url'), '/');
@@ -66,7 +69,27 @@ Route::get('/llms.txt', function () {
         ->header('Content-Type', 'text/plain; charset=UTF-8');
 })->name('seo.llms');
 
-Route::view('/', 'index')->name('home');
+Route::get('/.well-known/mcp/server-card.json', [PublicMcpController::class, 'card'])->name('mcp.card');
+Route::post('/mcp', [PublicMcpController::class, 'handle'])->name('mcp.handle');
+
+Route::get('/', function (Request $request) {
+    $links = '<'.rtrim(config('seo.site_url'), '/').'/llms.txt>; rel="describedby"; type="text/plain", '
+        .'<'.rtrim(config('seo.site_url'), '/').'/home.md>; rel="alternate"; type="text/markdown"';
+
+    if ($request->accepts('text/markdown') && ! $request->accepts('text/html')) {
+        return response()->view('seo.home-markdown')
+            ->header('Content-Type', 'text/markdown; charset=UTF-8')
+            ->header('Vary', 'Accept')
+            ->header('Link', $links);
+    }
+
+    return response()->view('index')
+        ->header('Vary', 'Accept')
+        ->header('Link', $links);
+})->name('home');
+Route::get('/home.md', fn () => response()->view('seo.home-markdown')
+    ->header('Content-Type', 'text/markdown; charset=UTF-8'))->name('seo.home-markdown');
+Route::view('/about', 'about')->name('about.show');
 Route::get('/work/{slug}', function (string $slug) {
     $project = config('portfolio.projects')[$slug] ?? null;
     abort_unless($project, 404);
@@ -88,7 +111,7 @@ Route::redirect('/single-service.html', '/single/web', 301);
 Route::redirect('/index2.html', '/single/web', 301);
 Route::redirect('/index3.html', '/single/mobile', 301);
 Route::redirect('/index4.html', '/single/branding', 301);
-Route::redirect('/about.html', '/#about', 301);
+Route::redirect('/about.html', '/about', 301);
 Route::redirect('/team.html', '/#about', 301);
 Route::redirect('/team-details.html', '/#about', 301);
 Route::redirect('/testimonial.html', '/#testimonials', 301);
@@ -138,6 +161,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
             return redirect()->route($route);
         })->name('home');
         Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
+
+        Route::get('/search', AdminSearchController::class)->name('search');
 
         Route::get('/profile', [AdminProfileController::class, 'edit'])->name('profile');
         Route::put('/profile', [AdminProfileController::class, 'update'])->name('profile.update');

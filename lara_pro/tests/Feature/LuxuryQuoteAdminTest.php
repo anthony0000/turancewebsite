@@ -458,7 +458,7 @@ it('renders the admin dashboard with aggregated activity data', function () {
         ->get(route('admin.quotes.index'))
         ->assertOk()
         ->assertSee('Activity trend')
-        ->assertSee('Monthly value')
+        ->assertSee('Commercial value')
         ->assertSee('data-rich-editor', false)
         ->assertSee('data-rich-command="bold"', false)
         ->assertSee('data-exchange-rate', false)

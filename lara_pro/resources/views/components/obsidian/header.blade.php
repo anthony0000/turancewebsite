@@ -5,6 +5,7 @@
     $home = $isHome ? '' : route('home');
     $links = [
         ['label' => 'Work', 'href' => $home.'#work', 'current' => false],
+        ['label' => 'About', 'href' => route('about.show'), 'current' => request()->routeIs('about.show')],
         ['label' => 'Services', 'href' => $isHome ? '#services' : route('service.show'), 'current' => $isServices],
         ['label' => 'Approach', 'href' => $home.'#approach', 'current' => false],
         ['label' => 'Pricing', 'href' => $isHome ? '#pricing' : (request()->routeIs('service.show') ? '' : route('service.show')).'#service-pricing', 'current' => false],

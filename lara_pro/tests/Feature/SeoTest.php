@@ -47,7 +47,7 @@ it('presents a search focused homepage with direct conversion paths', function (
 it('prefills a valid service topic on the quote form', function () {
     $this->get('/contact?service=saas')
         ->assertOk()
-        ->assertSee('<option value="SaaS Platform Development" selected>', false)
+        ->assertSee('value="SaaS Platform Development" required checked>', false)
         ->assertSee('<link rel="canonical" href="https://turancetechnologies.com/contact">', false);
 });
 
@@ -80,7 +80,7 @@ it('keeps legacy duplicate urls out of the index', function () {
     $this->get('/index.html')->assertRedirect('/');
     $this->get('/contact.html')->assertRedirect('/contact');
     $this->get('/index4.html')->assertRedirect('/single/branding');
-    $this->get('/about.html')->assertRedirect('/#about');
+    $this->get('/about.html')->assertRedirect('/about');
     $this->get('/pricing.html')->assertRedirect('/service#service-pricing');
     $this->get('/portfolio.html')->assertRedirect('/#work');
     $this->get('/faq.html')->assertRedirect('/#faq');

@@ -10,8 +10,8 @@
         role="img" aria-label="Daily visits, invoices and leads over the last {{ $chartPeriodDays }} days">
         <defs>
             <linearGradient id="chart-fill-visits" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#111111" stop-opacity="0.14" />
-                <stop offset="100%" stop-color="#111111" stop-opacity="0" />
+                <stop offset="0%" stop-color="#B8892B" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="#B8892B" stop-opacity="0" />
             </linearGradient>
         </defs>
 

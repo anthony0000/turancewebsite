@@ -7,7 +7,7 @@
 <x-obsidian.head :intro="true" />
 @endpush
 @push('scripts')
-<script src="{{ asset('/assets/js/obsidian.js') }}?v=1.0" defer></script>
+<script src="{{ asset('/assets/js/obsidian.js') }}?v=1.1" defer></script>
 @endpush
 @section('content')
 @php

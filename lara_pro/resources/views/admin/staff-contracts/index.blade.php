@@ -4,6 +4,7 @@
 
 @section('content')
     <style>
+@layer admin-base {
         .contract-status {
             display: inline-flex;
             align-items: center;
@@ -12,9 +13,9 @@
             padding: 5px 11px 5px 9px;
             border-radius: 999px;
             border: 1px solid transparent;
-            background: rgba(184, 134, 11, 0.1);
+            background: rgba(184, 137, 43, 0.1);
             color: var(--muted-strong, var(--muted));
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.06em;
             line-height: 1;
@@ -29,14 +30,14 @@
             flex: 0 0 auto;
             border-radius: 999px;
             background: var(--accent);
-            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.12);
+            box-shadow: 0 0 0 3px rgba(184, 137, 43, 0.12);
         }
 
         .quote-table td .contract-status {
             display: inline-flex;
             margin-top: 0;
             color: var(--muted-strong, var(--muted));
-            font-size: 10px;
+            font-size: 12px;
         }
 
         .quote-table td .contract-status > span {
@@ -72,32 +73,32 @@
 
         .contract-status--pending_signature,
         .quote-table td .contract-status--pending_signature {
-            border-color: rgba(184, 134, 11, 0.22);
-            background: #fff6df;
-            color: #86630d;
+            border-color: rgba(184, 137, 43, 0.22);
+            background: #faf6ec;
+            color: #8a6414;
         }
 
         .contract-status--pending_signature::before {
-            background: #d09a1e;
+            background: #b8892b;
             box-shadow: 0 0 0 3px rgba(208, 154, 30, 0.14);
         }
 
         .contract-status--draft,
         .quote-table td .contract-status--draft {
-            border-color: #e1e5e9;
-            background: #f4f5f6;
-            color: #68717b;
+            border-color: #ece6d9;
+            background: #fbf9f4;
+            color: #6f6757;
         }
 
         .contract-status--draft::before {
-            background: #98a1ab;
+            background: #6f6757;
             box-shadow: 0 0 0 3px rgba(152, 161, 171, 0.14);
         }
 
         .contract-status--completed,
         .quote-table td .contract-status--completed {
             border-color: rgba(91, 107, 166, 0.2);
-            background: #eef1fb;
+            background: #f1ece2;
             color: #5669a1;
         }
 
@@ -157,12 +158,12 @@
 
         .staff-contract-month-chart .month-bar strong {
             color: var(--text);
-            font-size: 11px;
+            font-size: 13px;
         }
 
         .staff-contract-month-chart .month-bar > span {
             color: var(--muted);
-            font-size: 11px;
+            font-size: 13px;
         }
 
         .staff-contract-currency-list {
@@ -171,19 +172,19 @@
         }
 
         .staff-contract-currency-list .bar-row {
-            background: rgba(184, 134, 11, 0.035);
+            background: rgba(184, 137, 43, 0.035);
         }
 
         .staff-contract-currency-value {
             color: var(--text);
-            font-size: 13px;
+            font-size: 14px;
             white-space: nowrap;
         }
 
         .staff-contract-chart-note {
             margin: 14px 0 0;
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
             line-height: 1.6;
         }
 
@@ -209,7 +210,8 @@
                 width: 26px;
             }
         }
-    </style>
+    }
+</style>
 
     <section class="panel hero-banner">
         <div>

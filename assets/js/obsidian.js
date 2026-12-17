@@ -395,7 +395,7 @@
       lastY = y;
     }
     if (!still && heroContent && y < viewport * 1.1) {
-      heroContent.style.transform = `translateY(${y * 0.35}px)`;
+      heroContent.style.transform = `translateY(${y * -0.12}px)`;
       heroContent.style.opacity = clamp(1 - y / (viewport * 0.75));
       heroCanvas.style.transform = `scale(${1 + (y / viewport) * 0.18})`;
     }

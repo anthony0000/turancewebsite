@@ -131,6 +131,11 @@ it('builds an editable payment invoice from project completion and calculates to
         ->assertSee($invoice->invoice_number);
 
     $this->withSession(projectPaymentSession($admin))
+        ->get(route('admin.project-payments.edit', $invoice))
+        ->assertOk()
+        ->assertSee($invoice->invoice_number);
+
+    $this->withSession(projectPaymentSession($admin))
         ->put(route('admin.project-payments.update', $invoice), projectPaymentPayload($project, [
             'completion_percentage' => '50',
             'payment_description' => '50% Project Payment',

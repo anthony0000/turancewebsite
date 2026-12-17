@@ -268,7 +268,7 @@ class AdminProjectPaymentInvoiceController extends Controller
             ->where(function (Builder $projects) use ($includeProjectId): void {
                 $projects->whereNotIn('status', ['archived', 'cancelled']);
                 if ($includeProjectId) {
-                    $projects->orWhereKey($includeProjectId);
+                    $projects->orWhere('id', $includeProjectId);
                 }
             })
             ->latest('updated_at')

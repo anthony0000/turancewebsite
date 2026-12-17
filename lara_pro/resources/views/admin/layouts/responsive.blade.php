@@ -78,7 +78,7 @@ body.is-admin .admin-mobile-nav-close { display: none; }
     body.is-admin .pm-backlog-cell:not(.pm-backlog-cell--task)::before {
         content: attr(data-label);
         color: var(--muted);
-        font-size: 11px;
+        font-size: 13px;
     }
 }
 

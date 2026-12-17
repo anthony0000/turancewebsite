@@ -20,6 +20,8 @@ return [
     'email' => 'hello@turancetechnologies.com',
     'phone' => '+2348061209440',
     'whatsapp_url' => 'https://wa.me/2348061209440',
+    'same_as' => array_values(array_filter(array_map('trim', explode(',', env('SEO_SAME_AS', ''))),
+        fn (string $url) => filter_var($url, FILTER_VALIDATE_URL) && str_starts_with($url, 'https://'))),
     'address' => [
         'street' => 'No 3 Ademola Adetokunbo Crescent',
         'city' => 'Abuja',
@@ -52,6 +54,15 @@ return [
             'changefreq' => 'weekly',
             'view' => 'index',
             'breadcrumb' => 'Home',
+        ],
+        'about.show' => [
+            'title' => 'About Turance Technologies | Creative Technology Company',
+            'description' => 'Meet Turance Technologies, a creative technology company in Abuja combining strategy, design and engineering to build useful digital experiences.',
+            'route' => 'about.show',
+            'priority' => '0.7',
+            'changefreq' => 'monthly',
+            'view' => 'about',
+            'breadcrumb' => 'About',
         ],
         'service.show' => [
             'title' => 'Web, App, SaaS & Branding Services | Turance',

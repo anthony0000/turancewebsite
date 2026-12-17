@@ -37,6 +37,7 @@
 
 @section('content')
     <style>
+@layer admin-base {
         @include('admin.letters.partials.document-styles')
 
         .letter-generator {
@@ -70,7 +71,7 @@
 
         .letter-editor .section-copy {
             margin-top: 5px;
-            font-size: 13px;
+            font-size: 14px;
         }
 
         .letter-editor textarea {
@@ -81,7 +82,7 @@
         .letter-rich-editor {
             min-height: 225px;
             padding: 14px;
-            border: 1px solid var(--border, #d8dce0);
+            border: 1px solid var(--border, #ece6d9);
             border-radius: 10px;
             background: #fff;
             line-height: 1.6;
@@ -91,7 +92,7 @@
 
         .letter-rich-editor:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.12);
+            box-shadow: 0 0 0 3px rgba(184, 137, 43, 0.12);
         }
 
         .letter-rich-editor:empty::before {
@@ -112,13 +113,13 @@
         .letter-toolbar button {
             min-width: 36px;
             padding: 6px 10px;
-            border: 1px solid var(--border, #d8dce0);
+            border: 1px solid var(--border, #ece6d9);
             border-radius: 7px;
             background: #fff;
             cursor: pointer;
         }
 
-        .letter-toolbar button:hover { background: rgba(184, 134, 11, 0.1); }
+        .letter-toolbar button:hover { background: rgba(184, 137, 43, 0.1); }
 
         .letter-drafts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
         .letter-drafts a { color: var(--accent-soft); }
@@ -129,7 +130,7 @@
         .letter-editor .form-help {
             margin: -7px 0 0;
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
             line-height: 1.55;
         }
 
@@ -156,17 +157,17 @@
         .letter-preview-head p {
             margin: 4px 0 0;
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
         }
 
         .letter-preview-badge {
             flex: 0 0 auto;
             padding: 7px 9px;
-            border: 1px solid rgba(184, 134, 11, 0.25);
+            border: 1px solid rgba(184, 137, 43, 0.25);
             border-radius: 999px;
             color: var(--accent-soft);
-            background: rgba(184, 134, 11, 0.08);
-            font-size: 10px;
+            background: rgba(184, 137, 43, 0.08);
+            font-size: 12px;
             font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -175,11 +176,11 @@
         .letter-preview-stage {
             overflow: auto;
             padding: 24px;
-            border: 1px solid rgba(184, 134, 11, 0.13);
+            border: 1px solid rgba(184, 137, 43, 0.13);
             border-radius: 16px;
             background:
                 linear-gradient(135deg, rgba(255, 255, 255, 0.76), rgba(246, 238, 220, 0.8)),
-                #f5efe3;
+                #faf6ec;
         }
 
         .letter-preview-sheet {
@@ -261,7 +262,7 @@
             max-width: 255px;
             margin: 0;
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
             line-height: 1.5;
         }
 
@@ -307,9 +308,9 @@
 
         /* Letter studio: a focused workspace with document-first hierarchy. */
         body.is-admin .letter-generator {
-            --studio-ink: #18232d;
-            --studio-muted: #687583;
-            --studio-gold: #bc850c;
+            --studio-ink: #17150f;
+            --studio-muted: #6f6757;
+            --studio-gold: #b8892b;
             gap: 20px;
             color: var(--studio-ink);
         }
@@ -321,10 +322,10 @@
             gap: 32px;
             overflow: hidden;
             padding: 34px 38px;
-            border: 1px solid #202c37;
+            border: 1px solid #17150f;
             border-radius: 18px;
-            background: radial-gradient(circle at 85% 15%, #33485a 0, transparent 38%), #17232e;
-            box-shadow: 0 20px 42px rgba(18, 31, 43, .15);
+            background: radial-gradient(circle at 85% 15%, #33485a 0, transparent 38%), #17150f;
+            box-shadow: 0 20px 42px rgba(23, 21, 15, .15);
         }
 
         .letter-hero::after {
@@ -341,7 +342,7 @@
 
         body.is-admin .letter-generator .letter-hero .eyebrow {
             margin-bottom: 14px;
-            color: #e4b84f;
+            color: #d9c08a;
         }
 
         body.is-admin .letter-generator .letter-hero h1 {
@@ -358,7 +359,7 @@
         body.is-admin .letter-generator .letter-hero .section-copy {
             max-width: 540px;
             margin-top: 15px;
-            color: #c7d0d8;
+            color: #d9cfbc;
             font-size: 14px;
             line-height: 1.65;
         }
@@ -376,8 +377,8 @@
         }
 
         .letter-hero-aside .metric-label {
-            color: #e4b84f;
-            font-size: 10px;
+            color: #d9c08a;
+            font-size: 12px;
             letter-spacing: .14em;
             text-transform: uppercase;
         }
@@ -392,8 +393,8 @@
         .letter-hero-aside p {
             max-width: 260px;
             margin: 8px 0 0;
-            color: #c7d0d8;
-            font-size: 12px;
+            color: #d9cfbc;
+            font-size: 13px;
             line-height: 1.6;
         }
 
@@ -407,8 +408,8 @@
             padding: 6px 9px;
             border: 1px solid rgba(228, 184, 79, .3);
             border-radius: 4px;
-            color: #f2d387;
-            font-size: 10px;
+            color: #d9c08a;
+            font-size: 12px;
             font-weight: 700;
         }
 
@@ -418,14 +419,14 @@
             justify-content: space-between;
             gap: 16px;
             padding: 16px 19px;
-            border: 1px solid #e6e9eb;
+            border: 1px solid #ece6d9;
             border-radius: 10px;
             background: #fff;
         }
 
         .letter-drafts-title { display: grid; gap: 3px; }
         .letter-drafts-title strong { font-size: 14px; }
-        .letter-drafts-title span { color: var(--studio-muted); font-size: 12px; }
+        .letter-drafts-title span { color: var(--studio-muted); font-size: 13px; }
         .letter-drafts-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 
         body.is-admin .letter-drafts .letter-new-link {
@@ -433,15 +434,15 @@
             align-items: center;
             min-height: 38px;
             padding: 0 14px;
-            border: 1px solid #d8dfe3;
+            border: 1px solid #ece6d9;
             border-radius: 6px;
             color: var(--studio-ink);
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
         }
 
-        .letter-drafts label { color: var(--studio-muted); font-size: 12px; font-weight: 700; }
-        body.is-admin .letter-drafts select { min-height: 38px; max-width: 320px; padding: 6px 10px; border: 1px solid #d8dfe3; border-radius: 6px; background: #fff; color: var(--studio-ink); font-size: 12px; }
+        .letter-drafts label { color: var(--studio-muted); font-size: 13px; font-weight: 700; }
+        body.is-admin .letter-drafts select { min-height: 38px; max-width: 320px; padding: 6px 10px; border: 1px solid #ece6d9; border-radius: 6px; background: #fff; color: var(--studio-ink); font-size: 13px; }
 
         body.is-admin .letter-workspace {
             grid-template-columns: minmax(340px, .9fr) minmax(0, 1.1fr);
@@ -450,39 +451,39 @@
 
         body.is-admin .letter-editor,
         body.is-admin .letter-preview-panel {
-            border: 1px solid #e6e9eb;
+            border: 1px solid #ece6d9;
             border-radius: 12px;
             background: #fff;
-            box-shadow: 0 10px 28px rgba(22, 34, 45, .05);
+            box-shadow: 0 10px 28px rgba(23, 21, 15, .05);
         }
 
         body.is-admin .letter-editor { gap: 0; padding: 0 24px; }
-        body.is-admin .letter-editor .form-section { gap: 17px; padding: 27px 0; border-bottom: 1px solid #e9edef; }
+        body.is-admin .letter-editor .form-section { gap: 17px; padding: 27px 0; border-bottom: 1px solid #f1ece2; }
         body.is-admin .letter-editor .form-section h2 { margin: 0; color: var(--studio-ink); font-size: 17px; font-weight: 700; letter-spacing: -.025em; }
-        body.is-admin .letter-editor .form-section .eyebrow { margin-bottom: 6px; color: #a57308; font-size: 10px; }
-        body.is-admin .letter-editor .section-copy { margin: 5px 0 0; color: var(--studio-muted); font-size: 12px; line-height: 1.55; }
+        body.is-admin .letter-editor .form-section .eyebrow { margin-bottom: 6px; color: #b8892b; font-size: 12px; }
+        body.is-admin .letter-editor .section-copy { margin: 5px 0 0; color: var(--studio-muted); font-size: 13px; line-height: 1.55; }
         body.is-admin .letter-editor .form-grid { gap: 15px; }
         body.is-admin .letter-editor .field,
         body.is-admin .letter-editor .field-full { gap: 6px; }
-        body.is-admin .letter-editor label { color: #45535f; font-size: 11px; font-weight: 700; letter-spacing: .02em; text-transform: none; }
+        body.is-admin .letter-editor label { color: #4a4438; font-size: 13px; font-weight: 700; letter-spacing: .02em; text-transform: none; }
         body.is-admin .letter-editor input,
         body.is-admin .letter-editor select,
         body.is-admin .letter-editor textarea,
-        body.is-admin .letter-rich-editor { min-height: 42px; padding: 10px 12px; border: 1px solid #dce2e5; border-radius: 6px; background: #fff; color: var(--studio-ink); box-shadow: none; font-size: 13px; }
+        body.is-admin .letter-rich-editor { min-height: 42px; padding: 10px 12px; border: 1px solid #ece6d9; border-radius: 6px; background: #fff; color: var(--studio-ink); box-shadow: none; font-size: 14px; }
         body.is-admin .letter-editor textarea { min-height: 78px; }
         body.is-admin .letter-rich-editor { min-height: 225px; line-height: 1.65; }
-        body.is-admin .letter-rich-editor:focus { border-color: #b8860b; box-shadow: 0 0 0 3px rgba(184, 134, 11, .12); }
+        body.is-admin .letter-rich-editor:focus { border-color: #b8892b; box-shadow: 0 0 0 3px rgba(184, 137, 43, .12); }
         body.is-admin .letter-toolbar { margin: 5px 0 8px; }
-        body.is-admin .letter-toolbar button { min-width: 34px; min-height: 32px; padding: 5px 9px; border-color: #dce2e5; border-radius: 5px; color: #45535f; font-size: 12px; }
-        body.is-admin .letter-toolbar button:hover { border-color: #bc850c; color: #805a08; }
+        body.is-admin .letter-toolbar button { min-width: 34px; min-height: 32px; padding: 5px 9px; border-color: #ece6d9; border-radius: 5px; color: #4a4438; font-size: 13px; }
+        body.is-admin .letter-toolbar button:hover { border-color: #b8892b; color: #8a6414; }
 
         body.is-admin .letter-preview-panel { top: 20px; padding: 20px; }
         body.is-admin .letter-preview-head { align-items: center; margin-bottom: 16px; }
-        body.is-admin .letter-preview-head .eyebrow { margin-bottom: 4px; color: #a57308; }
+        body.is-admin .letter-preview-head .eyebrow { margin-bottom: 4px; color: #b8892b; }
         body.is-admin .letter-preview-head h2 { color: var(--studio-ink); font-size: 18px; font-weight: 700; }
-        body.is-admin .letter-preview-head p { color: var(--studio-muted); font-size: 12px; }
-        body.is-admin .letter-preview-badge { border-color: #e6d6a8; color: #805a08; background: #fff8e6; }
-        body.is-admin .letter-preview-stage { padding: 22px; border-color: #e6e9eb; border-radius: 8px; background: #edf0f2; }
+        body.is-admin .letter-preview-head p { color: var(--studio-muted); font-size: 13px; }
+        body.is-admin .letter-preview-badge { border-color: #eadfc6; color: #8a6414; background: #faf6ec; }
+        body.is-admin .letter-preview-stage { padding: 22px; border-color: #ece6d9; border-radius: 8px; background: #f1ece2; }
         .letter-preview-sheet { width: 100%; max-width: 650px; margin: 0 auto; }
         body.is-admin .letter-preview-sheet .letter-document { width: 210mm; height: 297mm; min-height: 297mm; aspect-ratio: auto; background: #fff; font-size: 11px; line-height: 1.55; transform-origin: top left; }
         body.is-admin .letter-preview-sheet .letter-content { top: 68mm; right: 20mm; bottom: 48mm; left: 20mm; padding: 0; }
@@ -503,9 +504,9 @@
         body.is-admin .letter-preview-sheet .letter-signoff { margin-top: 16px; }
         body.is-admin .letter-preview-sheet .letter-signoff p { margin-bottom: 10px; }
 
-        .letter-preview-guidance { display: flex; gap: 8px; align-items: flex-start; margin: 13px 2px 0; color: #60707d; font-size: 11px; line-height: 1.5; }
-        .letter-preview-guidance::before { content: '●'; color: #b8860b; font-size: 9px; line-height: 1.8; }
-        .letter-preview-overflow { display: none; margin: 12px 2px 0; padding: 10px 12px; border: 1px solid #e8d7a7; border-radius: 6px; background: #fffaeb; color: #684b10; font-size: 11px; line-height: 1.5; }
+        .letter-preview-guidance { display: flex; gap: 8px; align-items: flex-start; margin: 13px 2px 0; color: #6f6757; font-size: 13px; line-height: 1.5; }
+        .letter-preview-guidance::before { content: '●'; color: #b8892b; font-size: 11px; line-height: 1.8; }
+        .letter-preview-overflow { display: none; margin: 12px 2px 0; padding: 10px 12px; border: 1px solid #eadfc6; border-radius: 6px; background: #faf6ec; color: #8a6414; font-size: 13px; line-height: 1.5; }
         .letter-preview-overflow.is-visible { display: block; }
         body.is-admin .letter-actions { padding: 20px 0 24px; }
         body.is-admin .letter-actions-note { color: var(--studio-muted); }
@@ -525,7 +526,8 @@
             body.is-admin .letter-editor .form-grid { grid-template-columns: 1fr; }
             body.is-admin .letter-preview-stage { padding: 12px; }
         }
-    </style>
+    }
+</style>
 
     <div class="letter-generator">
         <section class="letter-hero">

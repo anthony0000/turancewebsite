@@ -14,12 +14,10 @@
             <section class="auth-card" aria-labelledby="login-title">
                 <div class="auth-card__inner">
                     <a class="auth-brand-lockup" href="{{ route('home') }}" aria-label="{{ config('luxury-quotes.brand.studio_name', 'Turance Technologies') }} home">
-                        <span class="admin-brand-mark">
-                            <img src="{{ asset('/assets/img/logo/favicon.png') }}" alt="" aria-hidden="true">
-                        </span>
+                        <span class="admin-brand-mark" aria-hidden="true">T</span>
                         <span class="auth-brand-copy">
                             <strong>{{ config('luxury-quotes.brand.studio_name', 'Turance Technologies') }}</strong>
-                            <span>Admin Workspace</span>
+                            <span>Admin workspace</span>
                         </span>
                     </a>
 

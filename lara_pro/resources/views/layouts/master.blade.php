@@ -26,7 +26,8 @@
         $serviceItems = collect(config('seo.service_items', []))->values();
 
         $organization = [
-            '@type' => 'ProfessionalService',
+            '@type' => 'Organization',
+            'additionalType' => 'https://schema.org/ProfessionalService',
             '@id' => $siteUrl.'/#organization',
             'name' => config('seo.site_name'),
             'url' => $siteUrl,
@@ -79,6 +80,10 @@
                     ->all(),
             ],
         ];
+
+        if (config('seo.same_as')) {
+            $organization['sameAs'] = config('seo.same_as');
+        }
 
         $schemaGraph = [
             [
@@ -220,6 +225,9 @@
     <link rel="canonical" href="{{ $canonical }}">
     <link rel="alternate" hreflang="en" href="{{ $canonical }}">
     <link rel="alternate" hreflang="x-default" href="{{ $canonical }}">
+    @if ($seoRouteName === 'home')
+    <link rel="alternate" type="text/markdown" href="{{ $siteUrl }}/home.md">
+    @endif
 
     <meta property="og:site_name" content="{{ config('seo.site_name') }}">
     <meta property="og:title" content="{{ $title }}">
@@ -651,6 +659,7 @@
     @stack('scripts')
     <script src="{{ asset('/assets/js/public-menu.js') }}?v=1.1" defer></script>
     <script src="{{ asset('/assets/js/cookie-consent.js') }}?v=1.0" defer></script>
+    <script src="{{ asset('/assets/js/webmcp.js') }}?v=1.0" defer></script>
 </body>
 
 </html>

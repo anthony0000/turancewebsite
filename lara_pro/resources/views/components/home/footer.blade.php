@@ -8,6 +8,7 @@
     </div>
     <div class="ed-footer__right">
         <nav aria-label="Footer navigation">
+            <a href="{{ route('about.show') }}">About</a>
             <a href="{{ $homeAnchor('work') }}">Work</a>
             <a href="{{ $homeAnchor('services') }}">Services</a>
             <a href="{{ route('contact.show') }}">Contact</a>

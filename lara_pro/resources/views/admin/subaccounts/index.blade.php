@@ -4,14 +4,15 @@
 
 @section('content')
     <style>
+@layer admin-base {
         .access-chip {
             display: inline-flex;
             align-items: center;
             padding: 6px 10px;
             border-radius: 999px;
-            background: rgba(184, 134, 11, 0.1);
+            background: rgba(184, 137, 43, 0.1);
             color: var(--accent-soft);
-            font-size: 11px;
+            font-size: 13px;
             font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -34,9 +35,10 @@
             border-radius: 999px;
             background: rgba(47, 128, 84, 0.1);
             color: var(--success);
-            font-size: 11px;
+            font-size: 13px;
         }
-    </style>
+    }
+</style>
 
     <section class="panel hero-banner">
         <div>

@@ -7,7 +7,7 @@
 
 @push('styles')
     <x-obsidian.head />
-    <link rel="stylesheet" href="{{ asset('/assets/css/obsidian-pages.css') }}?v=1.0">
+    <link rel="stylesheet" href="{{ asset('/assets/css/obsidian-pages.css') }}?v=1.1">
 @endpush
 
 @section('content')
@@ -20,31 +20,31 @@
     <x-obsidian.header />
 
     <main id="main-content" tabindex="-1">
-        <section class="tn-enquiry" id="contact" aria-labelledby="contact-page-title">
-            <span class="tn-anchor" id="contact-form" aria-hidden="true"></span>
-            <canvas class="tn-enquiry__silk" data-aurora aria-hidden="true"></canvas>
-            <div class="tn-wrap tn-enquiry__grid">
-                <div class="tn-enquiry__intro">
-                    <p class="tn-label" data-reveal>Start a conversation</p>
-                    <h1 id="contact-page-title" data-reveal>Get a clear <span class="tn-gold">project estimate.</span></h1>
-                    <p class="tn-enquiry__lead" data-reveal>Tell us what you need to build or improve. We will review the opportunity and recommend a practical scope, timeline and next step.</p>
+        <section class="tn-hero tn-hero--page tn-hero--contact" id="contact" aria-labelledby="contact-page-title">
+            <canvas class="tn-hero__silk" data-silk aria-hidden="true"></canvas>
+            <div class="tn-hero__vignette" aria-hidden="true"></div>
+            <div class="tn-wrap tn-hero__content" data-hero-content>
+                <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="{{ route('home') }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
+                <h1 id="contact-page-title" data-reveal>Get a clear <span class="tn-gold">project estimate.</span></h1>
+                <div class="tn-hero__row">
+                    <p>Tell us what you need to build or improve. We will review the opportunity and recommend a practical scope, timeline and next step.</p>
+                </div>
+            </div>
+            <dl class="tn-wrap tn-hero__meta">
+                <div><dt>Email</dt><dd><a href="mailto:{{ config('seo.email') }}">{{ config('seo.email') }}</a></dd></div>
+                <div><dt>WhatsApp</dt><dd><a href="{{ config('seo.whatsapp_url') }}" target="_blank" rel="noopener noreferrer">{{ preg_replace('/^(\+234)(\d{3})(\d{3})(\d{4})$/', '$1 $2 $3 $4', config('seo.phone')) }}</a></dd></div>
+                <div><dt>Head office</dt><dd>{{ config('seo.address.city') }}, {{ config('seo.address.region') }}, Nigeria</dd></div>
+            </dl>
+        </section>
 
+        <section class="tn-enquiry" id="contact-form" aria-label="Project enquiry">
+            <div class="tn-wrap">
                     @if ($promoClaimed)
                         <div class="tn-enquiry__promo" role="status">
                             <strong>{{ $anniversaryPromo['discount_percent'] }}% anniversary discount applied.</strong>
                             <span>We will include the {{ $anniversaryPromo['years'] }}-year offer in your estimate.</span>
                         </div>
                     @endif
-
-                    <dl class="tn-enquiry__details" data-reveal>
-                        <div><dt>Email</dt><dd><a href="mailto:{{ config('seo.email') }}">{{ config('seo.email') }}</a></dd></div>
-                        <div><dt>WhatsApp</dt><dd><a href="{{ config('seo.whatsapp_url') }}" target="_blank" rel="noopener noreferrer">{{ preg_replace('/^(\+234)(\d{3})(\d{3})(\d{4})$/', '$1 $2 $3 $4', config('seo.phone')) }}</a></dd></div>
-                        <div><dt>Head office</dt><dd>{{ config('seo.address.city') }}, {{ config('seo.address.region') }}, Nigeria</dd></div>
-                    </dl>
-                </div>
-
-                <div class="tn-form" data-reveal>
-                    <h2>Tell us what you need.</h2>
 
                     @if ($errors->any())
                         <div class="tn-alert tn-alert--error" role="alert" tabindex="-1" data-form-alert>
@@ -69,7 +69,7 @@
                         </div>
                     @endif
 
-                    <form id="project-enquiry-form" action="{{ route('contact.store') }}" method="post"
+                    <form class="tn-form" id="project-enquiry-form" action="{{ route('contact.store') }}" method="post"
                         data-turnstile-required="{{ $turnstileRequired ? 'true' : 'false' }}">
                         @csrf
                         <input type="hidden" name="contact_context" value="{{ $contactContext }}">
@@ -79,6 +79,9 @@
                                 tabindex="-1" autocomplete="off">
                         </div>
 
+                        <div class="tn-form__group" role="group" aria-labelledby="form-about">
+                            <div class="tn-form__lead"><h2 id="form-about">About you</h2></div>
+                            <div class="tn-form__fields">
                         <div class="tn-form__row">
                             <div class="tn-field {{ $errors->has('name') ? 'has-error' : '' }}">
                                 <label for="name">Full name</label>
@@ -97,18 +100,20 @@
                             </div>
                         </div>
 
+                            </div>
+                        </div>
+
+                        <div class="tn-form__group" role="group" aria-labelledby="form-project">
+                            <div class="tn-form__lead"><h2 id="form-project">Your project</h2></div>
+                            <div class="tn-form__fields">
                         <div class="tn-field {{ $errors->has('topic') ? 'has-error' : '' }}">
-                            <label for="topic">What would you like to discuss?</label>
-                            <span class="tn-field__select">
-                                <select id="topic" name="topic" required
-                                    @error('topic') aria-invalid="true" @enderror aria-describedby="{{ $errors->has('topic') ? 'topic-error' : '' }}">
-                                    <option value="" disabled {{ old('topic', $selectedTopic) ? '' : 'selected' }}>Select a project type</option>
-                                    @foreach ($topics as $topic)
-                                        <option value="{{ $topic }}" {{ old('topic', $selectedTopic) === $topic ? 'selected' : '' }}>{{ $topic }}</option>
-                                    @endforeach
-                                </select>
-                                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" /></svg>
-                            </span>
+                            <p class="tn-field__label" id="topic-label">What would you like to discuss?</p>
+                            <div class="tn-choices" id="topic" role="radiogroup" aria-labelledby="topic-label"
+                                @error('topic') aria-invalid="true" aria-describedby="topic-error" @enderror>
+                                @foreach ($topics as $topic)
+                                    <label><input type="radio" name="topic" value="{{ $topic }}" required @checked(old('topic', $selectedTopic) === $topic)><span>{{ $topic }}</span></label>
+                                @endforeach
+                            </div>
                             @error('topic')<small id="topic-error">{{ $message }}</small>@enderror
                         </div>
 
@@ -125,9 +130,15 @@
                             </div>
                         @endif
 
+                            </div>
+                        </div>
+
+                        <div class="tn-form__group" role="group" aria-labelledby="form-challenge">
+                            <div class="tn-form__lead"><h2 id="form-challenge">Your challenge</h2><p>Short answers are fine. They help us recommend the right scope.</p></div>
+                            <div class="tn-form__fields">
                         <div class="tn-field {{ $errors->has('biggest_challenge') ? 'has-error' : '' }}">
                             <label for="biggest_challenge">What is the single biggest challenge in your business right now?</label>
-                            <textarea name="biggest_challenge" rows="3" id="biggest_challenge"
+                            <textarea name="biggest_challenge" rows="2" id="biggest_challenge"
                                 placeholder="Tell us about the main problem you want to solve" required maxlength="5000"
                                 @error('biggest_challenge') aria-invalid="true" @enderror aria-describedby="{{ $errors->has('biggest_challenge') ? 'biggest-challenge-error' : '' }}">{{ old('biggest_challenge') }}</textarea>
                             @error('biggest_challenge')<small id="biggest-challenge-error">{{ $message }}</small>@enderror
@@ -143,7 +154,7 @@
 
                         <div class="tn-field {{ $errors->has('previous_attempts') ? 'has-error' : '' }}">
                             <label for="previous_attempts">What have you already tried that did not work?</label>
-                            <textarea name="previous_attempts" rows="3" id="previous_attempts"
+                            <textarea name="previous_attempts" rows="2" id="previous_attempts"
                                 placeholder="If you have not tried anything yet, you can say so" required maxlength="5000"
                                 @error('previous_attempts') aria-invalid="true" @enderror aria-describedby="{{ $errors->has('previous_attempts') ? 'previous-attempts-error' : '' }}">{{ old('previous_attempts') }}</textarea>
                             @error('previous_attempts')<small id="previous-attempts-error">{{ $message }}</small>@enderror
@@ -151,12 +162,18 @@
 
                         <div class="tn-field {{ $errors->has('message') ? 'has-error' : '' }}">
                             <label for="message">Additional project context <span>(optional)</span></label>
-                            <textarea name="message" rows="3" id="message" maxlength="5000"
+                            <textarea name="message" rows="2" id="message" maxlength="5000"
                                 placeholder="Anything else we should know about your project?"
                                 @error('message') aria-invalid="true" @enderror aria-describedby="{{ $errors->has('message') ? 'message-error' : '' }}">{{ old('message') }}</textarea>
                             @error('message')<small id="message-error">{{ $message }}</small>@enderror
                         </div>
 
+                            </div>
+                        </div>
+
+                        <div class="tn-form__group tn-form__group--submit">
+                            <p class="tn-form__privacy">By sending this form, you agree that we may use your details to respond to this enquiry.</p>
+                            <div class="tn-form__fields">
                         @if (config('contact.turnstile.enabled') && filled(config('contact.turnstile.site_key')))
                             <div class="tn-form__turnstile">
                                 <div class="cf-turnstile" data-sitekey="{{ config('contact.turnstile.site_key') }}"
@@ -169,17 +186,15 @@
                             </div>
                         @endif
 
-                        <div class="tn-form__submit">
                             <button class="tn-button" type="submit"
                                 {{ $turnstileRequired ? 'disabled' : '' }}
                                 aria-disabled="{{ $turnstileRequired ? 'true' : 'false' }}">
                                 <span>Request project estimate</span>
                                 <i aria-hidden="true">↗</i>
                             </button>
-                            <p>By sending this form, you agree that we may use your details to respond to this enquiry.</p>
+                            </div>
                         </div>
                     </form>
-                </div>
             </div>
         </section>
 
@@ -248,6 +263,6 @@
         </script>
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     @endif
-    <script src="{{ asset('/assets/js/obsidian.js') }}?v=1.0" defer></script>
+    <script src="{{ asset('/assets/js/obsidian.js') }}?v=1.1" defer></script>
     <script src="{{ asset('/assets/js/contact-reference.js') }}?v=1.3" defer></script>
 @endpush

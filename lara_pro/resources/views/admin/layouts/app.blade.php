@@ -127,15 +127,15 @@
     // Resolve once so desktop and compact navigation expose the same action.
     $adminPageAction = match (true) {
         $isVisitAnalytics => ['Activity overview', 'admin.quotes.activity', false],
-        $isSubaccountWorkspace => ['New Staff account', 'admin.subaccounts.create', true],
-        $isAdminProfile => $isFullAdmin ? ['Manage Staff accounts', 'admin.subaccounts.index', false] : null,
-        $isProjectPaymentWorkspace => ['New Payment Invoice', 'admin.project-payments.create', true],
-        $isProposalWorkspace => ['New Proposal', 'admin.proposals.index', true],
-        $isProjectPreview => ['Back to Projects', 'admin.projects.index', false],
-        $isProjectManagementWorkspace => $isFullAdmin ? ['New Project', 'admin.project-management.projects.create', true] : null,
-        $isStaffContractWorkspace => ['New Staff Contract', 'admin.staff-contracts.create', true],
-        $isLetterWorkspace => ['New Letter', 'admin.letters.create', true],
-        $canInvoices => ['New Invoice', 'admin.quotes.create', true],
+        $isSubaccountWorkspace => ['New staff account', 'admin.subaccounts.create', true],
+        $isAdminProfile => $isFullAdmin ? ['Manage staff accounts', 'admin.subaccounts.index', false] : null,
+        $isProjectPaymentWorkspace => ['New payment invoice', 'admin.project-payments.create', true],
+        $isProposalWorkspace => ['New proposal', 'admin.proposals.index', true],
+        $isProjectPreview => ['Back to projects', 'admin.projects.index', false],
+        $isProjectManagementWorkspace => $isFullAdmin ? ['New project', 'admin.project-management.projects.create', true] : null,
+        $isStaffContractWorkspace => ['New staff contract', 'admin.staff-contracts.create', true],
+        $isLetterWorkspace => ['New letter', 'admin.letters.create', true],
+        $canInvoices => ['New invoice', 'admin.quotes.create', true],
         default => null,
     };
 @endphp
@@ -149,27 +149,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Urbanist:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300..800&display=swap"
         rel="stylesheet">
     <title>@yield('title', 'Invoice Generator')</title>
+    {{-- Page styles live in admin-base; admin-classic.css is unlayered, so it always has the last word. --}}
+    <style>@layer admin-force, admin-base;</style>
     <style>
+@layer admin-base {
         :root {
             --font-sans: "Manrope", "Aptos", "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
             --font-display: "Sora", "Manrope", "Aptos Display", "Segoe UI Variable Display", ui-sans-serif, system-ui, sans-serif;
-            --bg: #fff8ea;
+            --bg: #faf6ec;
             --panel: rgba(255, 255, 255, 0.94);
-            --panel-soft: rgba(184, 134, 11, 0.07);
-            --text: #24190a;
-            --muted: #786a57;
-            --line: rgba(184, 134, 11, 0.22);
-            --accent: #b8860b;
-            --accent-soft: #8f6508;
-            --traffic: #d4af37;
-            --quote: #b8860b;
-            --lead: #c08a4a;
-            --pipeline: #6f5015;
+            --panel-soft: rgba(184, 137, 43, 0.07);
+            --text: #17150f;
+            --muted: #6f6757;
+            --line: rgba(184, 137, 43, 0.22);
+            --accent: #b8892b;
+            --accent-soft: #8a6414;
+            --traffic: #b8892b;
+            --quote: #b8892b;
+            --lead: #b8892b;
+            --pipeline: #8a6414;
             --success: #2f8054;
-            --warning: #b8860b;
+            --warning: #b8892b;
             --danger: #b94a3d;
             --shadow: 0 24px 70px rgba(102, 76, 20, 0.14);
         }
@@ -188,8 +191,8 @@
             background:
                 radial-gradient(circle at top left, rgba(216, 179, 106, 0.22), transparent 28%),
                 radial-gradient(circle at top right, rgba(255, 245, 220, 0.92), transparent 30%),
-                radial-gradient(circle at bottom right, rgba(184, 134, 11, 0.14), transparent 26%),
-                linear-gradient(180deg, #fffdf8 0%, #fff8eb 44%, #fff4df 100%);
+                radial-gradient(circle at bottom right, rgba(184, 137, 43, 0.14), transparent 26%),
+                linear-gradient(180deg, #faf6ec 0%, #faf6ec 44%, #faf6ec 100%);
             color: var(--text);
             font-family: var(--font-sans);
             font-size: 15px;
@@ -249,9 +252,9 @@
             display: grid;
             place-items: center;
             border-radius: 16px;
-            background: linear-gradient(135deg, #fff0ca, #d4af37);
-            border: 1px solid rgba(184, 134, 11, 0.3);
-            color: #4b3200;
+            background: linear-gradient(135deg, #eadfc6, #b8892b);
+            border: 1px solid rgba(184, 137, 43, 0.3);
+            color: #17150f;
             font-size: 14px;
             font-weight: 700;
             letter-spacing: 0.16em;
@@ -269,7 +272,7 @@
             display: block;
             margin-top: 4px;
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
             letter-spacing: 0.12em;
             text-transform: uppercase;
         }
@@ -290,7 +293,7 @@
             border: 1px solid rgba(216, 179, 106, 0.22);
             background: rgba(216, 179, 106, 0.08);
             color: var(--accent-soft);
-            font-size: 11px;
+            font-size: 13px;
             font-weight: 700;
             letter-spacing: 0.14em;
             text-transform: uppercase;
@@ -314,10 +317,10 @@
             min-height: 46px;
             padding: 0 18px;
             border-radius: 16px;
-            background: linear-gradient(135deg, #f3c85b, #b8860b);
-            color: #2b1a00;
+            background: linear-gradient(135deg, #d9c08a, #b8892b);
+            color: #17150f;
             font-weight: 700;
-            box-shadow: 0 16px 32px rgba(184, 134, 11, 0.2);
+            box-shadow: 0 16px 32px rgba(184, 137, 43, 0.2);
         }
 
         .ghost-button {
@@ -328,7 +331,7 @@
             padding: 0 16px;
             border-radius: 15px;
             border: 1px solid var(--line);
-            background: rgba(184, 134, 11, 0.05);
+            background: rgba(184, 137, 43, 0.05);
             color: var(--text);
         }
 
@@ -373,7 +376,7 @@
             padding: 14px 15px;
             border: 1px solid transparent;
             border-radius: 18px;
-            background: rgba(184, 134, 11, 0.05);
+            background: rgba(184, 137, 43, 0.05);
             color: var(--muted);
             transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
         }
@@ -386,7 +389,7 @@
 
         .admin-nav-link span {
             display: block;
-            font-size: 12px;
+            font-size: 13px;
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
@@ -403,7 +406,7 @@
             padding: 18px;
             border-radius: 22px;
             border: 1px solid var(--line);
-            background: rgba(184, 134, 11, 0.05);
+            background: rgba(184, 137, 43, 0.05);
         }
 
         .admin-sidebar-note strong {
@@ -435,7 +438,7 @@
             display: inline-block;
             margin-bottom: 12px;
             color: var(--accent-soft);
-            font-size: 11px;
+            font-size: 13px;
             font-weight: 700;
             letter-spacing: 0.18em;
             text-transform: uppercase;
@@ -535,7 +538,7 @@
             display: block;
             margin-bottom: 10px;
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
             letter-spacing: 0.14em;
             text-transform: uppercase;
         }
@@ -559,7 +562,7 @@
             inset: 0 auto auto 0;
             width: 100%;
             height: 3px;
-            background: rgba(184, 134, 11, 0.16);
+            background: rgba(184, 137, 43, 0.16);
         }
 
         .kpi-card--traffic::before {
@@ -594,7 +597,7 @@
 
         .kpi-context {
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
@@ -605,7 +608,7 @@
             min-height: 28px;
             padding: 0 10px;
             border-radius: 999px;
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
@@ -623,7 +626,7 @@
         }
 
         .trend-pill--flat {
-            background: rgba(184, 134, 11, 0.08);
+            background: rgba(184, 137, 43, 0.08);
             color: var(--muted);
         }
 
@@ -683,7 +686,7 @@
             display: block;
             margin-top: 4px;
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
@@ -729,7 +732,7 @@
             display: block;
             margin-top: 6px;
             color: var(--muted);
-            font-size: 13px;
+            font-size: 14px;
             line-height: 1.5;
         }
 
@@ -770,7 +773,7 @@
         .auth-support-note {
             margin: 18px 0 0;
             color: var(--muted);
-            font-size: 13px;
+            font-size: 14px;
             line-height: 1.6;
         }
 
@@ -837,9 +840,9 @@
             padding: 8px 12px;
             border-radius: 999px;
             border: 1px solid var(--line);
-            background: rgba(184, 134, 11, 0.05);
+            background: rgba(184, 137, 43, 0.05);
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
         }
 
         .legend-swatch {
@@ -878,7 +881,7 @@
         }
 
         .chart-grid-line {
-            stroke: rgba(184, 134, 11, 0.16);
+            stroke: rgba(184, 137, 43, 0.16);
             stroke-dasharray: 6 8;
         }
 
@@ -931,7 +934,7 @@
             padding: 14px 16px;
             border-radius: 18px;
             border: 1px solid var(--line);
-            background: rgba(184, 134, 11, 0.05);
+            background: rgba(184, 137, 43, 0.05);
         }
 
         .bar-header,
@@ -956,7 +959,7 @@
         .mini-list span,
         .stack-list span {
             color: var(--muted);
-            font-size: 13px;
+            font-size: 14px;
             line-height: 1.5;
         }
 
@@ -965,7 +968,7 @@
             height: 10px;
             overflow: hidden;
             border-radius: 999px;
-            background: rgba(184, 134, 11, 0.12);
+            background: rgba(184, 137, 43, 0.12);
         }
 
         .bar-fill {
@@ -975,7 +978,7 @@
         }
 
         .bar-fill--quote {
-            background: linear-gradient(90deg, var(--quote), #f4ddb0);
+            background: linear-gradient(90deg, var(--quote), #eadfc6);
         }
 
         .bar-fill--lead {
@@ -1007,19 +1010,19 @@
         }
 
         .month-bar strong {
-            font-size: 12px;
+            font-size: 13px;
         }
 
         .month-bar span {
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
         }
 
         .data-note {
             padding: 14px 16px;
             border-radius: 18px;
             border: 1px dashed rgba(216, 179, 106, 0.2);
-            background: rgba(184, 134, 11, 0.04);
+            background: rgba(184, 137, 43, 0.04);
             color: var(--muted);
             line-height: 1.7;
         }
@@ -1040,7 +1043,7 @@
         .alert-warning {
             background: rgba(240, 209, 141, 0.12);
             border-color: rgba(240, 209, 141, 0.24);
-            color: #7c5700;
+            color: #8a6414;
         }
 
         .alert-danger {
@@ -1071,7 +1074,7 @@
             padding: 16px;
             border: 1px solid var(--line);
             border-radius: 20px;
-            background: rgba(184, 134, 11, 0.04);
+            background: rgba(184, 137, 43, 0.04);
             color: var(--muted);
             text-align: left;
             transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, color 0.2s ease;
@@ -1100,7 +1103,7 @@
             height: 34px;
             border-radius: 999px;
             border: 1px solid currentColor;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
@@ -1115,7 +1118,7 @@
 
         .wizard-progress-copy span {
             display: block;
-            font-size: 12px;
+            font-size: 13px;
             line-height: 1.5;
         }
 
@@ -1140,7 +1143,7 @@
             padding: 18px;
             border-radius: 22px;
             border: 1px solid var(--line);
-            background: rgba(184, 134, 11, 0.05);
+            background: rgba(184, 137, 43, 0.05);
         }
 
         .wizard-note strong,
@@ -1176,7 +1179,7 @@
             padding: 12px 14px;
             border-radius: 16px;
             border: 1px solid var(--line);
-            background: rgba(184, 134, 11, 0.04);
+            background: rgba(184, 137, 43, 0.04);
             color: var(--muted);
             line-height: 1.6;
         }
@@ -1230,7 +1233,7 @@
 
         .field label,
         .field-full label {
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
@@ -1287,7 +1290,7 @@
             gap: 8px;
             padding: 10px;
             border-bottom: 1px solid rgba(216, 179, 106, 0.16);
-            background: rgba(184, 134, 11, 0.04);
+            background: rgba(184, 137, 43, 0.04);
         }
 
         .rich-editor-toolbar button {
@@ -1301,13 +1304,13 @@
             background: rgba(255, 255, 255, 0.78);
             color: var(--text);
             cursor: pointer;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
         }
 
         .rich-editor-toolbar button:hover,
         .rich-editor-toolbar button:focus-visible {
-            border-color: rgba(184, 134, 11, 0.42);
+            border-color: rgba(184, 137, 43, 0.42);
             background: rgba(216, 179, 106, 0.16);
             outline: 0;
         }
@@ -1322,7 +1325,7 @@
 
         .rich-editor-body:focus {
             outline: 0;
-            box-shadow: inset 0 0 0 2px rgba(184, 134, 11, 0.18);
+            box-shadow: inset 0 0 0 2px rgba(184, 137, 43, 0.18);
         }
 
         .rich-editor-body:empty::before {
@@ -1340,7 +1343,7 @@
             display: none;
             margin-top: 8px;
             color: var(--danger);
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
         }
 
@@ -1354,7 +1357,7 @@
             padding: 16px;
             border-radius: 18px;
             border: 1px solid var(--line);
-            background: rgba(184, 134, 11, 0.04);
+            background: rgba(184, 137, 43, 0.04);
         }
 
         .line-items-editor-head,
@@ -1381,7 +1384,7 @@
             gap: 12px;
             padding: 14px;
             border-radius: 16px;
-            border: 1px solid rgba(184, 134, 11, 0.16);
+            border: 1px solid rgba(184, 137, 43, 0.16);
             background: rgba(255, 255, 255, 0.62);
         }
 
@@ -1394,7 +1397,7 @@
             border-radius: 999px;
             border: 1px solid var(--line);
             color: var(--accent-soft);
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 800;
         }
 
@@ -1406,7 +1409,7 @@
         .line-items-total {
             padding: 14px 16px;
             border-radius: 16px;
-            background: linear-gradient(135deg, rgba(243, 200, 91, 0.18), rgba(184, 134, 11, 0.08));
+            background: linear-gradient(135deg, rgba(243, 200, 91, 0.18), rgba(184, 137, 43, 0.08));
         }
 
         .line-items-currency-grid {
@@ -1429,7 +1432,7 @@
         .naira-total-card span,
         .naira-total-card small {
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
@@ -1448,7 +1451,7 @@
 
         .line-items-total span {
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 800;
             letter-spacing: 0.12em;
             text-transform: uppercase;
@@ -1486,7 +1489,7 @@
 
         .template-card input {
             margin: 0;
-            accent-color: #d8b36a;
+            accent-color: #d9c08a;
         }
 
         .template-card strong {
@@ -1509,7 +1512,7 @@
             width: 18px;
             height: 18px;
             border-radius: 999px;
-            border: 1px solid rgba(184, 134, 11, 0.3);
+            border: 1px solid rgba(184, 137, 43, 0.3);
         }
 
         .table-wrap {
@@ -1531,7 +1534,7 @@
 
         .quote-table th {
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
             letter-spacing: 0.12em;
             text-transform: uppercase;
         }
@@ -1543,7 +1546,7 @@
 
         .quote-table td span {
             color: var(--muted);
-            font-size: 13px;
+            font-size: 14px;
             line-height: 1.5;
         }
 
@@ -1590,7 +1593,7 @@
             display: block;
             margin-bottom: 6px;
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
             letter-spacing: 0.12em;
             text-transform: uppercase;
         }
@@ -1608,7 +1611,7 @@
 
         .document-stage {
             padding: 44px 28px 38px;
-            background: #f3f1ee;
+            background: #faf6ec;
             overflow: hidden;
         }
 
@@ -1622,7 +1625,7 @@
             content: "";
             position: absolute;
             inset: 42px 42px -42px -42px;
-            background: #c89b2e;
+            background: #b8892b;
             box-shadow: 0 28px 70px rgba(30, 28, 24, 0.18);
         }
 
@@ -1701,7 +1704,7 @@
             gap: 12px;
             min-height: 72px;
             padding: 12px;
-            border: 1px solid rgba(184, 134, 11, 0.18);
+            border: 1px solid rgba(184, 137, 43, 0.18);
             border-radius: 14px;
             background:
                 linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(255, 247, 229, 0.9)),
@@ -1732,7 +1735,7 @@
         .admin-sidebar .admin-brand-copy span {
             margin-top: 6px;
             color: rgba(120, 106, 87, 0.82);
-            font-size: 10px;
+            font-size: 12px;
             letter-spacing: 0.18em;
         }
 
@@ -1746,7 +1749,7 @@
         .admin-nav-label {
             margin: 16px 10px 7px;
             color: rgba(120, 106, 87, 0.8);
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 800;
             letter-spacing: 0.16em;
             text-transform: uppercase;
@@ -1787,16 +1790,16 @@
             width: 7px;
             height: 7px;
             border-radius: inherit;
-            background: rgba(184, 134, 11, 0.34);
-            box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.06);
+            background: rgba(184, 137, 43, 0.34);
+            box-shadow: 0 0 0 4px rgba(184, 137, 43, 0.06);
             transition: width 0.18s ease, height 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
         }
 
         .admin-nav-link strong {
             display: block;
             overflow: hidden;
-            color: #2a1d0d;
-            font-size: 13px;
+            color: #17150f;
+            font-size: 14px;
             font-weight: 780;
             line-height: 1.2;
             text-overflow: ellipsis;
@@ -1808,7 +1811,7 @@
             margin-top: 3px;
             overflow: hidden;
             color: rgba(120, 106, 87, 0.82);
-            font-size: 9px;
+            font-size: 11px;
             font-weight: 700;
             letter-spacing: 0.12em;
             line-height: 1.25;
@@ -1818,9 +1821,9 @@
 
         .admin-nav-link.active,
         .admin-nav-link:hover {
-            border-color: rgba(184, 134, 11, 0.24);
+            border-color: rgba(184, 137, 43, 0.24);
             background:
-                linear-gradient(90deg, rgba(184, 134, 11, 0.13), rgba(255, 255, 255, 0.82)),
+                linear-gradient(90deg, rgba(184, 137, 43, 0.13), rgba(255, 255, 255, 0.82)),
                 rgba(255, 255, 255, 0.64);
             box-shadow: 0 10px 22px rgba(108, 82, 21, 0.08);
             transform: translateX(1px);
@@ -1842,14 +1845,14 @@
             width: 8px;
             height: 23px;
             background: var(--accent);
-            box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.1);
+            box-shadow: 0 0 0 4px rgba(184, 137, 43, 0.1);
         }
 
         .admin-sidebar-note {
             margin-top: auto;
             padding: 14px;
             border-radius: 12px;
-            background: rgba(184, 134, 11, 0.06);
+            background: rgba(184, 137, 43, 0.06);
         }
 
         .admin-sidebar-note strong {
@@ -1858,7 +1861,7 @@
         }
 
         .admin-sidebar-note p {
-            font-size: 12px;
+            font-size: 13px;
             line-height: 1.55;
         }
 
@@ -1876,7 +1879,7 @@
             min-width: 0;
             overflow: hidden;
             color: var(--muted);
-            font-size: 12px;
+            font-size: 13px;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
@@ -1984,7 +1987,7 @@
             align-items: flex-end;
             margin: 8px 0 -4px;
             padding-top: 8px;
-            border-top: 1px solid rgba(184, 134, 11, 0.14);
+            border-top: 1px solid rgba(184, 137, 43, 0.14);
         }
 
         .section-heading h2 {
@@ -2050,7 +2053,7 @@
         .panel .activity-item,
         .panel .stack-list li,
         .panel .mini-list li {
-            background: rgba(184, 134, 11, 0.035);
+            background: rgba(184, 137, 43, 0.035);
             box-shadow: none;
         }
 
@@ -2198,7 +2201,7 @@
     }
 
     .admin-promo-status strong { font-size: 14px; }
-    .admin-promo-status > span:last-child { color: var(--muted); font-size: 12px; }
+    .admin-promo-status > span:last-child { color: var(--muted); font-size: 13px; }
     .admin-discount-control { padding: 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-soft); }
     .admin-discount-control__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
     .admin-discount-control__head > div { min-width: 0; }
@@ -2208,7 +2211,7 @@
     .line-items-total--discount { margin-top: 0; border-top: 0; }
     .promotion-form__status { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-soft); }
     .promotion-form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
-    .promotion-preview-card { background: linear-gradient(145deg, #fffdf8, #fff4d6); }
+    .promotion-preview-card { background: linear-gradient(145deg, #faf6ec, #faf6ec); }
     .promotion-preview-card__discount { display: block; margin: 24px 0 8px; color: var(--primary-strong); font-family: var(--font-display); font-size: 52px; line-height: 1; }
     .promotion-preview-card h3 { margin: 0 0 12px; font-size: 20px; }
     .promotion-preview-card p { color: var(--muted); }
@@ -2217,13 +2220,17 @@
         .admin-discount-control__grid { grid-template-columns: 1fr; }
         .promotion-form__grid { grid-template-columns: 1fr; }
     }
-    </style>
+    }
+</style>
     @stack('styles')
     @if ($isAuthenticated)
         <style>
+@layer admin-base {
             @include('admin.layouts.product-system')
             @include('admin.layouts.responsive')
-        </style>
+        }
+</style>
+        <link rel="stylesheet" href="{{ asset('/assets/css/admin-classic.css') }}?v=1.0">
     @endif
 </head>
 
@@ -2231,430 +2238,12 @@
     <div class="admin-shell {{ $isAuthenticated ? 'admin-shell--app' : 'admin-shell--auth' }}">
         <div class="admin-workspace {{ $isAuthenticated ? 'admin-workspace--with-sidebar' : '' }}">
             @if ($isAuthenticated)
-                <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
-                    <div class="admin-sidebar-inner">
-                        <div class="admin-sidebar-top">
-                            <a class="admin-sidebar-brand" href="{{ route($canInvoices ? 'admin.quotes.index' : ($canProposals ? 'admin.proposals.index' : ($canStaffContracts ? 'admin.staff-contracts.index' : ($canProjects ? 'admin.projects.index' : 'admin.profile')))) }}">
-                                <span class="admin-brand-mark">
-                                    <img src="{{ asset('/assets/img/logo/favicon.png') }}" alt="" aria-hidden="true">
-                                </span>
-                                <span class="admin-brand-copy">
-                                    <strong>{{ $brandName }}</strong>
-                                    <span>Admin Workspace</span>
-                                </span>
-                            </a>
-
-                            <button class="admin-icon-button admin-sidebar-collapse" type="button"
-                                data-sidebar-toggle aria-label="Collapse navigation">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M15 6l-6 6 6 6" />
-                                </svg>
-                            </button>
-                            <button class="admin-icon-button admin-mobile-nav-close" type="button"
-                                data-mobile-nav-close aria-label="Close navigation">&times;</button>
-                        </div>
-
-                        <nav class="admin-nav">
-                            @if ($canInvoices || $canActivity || $canInsights || $canPromotion)
-                            <span class="admin-nav-label">Overview</span>
-                            @if ($canInvoices)
-                                <a class="admin-nav-link {{ request()->routeIs('admin.quotes.index') ? 'active' : '' }}"
-                                    href="{{ route('admin.quotes.index') }}">
-                                <span class="admin-nav-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M4 5h7v7H4z" />
-                                        <path d="M13 5h7v4h-7z" />
-                                        <path d="M13 11h7v8h-7z" />
-                                        <path d="M4 14h7v5H4z" />
-                                    </svg>
-                                </span>
-                                <div>
-                                    <strong>Overview</strong>
-                                    <span>Key metrics</span>
-                                </div>
-                                </a>
-                            @endif
-
-                            @if ($canActivity)
-                                <a class="admin-nav-link {{ $isVisitAnalytics ? 'active' : '' }}" href="{{ route('admin.visits.index') }}">
-                                    <span class="admin-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18Z"/></svg></span>
-                                    <div><strong>Website visits</strong><span>Traffic analytics</span></div>
-                                </a>
-                                <a class="admin-nav-link {{ request()->routeIs('admin.quotes.activity') ? 'active' : '' }}"
-                                    href="{{ route('admin.quotes.activity') }}">
-                                <span class="admin-nav-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M4 17l5-5 4 4 7-8" />
-                                        <path d="M4 19h16" />
-                                    </svg>
-                                </span>
-                                <div>
-                                    <strong>Activity</strong>
-                                    <span>Traffic and leads</span>
-                                </div>
-                                </a>
-                            @endif
-
-                            @if ($canInsights)
-                                <a class="admin-nav-link {{ request()->routeIs('admin.quotes.insights') ? 'active' : '' }}"
-                                    href="{{ route('admin.quotes.insights') }}">
-                                <span class="admin-nav-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M12 3a7 7 0 0 0-4 12.75V18h8v-2.25A7 7 0 0 0 12 3z" />
-                                        <path d="M9 21h6" />
-                                    </svg>
-                                </span>
-                                <div>
-                                    <strong>Insights</strong>
-                                    <span>Demand signals</span>
-                                </div>
-                                </a>
-                            @endif
-
-                            @if ($canPromotion)
-                                <a class="admin-nav-link {{ request()->routeIs('admin.quotes.promotion') ? 'active' : '' }}"
-                                    href="{{ route('admin.quotes.promotion') }}">
-                                <span class="admin-nav-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M12 3v18M3 12h18" />
-                                        <circle cx="12" cy="12" r="8" />
-                                    </svg>
-                                </span>
-                                <div>
-                                    <strong>Promotion</strong>
-                                    <span>Landing offer</span>
-                                </div>
-                                </a>
-                            @endif
-                            @endif
-
-                            @if ($canInvoices || $canProposals || $canStaffContracts)
-                            <span class="admin-nav-label">Create</span>
-                            @if ($canInvoices)
-                                <a class="admin-nav-link {{ request()->routeIs('admin.quotes.create') ? 'active' : '' }}"
-                                    href="{{ route('admin.quotes.create') }}">
-                                <span class="admin-nav-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M7 3h10v18l-2-1-2 1-2-1-2 1-2-1z" />
-                                        <path d="M9 8h6" />
-                                        <path d="M9 12h6" />
-                                    </svg>
-                                </span>
-                                <div>
-                                    <strong>Invoices</strong>
-                                    <span>Builder</span>
-                                </div>
-                                </a>
-
-                                <a class="admin-nav-link {{ $isProjectPaymentWorkspace ? 'active' : '' }}"
-                                    href="{{ route('admin.project-payments.index') }}">
-                                <span class="admin-nav-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M5 4h14v16H5z" />
-                                        <path d="M8 9h8M8 13h5" />
-                                        <path d="M15 16h1" />
-                                    </svg>
-                                </span>
-                                <div>
-                                    <strong>Project Payments</strong>
-                                    <span>Progress invoices</span>
-                                </div>
-                                </a>
-                            @endif
-
-                            @if ($canProposals)
-                                <a class="admin-nav-link {{ $isProposalDashboard ? 'active' : '' }}"
-                                    href="{{ route('admin.proposals.index') }}">
-                                <span class="admin-nav-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M6 3h9l3 3v15H6z" />
-                                        <path d="M14 3v4h4" />
-                                        <path d="M9 12h6" />
-                                        <path d="M9 16h5" />
-                                    </svg>
-                                </span>
-                                <div>
-                                    <strong>Proposals</strong>
-                                    <span>Studio</span>
-                                </div>
-                                </a>
-                            @endif
-
-                            @if ($canStaffContracts)
-                                <a class="admin-nav-link {{ $isStaffContractWorkspace ? 'active' : '' }}"
-                                    href="{{ route('admin.staff-contracts.index') }}">
-                                <span class="admin-nav-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M6 3h9l3 3v15H6z" />
-                                        <path d="M14 3v4h4" />
-                                        <path d="M9 12h6" />
-                                        <path d="M9 16h4" />
-                                        <path d="M9 8h2" />
-                                    </svg>
-                                </span>
-                                <div>
-                                    <strong>Staff Contracts</strong>
-                                    <span>Project agreements</span>
-                                </div>
-                                </a>
-                            @endif
-                            @endif
-
-                            @if ($canProjects)
-                                <span class="admin-nav-label">Workspace</span>
-                                @if ($isFullAdmin)
-                                <a class="admin-nav-link {{ $isProjectManagementWorkspace ? 'active' : '' }}"
-                                    href="{{ route('admin.project-management.dashboard') }}">
-                                <span class="admin-nav-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M3 7h7l2 2h9v10H3z" />
-                                        <path d="M3 7V5h7l2 2" />
-                                    </svg>
-                                </span>
-                                <div>
-                                    <strong>Projects</strong>
-                                    <span>Delivery workspace</span>
-                                </div>
-                                </a>
-                                @else
-                                @if ($canProjectManagement)
-                                <a class="admin-nav-link {{ $isProjectManagementWorkspace ? 'active' : '' }}"
-                                    href="{{ route('admin.project-management.dashboard') }}">
-                                <span class="admin-nav-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M3 7h7l2 2h9v10H3z" />
-                                        <path d="M3 7V5h7l2 2" />
-                                    </svg>
-                                </span>
-                                <div>
-                                    <strong>Projects</strong>
-                                    <span>Delivery workspace</span>
-                                </div>
-                                </a>
-                                @else
-                                <a class="admin-nav-link {{ request()->routeIs('admin.project-management.projects*') ? 'active' : '' }}"
-                                    href="{{ route('admin.project-management.projects') }}">
-                                <span class="admin-nav-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M3 7h7l2 2h9v10H3z" />
-                                        <path d="M3 7V5h7l2 2" />
-                                    </svg>
-                                </span>
-                                <div>
-                                    <strong>Projects</strong>
-                                    <span>Project records</span>
-                                </div>
-                                </a>
-                                @endif
-                                @endif
-
-                                <a class="admin-nav-link {{ $isProjectFileWorkspace ? 'active' : '' }}"
-                                    href="{{ route('admin.projects.index') }}">
-                                <span class="admin-nav-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M4 6h6l2 2h8v11H4z" />
-                                        <path d="M4 6V4h6l2 2" />
-                                        <path d="M8 12h8" />
-                                        <path d="M8 15h5" />
-                                    </svg>
-                                </span>
-                                <div>
-                                    <strong>File management</strong>
-                                    <span>Company and project files</span>
-                                </div>
-                                </a>
-
-                                @if ($isFullAdmin)
-                                <a class="admin-nav-link {{ $isCredentialWorkspace ? 'active' : '' }}"
-                                    href="{{ route('admin.credentials.index') }}">
-                                <span class="admin-nav-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <circle cx="8" cy="12" r="3" />
-                                        <path d="M11 12h10M17 12v3M20 12v2" />
-                                    </svg>
-                                </span>
-                                <div>
-                                    <strong>Credentials</strong>
-                                    <span>Project access vaults</span>
-                                </div>
-                                </a>
-                                @endif
-                            @endif
-
-                            @if ($canLetters || $canArchive)
-                            <span class="admin-nav-label">Manage</span>
-
-                            @if ($canLetters)
-                                <a class="admin-nav-link {{ $isLetterWorkspace ? 'active' : '' }}"
-                                    href="{{ route('admin.letters.create') }}">
-                                <span class="admin-nav-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M6 3h9l3 3v15H6z" />
-                                        <path d="M14 3v4h4" />
-                                        <path d="M9 12h6" />
-                                        <path d="M9 16h5" />
-                                    </svg>
-                                </span>
-                                <div>
-                                    <strong>Letterhead</strong>
-                                    <span>Company documents</span>
-                                </div>
-                                </a>
-                            @endif
-
-                            @if ($canArchive)
-                                <a class="admin-nav-link {{ request()->routeIs('admin.quotes.archive') ? 'active' : '' }}"
-                                    href="{{ route('admin.quotes.archive') }}">
-                                <span class="admin-nav-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <path d="M4 7h16v13H4z" />
-                                        <path d="M4 7l2-4h12l2 4" />
-                                        <path d="M9 12h6" />
-                                    </svg>
-                                </span>
-                                <div>
-                                    <strong>Archive</strong>
-                                    <span>Saved work</span>
-                                </div>
-                                </a>
-                            @endif
-                            @endif
-
-                            <span class="admin-nav-label">System</span>
-                            <a class="admin-nav-link {{ $isAdminProfile ? 'active' : '' }}"
-                                href="{{ route('admin.profile') }}">
-                                <span class="admin-nav-icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24">
-                                        <circle cx="12" cy="8" r="3" />
-                                        <path d="M5 20c1.2-3.4 3.6-5 7-5s5.8 1.6 7 5" />
-                                    </svg>
-                                </span>
-                                <div>
-                                    <strong>Profile & Settings</strong>
-                                    <span>Account details</span>
-                                </div>
-                            </a>
-
-                            @if ($isFullAdmin)
-                                <a class="admin-nav-link {{ $isSubaccountWorkspace ? 'active' : '' }}"
-                                    href="{{ route('admin.subaccounts.index') }}">
-                                    <span class="admin-nav-icon" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <circle cx="9" cy="8" r="3" />
-                                            <circle cx="17" cy="10" r="2" />
-                                            <path d="M3 20c.8-3.2 2.8-5 6-5s5.2 1.8 6 5" />
-                                            <path d="M15 16c2.8 0 4.8 1.2 6 4" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <strong>Staff accounts</strong>
-                                        <span>Team access</span>
-                                    </div>
-                                </a>
-                            @endif
-
-                            @if ($isInvoicePreview || $isInvoiceEditor || $isProposalPreview || $isProposalEditor || $isStaffContractPreview || $isStaffContractEditor || $isLetterWorkspace || $isAdminProfile || $isSubaccountWorkspace)
-                                <span class="admin-nav-label">Current</span>
-                                <a class="admin-nav-link active" href="{{ url()->current() }}">
-                                    <span class="admin-nav-icon" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24">
-                                            <path d="M5 4h14v16H5z" />
-                                            <path d="M8 8h8" />
-                                            <path d="M8 12h8" />
-                                            <path d="M8 16h5" />
-                                        </svg>
-                                    </span>
-                                    <div>
-                                        <strong>{{ $currentAdminView }}</strong>
-                                        <span>{{ $isProjectManagementWorkspace ? 'Delivery' : ($isProposalWorkspace ? 'Proposal' : ($isStaffContractWorkspace ? 'Staff contract' : ($isLetterWorkspace ? 'Letterhead' : ($isSubaccountWorkspace ? 'Account access' : ($isAdminProfile ? 'Account' : ($isInvoiceEditor ? 'Edit' : 'Preview')))))) }}</span>
-                                    </div>
-                                </a>
-                            @endif
-                        </nav>
-
-                        <div class="admin-sidebar-meta">
-                            <span>Current view</span>
-                            <strong>{{ $currentAdminView }}</strong>
-                        </div>
-                    </div>
-                </aside>
-                <div class="admin-sidebar-overlay" data-mobile-nav-close></div>
+                @include('admin.partials.sidebar')
             @endif
 
             <main class="admin-main">
                 @if ($isAuthenticated)
-                    <header class="admin-pagebar">
-                        <div class="admin-pagebar-title">
-                            <button class="admin-icon-button admin-mobile-nav-button" type="button"
-                                data-mobile-nav-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Open navigation">
-                                <svg viewBox="0 0 24 24" aria-hidden="true">
-                                    <path d="M4 7h16" />
-                                    <path d="M4 12h16" />
-                                    <path d="M4 17h16" />
-                                </svg>
-                            </button>
-                            <div>
-                                <span class="eyebrow">Workspace</span>
-                                <h1 title="{{ $adminPageTitle }}">{{ $adminPageTitle }}</h1>
-                            </div>
-                        </div>
-
-                        <div class="admin-pagebar-actions">
-                            @if ($isFullAdmin)
-                            <button class="admin-search-trigger" type="button" data-command-open aria-label="Search workspace" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
-                                <span>Search anything...</span>
-                                <kbd>⌘ K</kbd>
-                            </button>
-                            @endif
-                            @if ($adminPageAction)
-                                <a class="{{ $adminPageAction[2] ? 'button' : 'ghost-button' }}" href="{{ route($adminPageAction[1]) }}">{{ $adminPageAction[0] }}</a>
-                            @endif
-                            @if ($isFullAdmin || $adminPageAction)
-                                <details class="admin-page-actions-menu">
-                                    <summary class="admin-icon-button" aria-label="Open page actions" title="Page actions">
-                                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>
-                                    </summary>
-                                    <div class="admin-page-actions-panel">
-                                        <span class="admin-page-actions-label">Page actions</span>
-                                        @if ($adminPageAction)
-                                            <a class="admin-page-actions-link" href="{{ route($adminPageAction[1]) }}">
-                                                <span class="admin-page-action-symbol" aria-hidden="true">{{ $adminPageAction[2] ? '+' : '↗' }}</span>
-                                                <span>{{ $adminPageAction[0] }}</span>
-                                            </a>
-                                        @endif
-                                        @if ($isFullAdmin)
-                                            <button class="admin-page-actions-link" type="button" data-command-open aria-haspopup="dialog">
-                                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-                                                <span>Search workspace</span>
-                                            </button>
-                                        @endif
-                                    </div>
-                                </details>
-                            @endif
-                            <details class="admin-profile-menu">
-                                <summary aria-label="Open profile menu">
-                                    <span class="admin-avatar">TT</span>
-                                    <span class="admin-profile-copy">
-                                        <strong>Admin</strong>
-                                        <span>{{ session('luxury_quote_admin_email') }}</span>
-                                    </span>
-                                </summary>
-                                <div class="admin-profile-panel">
-                                    <strong>{{ \App\Support\AdminAccess::displayName() }}</strong>
-                                    <p>{{ \App\Support\AdminAccess::email() }}</p>
-                                    <a class="ghost-button" href="{{ route('admin.profile') }}">Profile & Settings</a>
-                                    @if ($isFullAdmin)
-                                        <a class="ghost-button" href="{{ route('admin.subaccounts.index') }}">Manage Staff accounts</a>
-                                    @endif
-                                    <form method="POST" action="{{ route('admin.logout') }}">
-                                        @csrf
-                                        <button type="submit" class="ghost-button">Sign Out</button>
-                                    </form>
-                                </div>
-                            </details>
-                        </div>
-                    </header>
+                    @include('admin.partials.topbar')
                 @endif
 
                 @if (session('status') || session('admin_notice'))
@@ -2684,15 +2273,15 @@
             <div class="command-palette__backdrop" data-command-close></div>
             <section class="command-palette__dialog" role="dialog" aria-modal="true" aria-labelledby="command-palette-title">
                 <div class="command-palette__head">
-                    <label id="command-palette-title" for="command-palette-input">Jump to</label>
+                    <label id="command-palette-title" for="command-palette-input">Search</label>
                     <button class="admin-icon-button" type="button" data-command-close aria-label="Close search">×</button>
                 </div>
                 <div class="command-palette__input-wrap">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4 4" /></svg>
-                    <input id="command-palette-input" type="search" data-command-input placeholder="Search workspace" autocomplete="off">
+                    <input id="command-palette-input" type="search" data-command-input placeholder="{{ $isFullAdmin ? 'Client, invoice number, file or page' : 'Find a page' }}" autocomplete="off">
                     <kbd>ESC</kbd>
                 </div>
-                <div class="command-palette__results" data-command-results>
+                <div class="command-palette__results" data-command-results @if ($isFullAdmin) data-command-url="{{ route('admin.search') }}" @endif>
                     @if ($canInvoices)
                         <a class="command-palette__item" data-command-item data-command-label="Dashboard Overview" href="{{ route('admin.quotes.index') }}"><span class="command-palette__item-icon">⌂</span><span><strong>Overview</strong><small>Dashboard</small></span><span class="command-palette__arrow">↵</span></a>
                         <a class="command-palette__item" data-command-item data-command-label="New Invoice Builder" href="{{ route('admin.quotes.create') }}"><span class="command-palette__item-icon">＋</span><span><strong>New invoice</strong><small>Invoice builder</small></span><span class="command-palette__arrow">↵</span></a>
@@ -2715,7 +2304,7 @@
                         <a class="command-palette__item" data-command-item data-command-label="File Management Documents" href="{{ route('admin.projects.index') }}"><span class="command-palette__item-icon">▱</span><span><strong>File management</strong><small>Company and project files</small></span><span class="command-palette__arrow">↵</span></a>
                     @endif
                     <a class="command-palette__item" data-command-item data-command-label="Profile Settings" href="{{ route('admin.profile') }}"><span class="command-palette__item-icon">◎</span><span><strong>Profile</strong><small>Account settings</small></span><span class="command-palette__arrow">↵</span></a>
-                    <p class="command-palette__empty" data-command-empty hidden>No matching workspace items.</p>
+                    <p class="command-palette__empty" data-command-empty hidden>Nothing matches that search.</p>
                 </div>
                 <div class="command-palette__foot"><span>Navigate</span><span><kbd>↑</kbd><kbd>↓</kbd> Select</span><span><kbd>↵</kbd> Open</span></div>
             </section>
@@ -2772,10 +2361,20 @@
     </script>
     <script>
         (() => {
+            const date = document.querySelector('[data-admin-date]');
+            const greeting = document.querySelector('[data-admin-greeting]');
+            if (!date || !greeting) return;
+            const now = new Date();
+            const part = (options) => now.toLocaleDateString('en-GB', options);
+            date.textContent = `${part({ weekday: 'long' })}, ${part({ day: 'numeric', month: 'long', year: 'numeric' })}`;
+            greeting.textContent = now.getHours() < 12 ? 'Good morning' : (now.getHours() < 17 ? 'Good afternoon' : 'Good evening');
+        })();
+
+        (() => {
             const body = document.body;
             const sidebarToggle = document.querySelector('[data-sidebar-toggle]');
             const mobileToggle = document.querySelector('[data-mobile-nav-toggle]');
-            const sidebar = document.querySelector('.admin-sidebar');
+            const sidebar = document.querySelector('[data-admin-sidebar]');
             const main = document.querySelector('.admin-main');
             const mobileClose = document.querySelectorAll('[data-mobile-nav-close]');
             const mobileViewport = window.matchMedia('(max-width: 1100px)');
@@ -2786,8 +2385,16 @@
                 body.classList.toggle('is-sidebar-collapsed', localStorage.getItem(collapsedKey) === 'true');
             } catch (_) {}
 
+            const describeToggle = () => {
+                const collapsed = body.classList.contains('is-sidebar-collapsed');
+                sidebarToggle?.setAttribute('aria-expanded', String(!collapsed));
+                sidebarToggle?.setAttribute('aria-label', collapsed ? 'Expand navigation' : 'Collapse navigation');
+            };
+            describeToggle();
+
             sidebarToggle?.addEventListener('click', () => {
                 body.classList.toggle('is-sidebar-collapsed');
+                describeToggle();
                 try {
                     localStorage.setItem(collapsedKey, body.classList.contains('is-sidebar-collapsed') ? 'true' : 'false');
                 } catch (_) {}
@@ -2834,7 +2441,7 @@
         })();
 
         (() => {
-            const menus = Array.from(document.querySelectorAll('.admin-pagebar details'));
+            const menus = Array.from(document.querySelectorAll('.ad-top details'));
             const closeMenus = () => menus.forEach((menu) => { menu.open = false; });
 
             document.addEventListener('click', (event) => {
@@ -2865,10 +2472,60 @@
             const input = palette?.querySelector('[data-command-input]');
             const items = palette ? Array.from(palette.querySelectorAll('[data-command-item]')) : [];
             const empty = palette?.querySelector('[data-command-empty]');
+            const resultList = palette?.querySelector('[data-command-results]');
+            const recordUrl = resultList?.dataset.commandUrl;
+            let records = [];
+            let recordTimer;
+            let recordRequest;
             let lastFocusedElement = null;
             let activeIndex = 0;
 
-            const visibleItems = () => items.filter((item) => !item.hidden);
+            const visibleItems = () => [...records, ...items].filter((item) => !item.hidden);
+
+            const clearRecords = () => {
+                window.clearTimeout(recordTimer);
+                recordRequest?.abort();
+                records.forEach((record) => record.remove());
+                records = [];
+            };
+
+            const recordItem = ({ type, title, detail, url }) => {
+                const link = document.createElement('a');
+                link.className = 'command-palette__item command-palette__item--record';
+                link.href = url;
+                const icon = document.createElement('span');
+                icon.className = 'command-palette__item-icon';
+                icon.textContent = type.charAt(0);
+                const copy = document.createElement('span');
+                const name = document.createElement('strong');
+                name.textContent = title;
+                const meta = document.createElement('small');
+                meta.textContent = `${type} · ${detail}`;
+                copy.append(name, meta);
+                link.append(icon, copy);
+                return link;
+            };
+
+            const findRecords = (query) => {
+                clearRecords();
+                if (!recordUrl || query.length < 2) return;
+                recordTimer = window.setTimeout(async () => {
+                    recordRequest = new AbortController();
+                    try {
+                        const response = await fetch(`${recordUrl}?q=${encodeURIComponent(query)}`, {
+                            headers: { Accept: 'application/json' },
+                            signal: recordRequest.signal,
+                        });
+                        if (!response.ok) return;
+                        records = (await response.json()).results.map(recordItem);
+                        resultList.prepend(...records);
+                        if (empty) empty.hidden = visibleItems().length !== 0;
+                        setActiveItem(0);
+                    } catch (_) {
+                        // A newer search replaced this one, or the network dropped. Page links still work.
+                    }
+                }, 180);
+            };
 
             const setActiveItem = (index) => {
                 const visible = visibleItems();
@@ -2882,6 +2539,7 @@
                 visible.forEach((item, itemIndex) => {
                     item.classList.toggle('is-keyboard-active', itemIndex === activeIndex);
                 });
+                visible[activeIndex].scrollIntoView({ block: 'nearest' });
             };
 
             const closePalette = () => {
@@ -2899,9 +2557,7 @@
                     return;
                 }
 
-                const actionsMenu = document.querySelector('.admin-page-actions-menu[open]');
-                lastFocusedElement = actionsMenu?.querySelector('summary') || document.activeElement;
-                if (actionsMenu) actionsMenu.open = false;
+                lastFocusedElement = document.activeElement;
                 palette.hidden = false;
                 document.body.classList.add('is-command-open');
                 input?.focus();
@@ -2919,8 +2575,10 @@
                     visibleCount += matches ? 1 : 0;
                 });
 
+                findRecords(query);
+
                 if (empty) {
-                    empty.hidden = visibleCount !== 0;
+                    empty.hidden = visibleCount !== 0 || (Boolean(recordUrl) && query.length > 1);
                 }
 
                 setActiveItem(0);

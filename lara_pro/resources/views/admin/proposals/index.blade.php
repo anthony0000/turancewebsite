@@ -22,6 +22,7 @@
     @endphp
 
     <style>
+@layer admin-base {
         .proposal-studio-hero {
             background: transparent;
         }
@@ -74,7 +75,7 @@
             display: block;
             margin-top: 5px;
             color: var(--muted);
-            font-size: 11px;
+            font-size: 13px;
             line-height: 1.45;
         }
 
@@ -208,9 +209,9 @@
             gap: 8px;
             align-items: center;
             padding: 9px;
-            border: 1px solid rgba(184, 134, 11, 0.16);
+            border: 1px solid rgba(184, 137, 43, 0.16);
             border-radius: 8px;
-            background: rgba(184, 134, 11, 0.04);
+            background: rgba(184, 137, 43, 0.04);
             cursor: grab;
         }
 
@@ -236,7 +237,7 @@
             border-radius: 999px;
             background: #143d32;
             color: #ffffff !important;
-            font-size: 8px !important;
+            font-size: 11px !important;
             font-weight: 800;
             letter-spacing: 0.05em;
         }
@@ -248,7 +249,7 @@
             height: 28px;
             background: #143d32;
             color: #ffffff;
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 800;
         }
 
@@ -256,7 +257,7 @@
             display: block;
             overflow: hidden;
             color: var(--text);
-            font-size: 13px;
+            font-size: 14px;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
@@ -264,7 +265,7 @@
         .proposal-section-item span {
             display: block;
             color: var(--muted);
-            font-size: 10px;
+            font-size: 12px;
             text-transform: uppercase;
         }
 
@@ -283,7 +284,7 @@
             background: #ffffff;
             color: var(--text);
             cursor: pointer;
-            font-size: 11px;
+            font-size: 13px;
             font-weight: 800;
         }
 
@@ -308,7 +309,7 @@
 
         .proposal-field label {
             color: var(--muted);
-            font-size: 10px;
+            font-size: 12px;
             font-weight: 800;
             letter-spacing: 0.09em;
             text-transform: uppercase;
@@ -365,7 +366,7 @@
             background:
                 linear-gradient(45deg, rgba(20, 20, 20, 0.035) 25%, transparent 25%),
                 linear-gradient(-45deg, rgba(20, 20, 20, 0.035) 25%, transparent 25%),
-                #e9ecef;
+                #ece6d9;
             background-size: 26px 26px;
         }
 
@@ -782,7 +783,7 @@
             border: 1px solid var(--line);
             border-radius: 8px;
             background: #ffffff;
-            font-size: 12px;
+            font-size: 13px;
         }
 
         .proposal-data-row textarea {
@@ -830,7 +831,8 @@
                 width: 720px;
             }
         }
-    </style>
+    }
+</style>
 
     <section class="dashboard-command proposal-studio-hero">
         <div class="dashboard-command-main">

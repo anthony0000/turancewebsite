@@ -3,7 +3,9 @@
 @section('title', 'Website visits | Admin')
 
 @push('styles')
-    <style>@include('admin.visits.styles')</style>
+    <style>
+@layer admin-base {@include('admin.visits.styles')}
+</style>
 @endpush
 
 @section('content')

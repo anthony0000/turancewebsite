@@ -13,6 +13,7 @@
 
 @section('content')
     <style>
+@layer admin-base {
         .contract-form {
             display: grid;
             gap: 24px;
@@ -58,7 +59,7 @@
         .form-help {
             margin: -2px 0 0;
             color: var(--muted);
-            font-size: 13px;
+            font-size: 14px;
             line-height: 1.55;
         }
 
@@ -79,7 +80,8 @@
                 grid-template-columns: 1fr;
             }
         }
-    </style>
+    }
+</style>
 
     <section class="panel hero-banner">
         <div>

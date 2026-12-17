@@ -328,6 +328,7 @@ class AdminLuxuryQuoteController extends Controller
             'totalPipeline' => $totalPipeline,
             'currentPipeline' => $currentPipeline,
             'averageQuoteValue' => $averageQuoteValue,
+            'clientShares' => $this->buildClientShares($quoteTableReady),
             'visitTrackingReady' => $visitTableReady,
             'quotesThisMonth' => $quotesThisMonth,
             'messagesThisMonth' => $messagesThisMonth,
@@ -832,7 +833,48 @@ class AdminLuxuryQuoteController extends Controller
             ],
             'peak' => $peakTrafficDay,
             'chart' => $this->buildChartGeometry($daysCollection, $axisMax),
+            // Edge-to-edge geometry for the overview card, which draws its own labels in HTML.
+            'trend' => $this->buildChartGeometry($daysCollection, $axisMax, 760, 220, 0, 0, 6),
         ];
+    }
+
+    /**
+     * Split the pipeline into the two largest clients plus everyone else, for
+     * the segmented bar on the overview.
+     *
+     * @return list<array{label: string, total: float, tone: string}>
+     */
+    private function buildClientShares(bool $quoteTableReady): array
+    {
+        if (! $quoteTableReady) {
+            return [];
+        }
+
+        $clients = LuxuryQuote::query()
+            ->get(['company_name', 'recipient_name', 'investment_amount'])
+            ->groupBy(fn (LuxuryQuote $quote): string => $quote->company_name ?: $quote->recipient_name ?: 'Private client')
+            ->map(fn (Collection $quotes): float => (float) $quotes->sum('investment_amount'))
+            ->filter(fn (float $total): bool => $total > 0)
+            ->sortDesc();
+
+        $named = $clients->count() > 3 ? $clients->take(2) : $clients;
+        $tones = ['gold', 'ink', 'sand'];
+
+        $shares = $named->keys()->values()->map(fn (string $label, int $index): array => [
+            'label' => $label,
+            'total' => $named[$label],
+            'tone' => $tones[$index],
+        ]);
+
+        if ($clients->count() > $named->count()) {
+            $shares->push([
+                'label' => 'Other clients',
+                'total' => $clients->sum() - $named->sum(),
+                'tone' => 'sand',
+            ]);
+        }
+
+        return $shares->sortByDesc('total')->values()->all();
     }
 
     /**

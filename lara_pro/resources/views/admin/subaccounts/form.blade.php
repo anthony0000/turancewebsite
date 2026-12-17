@@ -68,8 +68,8 @@
             </div>
             <div class="form-grid">
                 @foreach ($permissionOptions as $key => $permission)
-                    <label class="panel" style="display: flex; align-items: flex-start; gap: 12px; padding: 16px; cursor: pointer;">
-                        <input type="checkbox" name="permissions[]" value="{{ $key }}" @checked(in_array($key, $selectedPermissions, true)) style="width: auto; min-height: auto; margin-top: 3px;">
+                    <label class="admin-option">
+                        <input type="checkbox" name="permissions[]" value="{{ $key }}" @checked(in_array($key, $selectedPermissions, true))>
                         <span>
                             <strong>{{ $permission['label'] }}</strong>
                             <small style="display: block; margin-top: 4px; color: var(--muted); line-height: 1.5;">{{ $permission['description'] }}</small>

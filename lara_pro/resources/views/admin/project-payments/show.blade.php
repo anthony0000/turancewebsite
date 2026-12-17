@@ -4,7 +4,9 @@
 
 @push('styles')
     @include('admin.project-payments.partials.styles')
-    <style>@include('admin.project-payments.partials.document-styles')</style>
+    <style>
+@layer admin-base {@include('admin.project-payments.partials.document-styles')}
+</style>
 @endpush
 
 @section('content')
