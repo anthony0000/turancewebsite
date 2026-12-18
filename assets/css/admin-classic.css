@@ -278,8 +278,6 @@ body.is-admin:not(.is-dashboard-overview) .admin-main {
 .ov-draw { animation: ov-draw 1.6s cubic-bezier(.3, .6, .2, 1); }
 .ov-grow { transform-origin: left; animation: ov-grow 1.2s var(--ease) both; }
 
-@media print { .ad-side, .ad-top { display: none; } }
-
 /* ---------- Shared parts for every other screen ---------- */
 
 /* Client documents keep their own type: the previews have to match the PDFs. */
@@ -906,4 +904,15 @@ body.is-admin:not(.is-dashboard-overview) .admin-main {
     .is-admin [hidden] { display: none !important; }
     .is-admin .admin-main :is(.hero-banner, .page-header, .pm-hero, .letter-hero) :is(h1, h2) { color: #17150F !important; font-size: clamp(22px, 2.2vw, 28px) !important; font-weight: 700 !important; letter-spacing: -.01em !important; line-height: 1.2 !important; }
     .is-admin .admin-main :is(.tt-subpage-head h1, .va-heading h1, .ppi-dashboard-header h2, .ppi-invoice-topbar h2, .ppi-hero h2, .fm-heading h1) { margin: 4px 0 0 !important; font-size: 22px !important; font-weight: 700 !important; letter-spacing: -.005em !important; line-height: 1.25 !important; }
+}
+
+/* ---------- Print ---------- */
+/* The sidebar and header drop out, so the workspace must drop its sidebar column too,
+   or the page content falls into that 248px track. */
+@media print {
+    .ad-side, .ad-side-overlay, .ad-top { display: none; }
+    .admin-shell--app .admin-workspace,
+    .is-sidebar-collapsed .admin-shell--app .admin-workspace { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .is-admin .admin-main,
+    body.is-admin:not(.is-dashboard-overview) .admin-main { max-width: none; min-height: 0; padding: 0; }
 }

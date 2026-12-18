@@ -2230,7 +2230,7 @@
             @include('admin.layouts.responsive')
         }
 </style>
-        <link rel="stylesheet" href="{{ asset('/assets/css/admin-classic.css') }}?v=1.0">
+        <link rel="stylesheet" href="{{ asset('/assets/css/admin-classic.css') }}?v=1.1">
     @endif
 </head>
 
