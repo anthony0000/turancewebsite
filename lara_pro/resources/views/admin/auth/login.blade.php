@@ -9,21 +9,51 @@
 @endpush
 
 @section('content')
+    @php($studio = config('luxury-quotes.brand.studio_name', 'Turance Technologies'))
     <div class="auth-page" data-auth-page>
         <div class="auth-grid" data-component="auth-layout">
+            <section class="auth-visual-panel" aria-label="{{ $studio }} admin workspace">
+                <picture class="auth-visual-photo" aria-hidden="true">
+                    <source
+                        type="image/webp"
+                        srcset="{{ asset('/assets/img/auth/workspace-team-800.webp') }} 800w, {{ asset('/assets/img/auth/workspace-team-1440.webp') }} 1440w"
+                        sizes="(max-width: 860px) 100vw, 52vw"
+                    >
+                    <img
+                        class="auth-visual-image"
+                        src="{{ asset('/assets/img/auth/workspace-team.jpg') }}"
+                        alt=""
+                        width="1800"
+                        height="1013"
+                        decoding="async"
+                    >
+                </picture>
+                <span class="auth-visual-overlay" aria-hidden="true"></span>
+                <span class="auth-visual-glow" aria-hidden="true"></span>
+
+                <div class="auth-visual-top">
+                    <a class="auth-logo" href="{{ route('home') }}" aria-label="{{ $studio }} home">
+                        <img src="{{ asset('/assets/img/logo/logo.png') }}" width="694" height="178" alt="">
+                        <span aria-hidden="true"><b>TUR<i>A</i>NCE</b><small>TECHNOLOGIES</small></span>
+                    </a>
+                    <a class="auth-back" href="{{ route('home') }}"><span aria-hidden="true">←</span> Back to website</a>
+                </div>
+
+                <div class="auth-visual-copy">
+                    <p class="auth-label">Admin workspace</p>
+                    <p class="auth-visual-title">Keep the work <span class="auth-gold">moving.</span></p>
+                    <p class="auth-visual-lead">Projects, proposals, invoices and the team behind them, in one considered place.</p>
+                </div>
+
+                <p class="auth-visual-foot">&copy; {{ now()->year }} {{ $studio }} &middot; Abuja, Nigeria</p>
+            </section>
+
             <section class="auth-card" aria-labelledby="login-title">
                 <div class="auth-card__inner">
-                    <a class="auth-brand-lockup" href="{{ route('home') }}" aria-label="{{ config('luxury-quotes.brand.studio_name', 'Turance Technologies') }} home">
-                        <span class="admin-brand-mark" aria-hidden="true">T</span>
-                        <span class="auth-brand-copy">
-                            <strong>{{ config('luxury-quotes.brand.studio_name', 'Turance Technologies') }}</strong>
-                            <span>Admin workspace</span>
-                        </span>
-                    </a>
-
                     <div class="auth-card-head">
-                        <span class="eyebrow">Secure workspace access</span>
-                        <h1 id="login-title">Welcome back</h1>
+                        <p class="auth-label auth-label--dark">Secure sign in</p>
+                        <h1 id="login-title">Welcome back.</h1>
+                        <p>Sign in with your workspace account to continue.</p>
                     </div>
 
                     @if (! $configured)
@@ -62,22 +92,24 @@
                                     type="email"
                                     name="email"
                                     value="{{ old('email') }}"
+                                    placeholder="name@turancetechnologies.com"
                                     autocomplete="username"
                                     inputmode="email"
                                     autocapitalize="none"
                                     spellcheck="false"
                                     aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}"
+                                    @if ($errors->has('email')) aria-describedby="auth-error" @endif
                                     @if (! $errors->has('email') && ! old('email')) autofocus @endif
                                     required
                                 >
                             </div>
-                            @if ($errors->has('email'))
-                                <p class="auth-field-error" id="email-error">{{ $errors->first('email') }}</p>
-                            @endif
                         </div>
 
                         <div class="auth-field">
-                            <label class="auth-field__label" for="password">Password</label>
+                            <div class="auth-field__row">
+                                <label class="auth-field__label" for="password">Password</label>
+                                <a class="auth-text-link" href="mailto:{{ config('luxury-quotes.brand.contact_email', 'hello@turancetechnologies.com') }}?subject={{ rawurlencode('Admin Workspace password reset') }}">Forgot password?</a>
+                            </div>
                             <div class="auth-input-shell">
                                 <span class="auth-input-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24">
@@ -92,6 +124,7 @@
                                     name="password"
                                     autocomplete="current-password"
                                     aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}"
+                                    @if ($errors->has('password')) aria-describedby="auth-error" @endif
                                     required
                                 >
                                 <button class="auth-password-toggle" type="button" data-password-toggle aria-controls="password" aria-pressed="false" aria-label="Show password">
@@ -101,64 +134,27 @@
                                     </svg>
                                 </button>
                             </div>
-                            @if ($errors->has('password'))
-                                <p class="auth-field-error" id="password-error">{{ $errors->first('password') }}</p>
-                            @endif
                         </div>
 
-                        <div class="auth-form__options">
-                            <label class="auth-check" for="remember">
-                                <input id="remember" type="checkbox" name="remember" value="1" @checked(old('remember'))>
-                                <span>Remember me</span>
-                            </label>
-                            <a class="auth-text-link" href="mailto:{{ config('luxury-quotes.brand.contact_email', 'hello@turancetechnologies.com') }}?subject={{ rawurlencode('Admin Workspace password reset') }}">Forgot password?</a>
-                        </div>
+                        <label class="auth-check" for="remember">
+                            <input id="remember" type="checkbox" name="remember" value="1" @checked(old('remember'))>
+                            <span>Remember me on this device</span>
+                        </label>
 
                         <button class="auth-button" type="submit" data-auth-submit>
                             <span data-auth-submit-label>Sign in</span>
+                            <svg class="auth-button__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"></path></svg>
                             <span class="auth-button__spinner" aria-hidden="true"></span>
                         </button>
                     </form>
 
                     <p class="auth-support-note">
                         <svg viewBox="0 0 24 24" aria-hidden="true">
-                            <rect x="5" y="10" width="14" height="10" rx="2"></rect>
-                            <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+                            <path d="M12 3 5 6v5c0 4.5 3 8.4 7 10 4-1.6 7-5.5 7-10V6z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
                         </svg>
                         <span>Protected access. Sign-in is limited to 3 attempts per minute.</span>
                     </p>
-                </div>
-            </section>
-
-            <section class="auth-visual-panel" aria-label="Turance Technologies team workspace">
-                <picture>
-                    <source
-                        type="image/webp"
-                        srcset="{{ asset('/assets/img/auth/workspace-team-800.webp') }} 800w, {{ asset('/assets/img/auth/workspace-team-1440.webp') }} 1440w"
-                        sizes="(max-width: 760px) 100vw, 56vw"
-                    >
-                    <img
-                        class="auth-visual-image"
-                        src="{{ asset('/assets/img/auth/workspace-team.jpg') }}"
-                        alt="Two colleagues collaborating around a laptop in a modern office."
-                        width="1800"
-                        height="1013"
-                        fetchpriority="high"
-                    >
-                </picture>
-                <span class="auth-visual-overlay" aria-hidden="true"></span>
-
-                <div class="auth-visual-brand" aria-hidden="true">
-                    <img src="{{ asset('/assets/img/logo/logo-label.png') }}" alt="">
-                    <span>Admin Workspace</span>
-                </div>
-
-                <div class="auth-visual-content">
-                    <div class="auth-visual-copy">
-                        <span class="eyebrow">Your team’s workspace</span>
-                        <h2>Keep the work moving.</h2>
-                        <span class="auth-visual-rule" aria-hidden="true"></span>
-                    </div>
                 </div>
             </section>
         </div>
