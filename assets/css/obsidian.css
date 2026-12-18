@@ -294,21 +294,7 @@
 .tn-page .ed-footer :is(nav a,button,.ed-footer__utility a,.ed-footer__right small,.ed-footer__brand>span){color:var(--muted);font-size:14px;letter-spacing:.01em;text-transform:none}
 .tn-page .ed-footer :is(a,button):is(:hover,:focus-visible){color:var(--gold-1)}
 
-/* Shared menu and cookie prompt, in this page's colours */
-.tn-page .tt-menu-curtain{background:var(--gold-2)}
-.tn-page .tt-mobile-navigation{background:#0c0c11;color:var(--ink);box-shadow:none}
-.tn-page .tt-mobile-navigation :is(.tt-mobile-navigation__top,.tt-mobile-navigation__footer,nav a,nav a:first-child){border-color:var(--line)}
-.tn-page .tt-mobile-navigation nav a{color:var(--ink)}
-.tn-page .tt-mobile-navigation nav a:is(:hover,:focus-visible){background:rgba(255,255,255,.05)}
-.tn-page .tt-mobile-navigation nav a:is(:hover,:focus-visible) .tt-mobile-navigation__label{color:var(--gold-1)}
-.tn-page .tt-mobile-navigation nav a .tt-mobile-navigation__link-copy small,
-.tn-page .tt-mobile-navigation :is(.tt-mobile-navigation__intro p,.tt-mobile-navigation__count,.tt-mobile-navigation__footer-copy small){color:var(--muted)}
-.tn-page .tt-mobile-navigation :is(.tt-mobile-navigation__index,.tt-mobile-navigation__eyebrow,.tt-mobile-navigation__count span){color:var(--gold-2)}
-.tn-page .tt-mobile-navigation__arrow{border-color:rgba(216,178,115,.4);stroke:var(--gold-2)}
-.tn-page .tt-mobile-navigation__footer-copy span{color:var(--ink)}
-.tn-page .tt-mobile-navigation__top button{border-color:rgba(255,255,255,.25);color:var(--ink)}
-.tn-page .tt-mobile-navigation__top button:hover{border-color:var(--gold-2);background:var(--gold-2);color:#000}
-.tn-page .tt-mobile-navigation .tt-mobile-navigation__inquiry{background:var(--gold-2);color:var(--on-gold)!important}
+/* Shared cookie prompt, in this page's colours. The menu drawer styles itself in public-menu.css. */
 .tn-page .tt-cookie-prompt{border-color:rgba(255,255,255,.14);border-radius:20px;background:#14141a;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .tn-page .tt-cookie-prompt__copy strong{color:var(--ink);font-weight:400}
 .tn-page .tt-cookie-prompt__copy p{color:var(--soft)}

@@ -13,10 +13,10 @@
 @php
     $projects = config('portfolio.projects');
     $work = [
-        [...$projects['tailorsmind'], 'accent' => '#b0567a', 'mobile' => 'assets/img/project/tailorsmind-mobile.webp'],
-        [...$projects['3hjobs'], 'accent' => '#4a5fe6', 'mobile' => 'assets/img/project/3hjobs-mobile.webp'],
+        $projects['tailorsmind'],
+        $projects['3hjobs'],
         ['name' => '36 Plus One', 'category' => 'Live website', 'description' => 'A live web presence designed and built by Turance.', 'url' => 'https://www.36plusone.org/', 'accent' => '#d08a3c'],
-        ['name' => 'KiddoVista', 'category' => 'UK website', 'description' => 'A live UK site designed and built by Turance.', 'url' => 'https://kiddovista.co.uk/', 'accent' => '#9a4fc4', 'logo' => 'assets/img/partners/kiddovista.png'],
+        ['name' => 'KiddoVista', 'category' => 'UK website', 'description' => 'A live UK site designed and built by Turance.', 'url' => 'https://kiddovista.co.uk/', 'accent' => '#9a4fc4', 'image' => 'assets/img/project/kiddovista-desktop.webp', 'image_alt' => 'KiddoVista live website homepage', 'mobile' => 'assets/img/project/kiddovista-phone.webp'],
         ['name' => 'IHcPro Store', 'category' => 'E-commerce', 'description' => 'An online store for IHcPro, live in the UK.', 'url' => 'https://shop.ihcpro.co.uk/', 'accent' => '#3aa36b', 'logo' => 'assets/img/partners/ihcpro.webp'],
     ];
     $services = [
@@ -105,11 +105,12 @@
                 <div class="tn-work__track" data-work-track>
                     @foreach ($work as $project)
                     @php($isCaseStudy = isset($project['slug']))
+                    @php($hasScreens = isset($project['image'], $project['mobile']))
                     <a class="tn-card" href="{{ $isCaseStudy ? route('work.show', ['slug' => $project['slug']]) : $project['url'] }}" @unless ($isCaseStudy) target="_blank" rel="noopener noreferrer" @endunless style="--accent:{{ $project['accent'] }}" data-work-card>
                         <div class="tn-card__panel">
                             <span class="tn-card__index" aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                             <div class="tn-card__stage">
-                                @if ($isCaseStudy)
+                                @if ($hasScreens)
                                 <div class="tn-screen"><div class="tn-screen__bar" aria-hidden="true"><i></i><i></i><i></i></div><img src="{{ asset($project['image']) }}" alt="{{ $project['image_alt'] }}" width="1440" height="1800" loading="lazy" decoding="async"></div>
                                 <div class="tn-phone"><img src="{{ asset($project['mobile']) }}" alt="" width="480" height="780" loading="lazy" decoding="async"></div>
                                 @else

@@ -7,7 +7,7 @@
 
 @push('styles')
     <x-obsidian.head />
-    <link rel="stylesheet" href="{{ asset('/assets/css/obsidian-pages.css') }}?v=1.1">
+    <link rel="stylesheet" href="{{ asset('/assets/css/obsidian-pages.css') }}?v=1.2">
 @endpush
 
 @section('content')

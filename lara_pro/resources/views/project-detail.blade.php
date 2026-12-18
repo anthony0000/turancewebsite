@@ -1,48 +1,90 @@
 @extends('layouts.master')
 @section('minimal_page', 'true')
+@section('body_class', 'tn-page')
+@section('theme_color', '#07070a')
 @section('seo_title', $project['name'].' — Selected work | Turance Technologies')
 @section('seo_description', $project['description'])
 @section('seo_canonical', route('work.show', ['slug' => $project['slug']]))
 @section('seo_image', asset($project['image']))
 @push('styles')
-<link rel="preload" as="font" type="font/ttf" crossorigin href="{{ asset('/assets/fonts/Urbanist-Regular.ttf') }}">
-<link rel="stylesheet" href="{{ asset('/assets/css/editorial-home.css') }}?v=3.6">
-<link rel="stylesheet" href="{{ asset('/assets/css/editorial-project.css') }}?v=1.0">
+<x-obsidian.head />
+<link rel="stylesheet" href="{{ asset('/assets/css/obsidian-pages.css') }}?v=1.2">
 @endpush
 @push('scripts')
-<script src="{{ asset('/assets/js/editorial-home.js') }}?v=1.9" defer></script>
+<script src="{{ asset('/assets/js/obsidian.js') }}?v=1.1" defer></script>
 @endpush
 @section('content')
-<a class="ed-skip" href="#main-content">Skip to content</a>
-<div class="ed-site" id="top">
-    <header class="ed-header" data-header>
-        <a class="ed-brand" href="{{ route('home') }}" aria-label="Turance Technologies home"><img src="{{ asset('/assets/img/logo/logo.png') }}" width="694" height="178" alt="" decoding="async"></a>
-        <nav class="ed-nav" id="ed-nav" aria-label="Primary navigation"><a href="{{ route('home') }}#work">Work</a><a href="{{ route('home') }}#services">Services</a><a href="{{ route('home') }}#about">About</a><a class="ed-nav__mobile-contact" href="{{ route('contact.show') }}">Contact <span aria-hidden="true">↗</span></a></nav>
-        <a class="ed-header__contact" href="{{ route('contact.show') }}">Contact <span aria-hidden="true">✦</span></a>
-        <button class="ed-menu" type="button" aria-label="Open navigation menu" aria-controls="tt-mobile-navigation" aria-expanded="false" data-menu-open><span></span><span></span></button>
-    </header>
-    <x-home.mobile-navigation />
-    <main id="main-content">
-        <article class="ed-case">
-            <div class="ed-case__intro ed-section">
-                <nav class="ed-case__breadcrumb" aria-label="Breadcrumb"><a href="{{ route('home') }}">Home</a><span>/</span><a href="{{ route('home') }}#work">Work</a><span>/</span><span aria-current="page">{{ $project['name'] }}</span></nav>
-                <div class="ed-section__top"><span>{{ $project['number'] }} / Selected work</span><span>{{ $project['category'] }}</span></div>
-                <h1 class="ed-display">{{ $project['name'] }}</h1>
-                <div class="ed-case__lead"><p>{{ $project['description'] }}</p><a class="ed-circle-link" href="{{ $project['url'] }}" target="_blank" rel="noopener noreferrer"><span class="ed-circle-link__icon" aria-hidden="true">↗</span><span>View live project</span></a></div>
+@php
+    $projects = config('portfolio.projects');
+    $slugs = array_keys($projects);
+    $position = array_search($project['slug'], $slugs, true);
+    $next = $projects[$slugs[($position + 1) % count($slugs)]];
+    $domain = preg_replace('/^www\./', '', (string) parse_url($project['url'], PHP_URL_HOST));
+@endphp
+<a class="tn-skip ed-skip" href="#main-content">Skip to content</a>
+<div class="tn-home" id="top" style="--accent:{{ $project['accent'] }}" data-site>
+    <x-obsidian.header />
+
+    <main id="main-content" tabindex="-1">
+        <section class="tn-case-hero" aria-labelledby="case-title">
+            <div class="tn-detail-hero__glow" aria-hidden="true"></div>
+            <div class="tn-wrap">
+                <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="{{ route('home') }}">Home</a><span aria-hidden="true">/</span><a href="{{ route('home') }}#work">Work</a><span aria-hidden="true">/</span><span aria-current="page">{{ $project['name'] }}</span></nav>
+                <p class="tn-label tn-case-hero__label" data-reveal>Case study {{ $project['number'] }} &middot; {{ $project['category'] }}</p>
+                <h1 id="case-title" data-reveal>{{ $project['name'] }}</h1>
+                <div class="tn-case-hero__row">
+                    <p class="tn-detail-hero__lead" data-reveal>{{ $project['description'] }}</p>
+                    <div class="tn-actions" data-reveal>
+                        <a class="tn-button" href="{{ $project['url'] }}" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span></a>
+                        <a class="tn-link" href="{{ route('contact.show') }}" data-conversion="case_hero_contact">Start a similar project <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+                <dl class="tn-detail-hero__meta tn-case-hero__meta" data-reveal>
+                    <div><dt>Sector</dt><dd>{{ $project['category'] }}</dd></div>
+                    <div><dt>Our role</dt><dd>{{ implode(', ', $project['disciplines']) }}</dd></div>
+                    <div><dt>Status</dt><dd><span class="tn-case-live" aria-hidden="true"></span>Live at {{ $domain }}</dd></div>
+                </dl>
             </div>
-            <figure class="ed-case__visual"><img src="{{ asset($project['image']) }}" alt="{{ $project['image_alt'] }}" width="1440" height="1800" fetchpriority="high" decoding="async"><figcaption>{{ $project['name'] }} / Live product</figcaption></figure>
-            <div class="ed-case__details ed-section">
-                <div class="ed-section__top"><span>What we built</span><span>Thoughtful digital execution</span></div>
-                <div class="ed-case__details-grid"><h2 class="ed-display" data-reveal>Work with<br><em>purpose.</em></h2><div><p>{{ $project['description'] }}</p><ul aria-label="Project disciplines">@foreach ($project['disciplines'] as $discipline)<li>{{ $discipline }}</li>@endforeach</ul></div></div>
-                <div class="ed-section__bottom"><a href="{{ route('home') }}#work">← Back to selected work</a><a href="{{ route('contact.show') }}">Start a project <span aria-hidden="true">↗</span></a></div>
-            </div>
-        </article>
-        <section class="ed-section ed-contact ed-case__contact" aria-labelledby="case-contact-title">
-            <div class="ed-section__top"><span>The next chapter</span><span>Have a project in mind?</span></div>
-            <h2 id="case-contact-title" class="ed-display" data-reveal>Something<br><em>remarkable.</em></h2>
-            <div class="ed-contact__action"><p>Tell us what you’re building.</p><a class="ed-circle-link" href="{{ route('contact.show') }}"><span>Start a conversation</span><span class="ed-circle-link__icon" aria-hidden="true">↗</span></a></div>
-            <x-home.footer :embedded="true" />
         </section>
+
+        <section class="tn-case-showcase" aria-label="{{ $project['name'] }} on desktop and mobile">
+            <div class="tn-wrap">
+                <figure class="tn-case-frame" data-reveal>
+                    <div class="tn-case-frame__browser">
+                        <div class="tn-screen__bar"><i></i><i></i><i></i><span>{{ $domain }}</span></div>
+                        <div class="tn-case-frame__viewport"><img src="{{ asset($project['image']) }}" alt="{{ $project['image_alt'] }}" width="1440" height="1800" fetchpriority="high" decoding="async"></div>
+                    </div>
+                    <div class="tn-phone tn-case-frame__phone"><img src="{{ asset($project['mobile']) }}" alt="" width="480" height="780" decoding="async"></div>
+                    <figcaption>{{ $project['name'] }}, live in real use.<span class="tn-case-frame__hint"> Hover to scroll the page.</span></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="tn-deliverables" aria-labelledby="role-title">
+            <div class="tn-wrap tn-deliverables__grid">
+                <div class="tn-deliverables__lead">
+                    <p class="tn-label" data-reveal>What we brought</p>
+                    <h2 id="role-title" data-reveal>Strategy to <span class="tn-gold">shipped product.</span></h2>
+                    <p data-reveal>The disciplines we brought together to take {{ $project['name'] }} from idea to a product people use every day.</p>
+                </div>
+                <ul>@foreach ($project['disciplines'] as $discipline)<li data-reveal><span aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>{{ $discipline }}</li>@endforeach</ul>
+            </div>
+        </section>
+
+        <section class="tn-case-next" aria-labelledby="next-title">
+            <div class="tn-wrap">
+                <p class="tn-label" data-reveal>Next case study</p>
+                <a class="tn-case-next__link" href="{{ route('work.show', ['slug' => $next['slug']]) }}" style="--accent:{{ $next['accent'] }}" data-reveal>
+                    <div class="tn-case-next__copy"><h2 id="next-title">{{ $next['name'] }}</h2><span>{{ $next['category'] }}</span></div>
+                    <span class="tn-case-next__thumb" aria-hidden="true"><img src="{{ asset($next['image']) }}" alt="" width="1440" height="1800" loading="lazy" decoding="async"></span>
+                    <span class="tn-case-next__arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="tn-link" href="{{ route('home') }}#work" data-reveal>All selected work <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <x-obsidian.contact label="Have a project in mind?" title="Build something" accent="remarkable." conversion="case_bottom_contact"
+            copy="Tell us what you are building or improving. We will help shape the next practical step." />
     </main>
 </div>
 @endsection

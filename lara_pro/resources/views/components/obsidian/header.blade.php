@@ -4,7 +4,7 @@
     $isContact = request()->routeIs('contact.show');
     $home = $isHome ? '' : route('home');
     $links = [
-        ['label' => 'Work', 'href' => $home.'#work', 'current' => false],
+        ['label' => 'Work', 'href' => $home.'#work', 'current' => request()->routeIs('work.show')],
         ['label' => 'About', 'href' => route('about.show'), 'current' => request()->routeIs('about.show')],
         ['label' => 'Services', 'href' => $isHome ? '#services' : route('service.show'), 'current' => $isServices],
         ['label' => 'Approach', 'href' => $home.'#approach', 'current' => false],
