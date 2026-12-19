@@ -10,7 +10,7 @@
 <div class="ppi-page">
     <section class="panel ppi-hero">
         <div><span class="eyebrow">Payment evidence</span><h2>One receipt ledger for every project payment.</h2><p>Track project and staff part payments, final payments, and any other transaction with private supporting evidence.</p></div>
-        <div class="ppi-actions">@if ($canManagePayments)<a class="button" href="{{ route('admin.project-payments.receipts.create') }}">Upload receipt</a>@endif<a class="ghost-button" href="{{ route('admin.project-payments.index') }}">Payment invoices</a></div>
+        <div class="ppi-actions">@if ($canManagePayments)<a class="button" href="{{ route('admin.project-payments.receipts.create') }}">Record payment</a>@endif<a class="ghost-button" href="{{ route('admin.project-payments.index') }}">Payment invoices</a></div>
     </section>
 
     <section class="ppi-kpis" aria-label="Receipt summary">

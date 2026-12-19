@@ -77,7 +77,7 @@ class AdminProjectPaymentReceiptController extends Controller
 
         $projects = Project::query()
             ->with([
-                'paymentInvoices' => fn ($invoices) => $invoices->latest('issue_date'),
+                'paymentInvoices' => fn ($invoices) => $invoices->withReceivedTotal()->latest('issue_date'),
                 'staffContracts' => fn ($contracts) => $contracts->latest('id'),
             ])
             ->orderBy('name')
@@ -162,15 +162,66 @@ class AdminProjectPaymentReceiptController extends Controller
             throw $exception;
         }
 
+        $recorded = 'Payment of '.$receipt->currency.' '.number_format((float) $receipt->amount, 2).' recorded.';
+
         if ($receipt->project_payment_invoice_id) {
+            $invoice = $receipt->invoice;
+            $message = match (true) {
+                $this->settleInvoice($receipt) => $recorded.' '.$invoice->invoice_number.' is now marked as paid.',
+                $invoice->isPaid() => $recorded.' Receipt attached to the paid invoice.',
+                strtoupper($invoice->currency) === $receipt->currency
+                    && in_array($receipt->payment_type, ProjectPaymentReceipt::CLIENT_PAYMENT_TYPES, true)
+                    => $recorded.' '.$invoice->currency.' '.number_format($invoice->amountOutstanding(), 2).' still outstanding.',
+                default => $recorded.' Receipt linked to the invoice.',
+            };
+
             return redirect()
-                ->route('admin.project-payments.show', $receipt->invoice)
-                ->with('status', 'Payment receipt uploaded and linked to the invoice.');
+                ->route('admin.project-payments.show', $invoice)
+                ->with('status', $message);
         }
 
         return redirect()
             ->route('admin.project-payments.receipts.index')
-            ->with('status', 'Payment receipt uploaded successfully.');
+            ->with('status', $recorded.' Receipt saved to the ledger.');
+    }
+
+    /**
+     * A client payment settles its invoice when it is recorded as a full
+     * payment, or when client payments in the invoice currency reach the total.
+     */
+    private function settleInvoice(ProjectPaymentReceipt $receipt): bool
+    {
+        if (! in_array($receipt->payment_type, ProjectPaymentReceipt::CLIENT_PAYMENT_TYPES, true)) {
+            return false;
+        }
+
+        return DB::transaction(function () use ($receipt): bool {
+            $invoice = ProjectPaymentInvoice::query()
+                ->whereKey($receipt->project_payment_invoice_id)
+                ->lockForUpdate()
+                ->first();
+
+            if (! $invoice || $invoice->isPaid()) {
+                return false;
+            }
+
+            $covered = $receipt->payment_type === 'project_full_payment'
+                || $invoice->amountReceived() >= round((float) $invoice->total_amount, 2);
+
+            if (! $covered) {
+                return false;
+            }
+
+            $invoice->update([
+                'status' => 'paid',
+                'paid_at' => $receipt->paid_on->copy()->startOfDay(),
+                'paid_by' => AdminAccess::currentUser()?->id,
+                'payment_reference' => $receipt->reference ?? $invoice->payment_reference,
+            ]);
+            $receipt->setRelation('invoice', $invoice);
+
+            return true;
+        });
     }
 
     public function preview(ProjectPaymentReceipt $projectPaymentReceipt): BinaryFileResponse|Response
