@@ -791,6 +791,143 @@
             resize: vertical;
         }
 
+        .proposal-price-row {
+            display: grid;
+            gap: 8px;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fffdf8;
+        }
+
+        .proposal-price-row__head {
+            display: grid;
+            grid-template-columns: minmax(90px, 0.45fr) minmax(0, 1fr) 32px;
+            gap: 8px;
+        }
+
+        .proposal-price-row__numbers {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(120px, 1.2fr);
+            gap: 8px;
+            align-items: end;
+        }
+
+        .proposal-price-row label,
+        .proposal-price-row__total {
+            display: grid;
+            gap: 4px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .proposal-price-row__total strong {
+            min-height: 36px;
+            padding: 8px 0;
+            color: var(--text);
+            font-size: 14px;
+            letter-spacing: 0;
+            text-align: right;
+            text-transform: none;
+        }
+
+        .proposal-price-row input,
+        .proposal-price-row textarea {
+            width: 100%;
+            min-height: 36px;
+            padding: 8px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #ffffff;
+            color: var(--text);
+            font-size: 13px;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        .proposal-price-row textarea { resize: vertical; }
+
+        .proposal-pricing-summary {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 6px 16px;
+            max-width: 340px;
+            margin: 16px 0 0 auto;
+            font-size: 13px;
+        }
+
+        .proposal-pricing-summary dt { color: var(--muted); }
+        .proposal-pricing-summary dd { margin: 0; font-weight: 700; text-align: right; }
+        .proposal-pricing-summary .is-grand { padding-top: 6px; border-top: 1px solid var(--line); color: var(--text); font-size: 15px; }
+
+        .proposal-restore-banner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 12px;
+            padding: 10px 12px;
+            border: 1px solid rgba(184, 137, 43, 0.3);
+            border-radius: 8px;
+            background: #faf6ec;
+            color: #8a6414;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .proposal-restore-banner[hidden] { display: none; }
+        .proposal-restore-banner span { flex: 1 1 220px; }
+
+        .proposal-archive-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .proposal-archive-filters input,
+        .proposal-archive-filters select {
+            min-height: 40px;
+            padding: 8px 10px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fff;
+            font-size: 13px;
+        }
+
+        .proposal-archive-filters input { flex: 1 1 260px; }
+        .proposal-archive-clear { color: var(--muted); font-size: 13px; font-weight: 700; }
+        .proposal-archive-pages { margin-top: 14px; }
+        .proposal-pipeline-value { font-size: clamp(18px, 2vw, 26px) !important; overflow-wrap: anywhere; }
+
+        .proposal-section-item .proposal-icon-row {
+            grid-column: 2 / -1;
+            flex-wrap: wrap;
+        }
+
+        .proposal-section-item .proposal-icon-button {
+            width: 26px;
+            height: 26px;
+            padding: 0;
+        }
+
+        .proposal-icon-button svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .proposal-icon-button:disabled { opacity: 0.35; cursor: default; }
+        .proposal-icon-button:focus-visible { outline: 2px solid #b8892b; outline-offset: 1px; }
+
         .proposal-empty-state {
             padding: 20px;
             border: 1px dashed var(--line);
@@ -819,7 +956,8 @@
 
             .proposal-data-row,
             .proposal-timeline-row,
-            .proposal-team-row {
+            .proposal-team-row,
+            .proposal-price-row__numbers {
                 grid-template-columns: 1fr;
             }
 
@@ -851,13 +989,13 @@
         <div class="dashboard-status-grid">
             <div class="status-card">
                 <span class="metric-label">Saved Proposals</span>
-                <strong>{{ number_format($proposals->count()) }}</strong>
-                <p>Ready to edit or export.</p>
+                <strong>{{ number_format($proposalCount) }}</strong>
+                <p>{{ number_format($statusCounts['accepted'] ?? 0) }} accepted · {{ number_format(($statusCounts['sent'] ?? 0) + ($statusCounts['viewed'] ?? 0)) }} awaiting reply</p>
             </div>
             <div class="status-card">
                 <span class="metric-label">Pipeline Value</span>
-                <strong>${{ number_format($totalValue, 0) }}</strong>
-                <p>Stored proposal total.</p>
+                <strong class="proposal-pipeline-value">{{ $pipelineValue }}</strong>
+                <p>Open and accepted proposals, by currency.</p>
             </div>
         </div>
     </section>
@@ -920,7 +1058,8 @@
 
     <form id="proposal-builder" method="POST"
         action="{{ $isEditing ? route('admin.proposals.update', $builderProposal) : route('admin.proposals.store') }}"
-        enctype="multipart/form-data" data-proposal-builder data-builder-id="{{ $builderId }}">
+        enctype="multipart/form-data" data-proposal-builder data-builder-id="{{ $builderId }}"
+        data-saved-at="{{ $builderProposal?->updated_at?->toIso8601String() }}" data-has-errors="{{ $errors->any() ? '1' : '0' }}">
         @csrf
         @if ($isEditing)
             @method('PUT')
@@ -969,6 +1108,12 @@
                         <button type="button" class="ghost-button" data-ai-generate>Generate Draft</button>
                         <button type="button" class="button" data-ai-improve>Improve This Section</button>
                     </div>
+                </div>
+
+                <div class="proposal-restore-banner" data-restore-banner hidden role="status">
+                    <span data-restore-message>Unsaved changes from an earlier session were found.</span>
+                    <button type="button" class="button" data-restore-apply>Restore</button>
+                    <button type="button" class="ghost-button" data-restore-discard>Discard</button>
                 </div>
 
                 <div class="proposal-preview-stage">
@@ -1152,6 +1297,7 @@
                 </div>
                 <div class="proposal-rows" data-pricing-rows></div>
                 <button type="button" class="ghost-button" style="margin-top: 12px;" data-add-pricing>Add Pricing Item</button>
+                <dl class="proposal-pricing-summary" data-pricing-summary aria-live="polite"></dl>
             </section>
 
             <section class="panel panel-padded">
@@ -1172,7 +1318,7 @@
                 <div>
                     <span class="eyebrow">Export</span>
                     <h2>{{ $isEditing ? 'Export proposal' : 'Save to unlock exports' }}</h2>
-                    <p>PDF, Word, print, and share link options.</p>
+                    <p>PDF, Word, print, and share link options. Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>S</kbd> to save at any time.</p>
                 </div>
                 <div class="hero-actions" style="margin-top:0;">
                     <button type="submit" class="button">{{ $isEditing ? 'Save Proposal' : 'Generate Proposal' }}</button>
@@ -1193,6 +1339,22 @@
             <h2>Saved proposals</h2>
             <p>Edit, duplicate, export, or delete from one menu.</p>
         </div>
+
+        <form class="proposal-archive-filters" method="GET" action="{{ $isEditing ? route('admin.proposals.edit', $builderProposal) : route('admin.proposals.index') }}#proposal-archive">
+            <label class="sr-only" for="proposal-archive-search">Search proposals</label>
+            <input id="proposal-archive-search" type="search" name="q" value="{{ $archiveFilters['q'] }}" placeholder="Search number, reference, title or client">
+            <label class="sr-only" for="proposal-archive-status">Status</label>
+            <select id="proposal-archive-status" name="status">
+                <option value="">All statuses ({{ number_format($proposalCount) }})</option>
+                @foreach ($statuses as $status)
+                    <option value="{{ $status }}" @selected($archiveFilters['status'] === $status)>{{ ucfirst($status) }} ({{ number_format($statusCounts[$status] ?? 0) }})</option>
+                @endforeach
+            </select>
+            <button class="ghost-button" type="submit">Filter</button>
+            @if ($archiveFilters['q'] !== '' || $archiveFilters['status'])
+                <a class="proposal-archive-clear" href="{{ $isEditing ? route('admin.proposals.edit', $builderProposal) : route('admin.proposals.index') }}#proposal-archive">Clear</a>
+            @endif
+        </form>
 
         <div class="table-wrap">
             <table class="quote-table">
@@ -1252,14 +1414,22 @@
                     @empty
                         <tr>
                             <td colspan="6">
-                                <strong>No proposals created yet.</strong>
-                                <span>Generate the first proposal from the builder above.</span>
+                                @if ($archiveFilters['q'] !== '' || $archiveFilters['status'])
+                                    <strong>No proposals match these filters.</strong>
+                                    <span>Try another search or clear the filters.</span>
+                                @else
+                                    <strong>No proposals created yet.</strong>
+                                    <span>Generate the first proposal from the builder above.</span>
+                                @endif
                             </td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
+        @if ($proposals->hasPages())
+            <div class="proposal-archive-pages">{{ $proposals->links() }}</div>
+        @endif
     </section>
 
     <script>
@@ -1286,6 +1456,16 @@
             let selectedSectionId = null;
             let dragSectionId = null;
             let autosaveTimer = null;
+            let isDirty = false;
+            let isSubmitting = false;
+            const icons = {
+                up: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>',
+                down: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+                hide: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+                show: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/></svg>',
+                copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
+                remove: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+            };
 
             const uid = () => `section-${Date.now()}-${Math.random().toString(16).slice(2)}`;
             const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
@@ -1343,6 +1523,7 @@
 
             const scheduleAutosave = () => {
                 window.clearTimeout(autosaveTimer);
+                isDirty = true;
                 autosaveStatus.textContent = 'Editing';
                 autosaveTimer = window.setTimeout(() => {
                     collectSectionPayloads();
@@ -1357,6 +1538,27 @@
                     }));
                     autosaveStatus.textContent = 'Autosaved locally';
                 }, 500);
+            };
+
+            const lineTotal = (item) => {
+                const base = Number(item.quantity || 0) * Number(item.unit_price || 0);
+                const discount = Math.min(Number(item.discount || 0), base);
+                return base - discount + (base - discount) * (Number(item.tax_rate || 0) / 100);
+            };
+
+            const renderPricingSummary = () => {
+                const summary = form.querySelector('[data-pricing-summary]');
+                const total = pricingTotals();
+                summary.innerHTML = `
+                    <dt>Subtotal</dt><dd>${escapeHtml(money(total.subtotal))}</dd>
+                    <dt>Discount</dt><dd>${escapeHtml(money(total.discount))}</dd>
+                    <dt>Tax / VAT</dt><dd>${escapeHtml(money(total.tax))}</dd>
+                    <dt class="is-grand">Grand total</dt><dd class="is-grand">${escapeHtml(money(total.grand))}</dd>
+                `;
+                form.querySelectorAll('[data-line-total]').forEach((cell) => {
+                    const item = state.pricing[Number(cell.dataset.lineTotal)];
+                    if (item) cell.textContent = money(lineTotal(item));
+                });
             };
 
             const syncFormState = () => {
@@ -1426,9 +1628,11 @@
                             <span>${escapeHtml(section.type.replaceAll('_', ' '))}</span>
                         </button>
                         <span class="proposal-icon-row">
-                            <button type="button" class="proposal-icon-button" title="Hide or show" data-toggle-section="${section.id}">${section.is_visible === false ? 'S' : 'H'}</button>
-                            <button type="button" class="proposal-icon-button" title="Duplicate" data-duplicate-section="${section.id}">D</button>
-                            <button type="button" class="proposal-icon-button" title="Remove" data-remove-section="${section.id}">X</button>
+                            <button type="button" class="proposal-icon-button" title="Move up" aria-label="Move ${escapeHtml(section.title)} up" data-move-section="${section.id}" data-direction="-1" ${index === 0 ? 'disabled' : ''}>${icons.up}</button>
+                            <button type="button" class="proposal-icon-button" title="Move down" aria-label="Move ${escapeHtml(section.title)} down" data-move-section="${section.id}" data-direction="1" ${index === state.sections.length - 1 ? 'disabled' : ''}>${icons.down}</button>
+                            <button type="button" class="proposal-icon-button" title="${section.is_visible === false ? 'Show in export' : 'Hide from export'}" aria-label="${section.is_visible === false ? 'Show' : 'Hide'} ${escapeHtml(section.title)}" data-toggle-section="${section.id}">${section.is_visible === false ? icons.show : icons.hide}</button>
+                            <button type="button" class="proposal-icon-button" title="Duplicate" aria-label="Duplicate ${escapeHtml(section.title)}" data-duplicate-section="${section.id}">${icons.copy}</button>
+                            <button type="button" class="proposal-icon-button" title="Remove" aria-label="Remove ${escapeHtml(section.title)}" data-remove-section="${section.id}" ${state.sections.length < 2 ? 'disabled' : ''}>${icons.remove}</button>
                         </span>
                     `;
                     sectionList.append(item);
@@ -1454,18 +1658,25 @@
 
                 state.pricing.forEach((item, index) => {
                     const row = document.createElement('div');
-                    row.className = 'proposal-data-row';
+                    row.className = 'proposal-price-row';
                     row.innerHTML = `
-                        <input value="${escapeHtml(item.service_name)}" placeholder="Service" data-pricing-field="service_name" data-index="${index}">
-                        <textarea placeholder="Description" data-pricing-field="description" data-index="${index}">${escapeHtml(item.description)}</textarea>
-                        <input type="number" step="0.01" value="${escapeHtml(item.quantity)}" data-pricing-field="quantity" data-index="${index}">
-                        <input type="number" step="0.01" value="${escapeHtml(item.unit_price)}" data-pricing-field="unit_price" data-index="${index}">
-                        <input type="number" step="0.01" value="${escapeHtml(item.discount || 0)}" data-pricing-field="discount" data-index="${index}">
-                        <input type="number" step="0.01" value="${escapeHtml(item.tax_rate ?? 7.5)}" data-pricing-field="tax_rate" data-index="${index}">
-                        <button type="button" class="proposal-icon-button" data-remove-pricing="${index}">X</button>
+                        <div class="proposal-price-row__head">
+                            <label>Package<input value="${escapeHtml(item.package || 'Custom')}" data-pricing-field="package" data-index="${index}" maxlength="40"></label>
+                            <label>Service<input value="${escapeHtml(item.service_name)}" placeholder="Service name" data-pricing-field="service_name" data-index="${index}"></label>
+                            <button type="button" class="proposal-icon-button" style="align-self:end;" title="Remove item" aria-label="Remove ${escapeHtml(item.service_name || 'pricing item')}" data-remove-pricing="${index}">${icons.remove}</button>
+                        </div>
+                        <label>Description<textarea placeholder="What the client receives" data-pricing-field="description" data-index="${index}">${escapeHtml(item.description)}</textarea></label>
+                        <div class="proposal-price-row__numbers">
+                            <label>Qty<input type="number" min="0" step="0.01" value="${escapeHtml(item.quantity)}" data-pricing-field="quantity" data-index="${index}"></label>
+                            <label>Unit price<input type="number" min="0" step="0.01" value="${escapeHtml(item.unit_price)}" data-pricing-field="unit_price" data-index="${index}"></label>
+                            <label>Discount<input type="number" min="0" step="0.01" value="${escapeHtml(item.discount || 0)}" data-pricing-field="discount" data-index="${index}"></label>
+                            <label>VAT %<input type="number" min="0" step="0.01" value="${escapeHtml(item.tax_rate ?? 7.5)}" data-pricing-field="tax_rate" data-index="${index}"></label>
+                            <div class="proposal-price-row__total"><span>Line total</span><strong data-line-total="${index}">${escapeHtml(money(lineTotal(item)))}</strong></div>
+                        </div>
                     `;
                     wrap.append(row);
                 });
+                renderPricingSummary();
             };
 
             const renderTimelineRows = () => {
@@ -1476,13 +1687,13 @@
                     const row = document.createElement('div');
                     row.className = 'proposal-data-row proposal-timeline-row';
                     row.innerHTML = `
-                        <input value="${escapeHtml(item.phase_title)}" placeholder="Phase" data-timeline-field="phase_title" data-index="${index}">
-                        <textarea placeholder="Description" data-timeline-field="description" data-index="${index}">${escapeHtml(item.description)}</textarea>
-                        <input value="${escapeHtml(item.duration || '')}" placeholder="Duration" data-timeline-field="duration" data-index="${index}">
-                        <input type="date" value="${escapeHtml(item.start_date || '')}" data-timeline-field="start_date" data-index="${index}">
-                        <input type="date" value="${escapeHtml(item.end_date || '')}" data-timeline-field="end_date" data-index="${index}">
-                        <input value="${escapeHtml(item.status || 'Planned')}" data-timeline-field="status" data-index="${index}">
-                        <button type="button" class="proposal-icon-button" data-remove-timeline="${index}">X</button>
+                        <input value="${escapeHtml(item.phase_title)}" placeholder="Phase" aria-label="Phase title" data-timeline-field="phase_title" data-index="${index}">
+                        <textarea placeholder="Description" aria-label="Phase description" data-timeline-field="description" data-index="${index}">${escapeHtml(item.description)}</textarea>
+                        <input value="${escapeHtml(item.duration || '')}" placeholder="Duration" aria-label="Duration" data-timeline-field="duration" data-index="${index}">
+                        <input type="date" value="${escapeHtml(item.start_date || '')}" title="Start date" aria-label="Start date" data-timeline-field="start_date" data-index="${index}">
+                        <input type="date" value="${escapeHtml(item.end_date || '')}" title="End date" aria-label="End date" data-timeline-field="end_date" data-index="${index}">
+                        <input value="${escapeHtml(item.status || 'Planned')}" placeholder="Status" aria-label="Phase status" data-timeline-field="status" data-index="${index}">
+                        <button type="button" class="proposal-icon-button" title="Remove milestone" aria-label="Remove ${escapeHtml(item.phase_title || 'milestone')}" data-remove-timeline="${index}">${icons.remove}</button>
                     `;
                     wrap.append(row);
                 });
@@ -1496,11 +1707,11 @@
                     const row = document.createElement('div');
                     row.className = 'proposal-data-row proposal-team-row';
                     row.innerHTML = `
-                        <input value="${escapeHtml(item.name)}" placeholder="Name" data-team-field="name" data-index="${index}">
-                        <input value="${escapeHtml(item.role || '')}" placeholder="Role" data-team-field="role" data-index="${index}">
-                        <textarea placeholder="Bio" data-team-field="bio" data-index="${index}">${escapeHtml(item.bio || '')}</textarea>
-                        <input value="${escapeHtml(item.email || '')}" placeholder="Email" data-team-field="email" data-index="${index}">
-                        <button type="button" class="proposal-icon-button" data-remove-team="${index}">X</button>
+                        <input value="${escapeHtml(item.name)}" placeholder="Name" aria-label="Team member name" data-team-field="name" data-index="${index}">
+                        <input value="${escapeHtml(item.role || '')}" placeholder="Role" aria-label="Role" data-team-field="role" data-index="${index}">
+                        <textarea placeholder="Bio" aria-label="Short bio" data-team-field="bio" data-index="${index}">${escapeHtml(item.bio || '')}</textarea>
+                        <input type="email" value="${escapeHtml(item.email || '')}" placeholder="Email" aria-label="Email" data-team-field="email" data-index="${index}">
+                        <button type="button" class="proposal-icon-button" title="Remove team member" aria-label="Remove ${escapeHtml(item.name || 'team member')}" data-remove-team="${index}">${icons.remove}</button>
                     `;
                     wrap.append(row);
                 });
@@ -1734,6 +1945,28 @@
                 const toggle = event.target.closest('[data-toggle-section]');
                 const duplicate = event.target.closest('[data-duplicate-section]');
                 const remove = event.target.closest('[data-remove-section]');
+                const move = event.target.closest('[data-move-section]');
+
+                if (!select && !toggle && !duplicate && !remove && !move) {
+                    return;
+                }
+
+                if (move) {
+                    const from = state.sections.findIndex((section) => section.id === move.dataset.moveSection);
+                    const to = from + Number(move.dataset.direction);
+                    if (from > -1 && to >= 0 && to < state.sections.length) {
+                        const [section] = state.sections.splice(from, 1);
+                        state.sections.splice(to, 0, section);
+                        selectedSectionId = section.id;
+                        renderAll();
+                        sectionList.querySelector(`[data-move-section="${section.id}"][data-direction="${move.dataset.direction}"]:not(:disabled)`)?.focus();
+                    }
+                    return;
+                }
+
+                if (remove && !window.confirm('Remove this section from the proposal?')) {
+                    return;
+                }
 
                 if (select) {
                     selectedSectionId = select.dataset.selectSection;
@@ -1812,6 +2045,7 @@
 
                 if (pricingField) {
                     state.pricing[Number(pricingField.dataset.index)][pricingField.dataset.pricingField] = pricingField.value;
+                    renderPricingSummary();
                     renderPreview();
                     collectSectionPayloads();
                     scheduleAutosave();
@@ -1899,9 +2133,16 @@
                     return;
                 }
 
+                if (mode === 'generate' && section.body.trim() !== ''
+                    && !window.confirm(`Replace the current "${section.title}" text with a generated draft?`)) {
+                    return;
+                }
+
                 autosaveStatus.textContent = 'Writing';
 
-                const response = await fetch(aiUrl, {
+                let response;
+                try {
+                    response = await fetch(aiUrl, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1917,17 +2158,20 @@
                         client_company: state.proposal.client_company,
                         company_name: state.proposal.company_name,
                     }),
-                });
+                    });
+                } catch (error) {
+                    response = null;
+                }
 
-                if (!response.ok) {
-                    autosaveStatus.textContent = 'AI unavailable';
+                if (!response?.ok) {
+                    autosaveStatus.textContent = 'Writing assistant unavailable. Try again.';
                     return;
                 }
 
                 const data = await response.json();
                 section.body = data.content || section.body;
                 renderAll();
-                autosaveStatus.textContent = 'Section improved';
+                autosaveStatus.textContent = mode === 'generate' ? 'Draft generated' : 'Section polished';
             };
 
             form.querySelector('[data-ai-generate]').addEventListener('click', () => runAi('generate'));
@@ -1936,10 +2180,90 @@
             form.addEventListener('submit', () => {
                 syncFormState();
                 collectSectionPayloads();
+                isSubmitting = true;
+                window.clearTimeout(autosaveTimer);
+                localStorage.removeItem(storageKey);
             });
 
+            document.addEventListener('keydown', (event) => {
+                if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {
+                    event.preventDefault();
+                    form.requestSubmit();
+                }
+            });
+
+            window.addEventListener('beforeunload', (event) => {
+                if (isDirty && !isSubmitting) {
+                    event.preventDefault();
+                    event.returnValue = '';
+                }
+            });
+
+            // Offer the local autosave back when it is newer than the stored proposal.
+            const offerRestore = () => {
+                const banner = form.querySelector('[data-restore-banner]');
+                let saved = null;
+                try {
+                    saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+                } catch (error) {
+                    localStorage.removeItem(storageKey);
+                }
+
+                // A failed save already reopened with the submitted content.
+                if (!saved?.saved_at || form.dataset.hasErrors === '1') {
+                    localStorage.removeItem(storageKey);
+                    return;
+                }
+
+                const savedAt = new Date(saved.saved_at);
+                const storedAt = form.dataset.savedAt ? new Date(form.dataset.savedAt) : null;
+                if (storedAt && savedAt <= storedAt) {
+                    localStorage.removeItem(storageKey);
+                    return;
+                }
+
+                form.querySelector('[data-restore-message]').textContent =
+                    `Unsaved changes from ${savedAt.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })} were found on this device.`;
+                banner.hidden = false;
+
+                form.querySelector('[data-restore-apply]').addEventListener('click', () => {
+                    Object.assign(state.proposal, saved.proposal || {});
+                    Object.assign(state.settings, saved.settings || {});
+                    ['sections', 'pricing', 'timeline', 'team'].forEach((key) => {
+                        if (Array.isArray(saved[key])) state[key] = saved[key];
+                    });
+                    state.sections = state.sections.map((section) => ({ ...section, id: section.id || uid() }));
+                    selectedSectionId = state.sections[0]?.id || null;
+
+                    form.querySelectorAll('[data-field]').forEach((field) => {
+                        if (field.name !== 'proposal_template_id' && state.proposal[field.dataset.field] !== undefined) {
+                            field.value = state.proposal[field.dataset.field] ?? '';
+                        }
+                    });
+                    form.querySelectorAll('[data-setting]').forEach((field) => {
+                        const value = state.settings[field.dataset.setting];
+                        if (field.type === 'checkbox') field.checked = Boolean(value);
+                        else if (value !== undefined) field.value = value ?? '';
+                    });
+                    applyTemplate(state.proposal.proposal_template_id, false);
+                    banner.hidden = true;
+                    renderAll();
+                    autosaveStatus.textContent = 'Restored. Save to keep these changes.';
+                }, { once: true });
+
+                form.querySelector('[data-restore-discard]').addEventListener('click', () => {
+                    localStorage.removeItem(storageKey);
+                    banner.hidden = true;
+                }, { once: true });
+            };
+
             applyTemplate(state.proposal.proposal_template_id, false);
+            offerRestore();
             renderAll();
+            // The first render only draws the page; it is not an edit to autosave.
+            window.clearTimeout(autosaveTimer);
+            isDirty = false;
+            autosaveStatus.textContent = 'Ready';
         })();
     </script>
 @endsection

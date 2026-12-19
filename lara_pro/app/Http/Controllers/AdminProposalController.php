@@ -294,11 +294,24 @@ class AdminProposalController extends Controller
             ->orderBy('name')
             ->get();
 
+        $request = request();
+        $search = trim((string) $request->string('q'));
+        $statusFilter = in_array($request->string('status')->toString(), self::STATUSES, true)
+            ? $request->string('status')->toString()
+            : null;
+
         $proposals = Proposal::query()
             ->with('template')
+            ->when($search !== '', fn ($query) => $query->where(function ($matches) use ($search): void {
+                foreach (['proposal_number', 'reference_number', 'title', 'client_name', 'client_company'] as $column) {
+                    $matches->orWhere($column, 'like', '%'.$search.'%');
+                }
+            }))
+            ->when($statusFilter, fn ($query) => $query->where('status', $statusFilter))
             ->latest()
-            ->limit(12)
-            ->get();
+            ->paginate(12, ['*'], 'archive')
+            ->withQueryString()
+            ->fragment('proposal-archive');
 
         $statusCounts = Proposal::query()
             ->select('status')
@@ -308,17 +321,73 @@ class AdminProposalController extends Controller
             ->map(fn ($count): int => (int) $count)
             ->all();
 
-        $totalValue = (float) Proposal::query()->sum('grand_total');
+        // Proposals can be priced in different currencies, so the pipeline is summed per currency.
+        $pipelineValue = Proposal::query()
+            ->whereNotIn('status', ['rejected'])
+            ->selectRaw('currency, SUM(grand_total) as aggregate_total')
+            ->groupBy('currency')
+            ->orderBy('currency')
+            ->get()
+            ->map(fn ($row): string => strtoupper((string) ($row->currency ?: 'USD')).' '.number_format((float) $row->aggregate_total, 0))
+            ->implode(' · ');
 
         return view('admin.proposals.index', [
             'templates' => $templates,
             'proposals' => $proposals,
             'builderProposal' => $builderProposal,
-            'builderState' => $this->builderState($builderProposal),
+            'builderState' => $this->withOldInput($this->builderState($builderProposal)),
             'statuses' => self::STATUSES,
             'statusCounts' => $statusCounts,
-            'totalValue' => $totalValue,
+            'proposalCount' => array_sum($statusCounts),
+            'pipelineValue' => $pipelineValue !== '' ? $pipelineValue : 'USD 0',
+            'archiveFilters' => ['q' => $search, 'status' => $statusFilter],
         ]);
+    }
+
+    /**
+     * After a failed save the builder reopens with what was submitted, not with
+     * the last stored version, so a rejected upload does not discard the work.
+     */
+    private function withOldInput(array $state): array
+    {
+        $old = session()->getOldInput();
+
+        if (! is_array($old) || ! array_key_exists('sections_payload', $old)) {
+            return $state;
+        }
+
+        foreach (array_keys($state['proposal']) as $key) {
+            if (array_key_exists($key, $old)) {
+                $state['proposal'][$key] = $old[$key];
+            }
+        }
+
+        foreach (['primary_color', 'secondary_color', 'accent_color', 'font_family', 'header_style', 'footer_style', 'watermark'] as $key) {
+            if (array_key_exists($key, $old)) {
+                $state['settings'][$key] = $old[$key];
+            }
+        }
+        $state['settings']['page_numbering'] = filter_var($old['page_numbering'] ?? false, FILTER_VALIDATE_BOOL);
+
+        $sections = $this->decodePayload($old['sections_payload'] ?? null);
+        if ($sections !== []) {
+            $state['sections'] = $this->normalizeSections($sections);
+        }
+
+        foreach (['pricing' => 'pricing_payload', 'timeline' => 'timeline_payload', 'team' => 'team_payload'] as $key => $field) {
+            if (! array_key_exists($field, $old)) {
+                continue;
+            }
+
+            $items = array_values(array_filter($this->decodePayload($old[$field]), 'is_array'));
+            $state[$key] = match ($key) {
+                'pricing' => $items !== [] ? $this->normalizePricingItems($items)[0] : $state['pricing'],
+                'timeline' => $this->normalizeTimelineItems($items),
+                'team' => $this->normalizeTeamMembers($items),
+            };
+        }
+
+        return $state;
     }
 
     private function validateProposalRequest(Request $request): array
@@ -765,6 +834,43 @@ class AdminProposalController extends Controller
             return $base;
         }
 
-        return $existing.' '.$base.' The revised wording should be used as a polished client-facing section, with enough detail to support decision-making while keeping the proposal direct and easy to approve.';
+        $polished = $this->polishCopy($existing);
+
+        // Very short notes are expanded with the section's standard wording, once.
+        if (str_word_count($polished) < 25 && ! str_contains($polished, $base)) {
+            return $polished.' '.$base;
+        }
+
+        return $polished;
+    }
+
+    /**
+     * Tidy client-facing copy: collapse stray spacing, capitalise sentences,
+     * fix spacing around punctuation and end on a full stop. Paragraph breaks
+     * are kept.
+     */
+    private function polishCopy(string $text): string
+    {
+        $paragraphs = preg_split('/\R\s*\R/u', $text) ?: [$text];
+
+        $paragraphs = array_map(function (string $paragraph): string {
+            $paragraph = trim((string) preg_replace('/[ \t]+/u', ' ', $paragraph));
+            $paragraph = (string) preg_replace('/\s+([,.;:!?])/u', '$1', $paragraph);
+            $paragraph = (string) preg_replace('/([,;:])(?=\p{L})/u', '$1 ', $paragraph);
+            $paragraph = (string) preg_replace('/\bi\b/u', 'I', $paragraph);
+            $paragraph = (string) preg_replace_callback(
+                '/(^|[.!?]\s+)(\p{Ll})/u',
+                fn (array $match): string => $match[1].mb_strtoupper($match[2]),
+                $paragraph
+            );
+
+            if ($paragraph !== '' && ! preg_match('/[.!?:"\')]$/u', $paragraph)) {
+                $paragraph .= '.';
+            }
+
+            return $paragraph;
+        }, $paragraphs);
+
+        return implode("\n\n", array_filter($paragraphs, fn (string $paragraph): bool => $paragraph !== ''));
     }
 }
