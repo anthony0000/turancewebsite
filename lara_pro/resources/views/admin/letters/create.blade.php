@@ -125,7 +125,10 @@
         .letter-drafts a { color: var(--accent-soft); }
         .letter-drafts select { max-width: 300px; }
 
-        .letter-save-status { margin: 0; color: #34734e; font-weight: 700; }
+        .letter-delete-draft { min-height: 38px; padding: 0 14px; border: 1px solid rgba(185, 74, 61, .3); border-radius: 6px; background: #fff; color: #9f352f; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .letter-delete-draft:hover { background: rgba(185, 74, 61, .08); }
+        .letter-actions-note kbd { padding: 1px 5px; border: 1px solid #ece6d9; border-radius: 4px; background: #faf6ec; font: inherit; font-size: 12px; }
+        .letter-actions-note [data-dirty-note].is-dirty { color: #8a6414; font-weight: 700; }
 
         .letter-editor .form-help {
             margin: -7px 0 0;
@@ -552,7 +555,14 @@
         <div class="letter-drafts">
             <div class="letter-drafts-title"><strong>{{ $draft ? 'Editing saved draft' : 'New document' }}</strong><span>{{ $draft ? 'Changes can be saved to this draft.' : 'Start writing or open a previous draft.' }}</span></div>
             <div class="letter-drafts-controls">
-                <a class="letter-new-link" href="{{ route('admin.letters.create') }}">+ New letter</a>
+                <a class="letter-new-link" href="{{ route('admin.letters.create') }}" data-leave-link>+ New letter</a>
+                @if ($draft)
+                    <form method="POST" action="{{ route('admin.letters.drafts.destroy', $draft) }}" data-delete-draft>
+                        @csrf
+                        @method('DELETE')
+                        <button class="letter-delete-draft" type="submit">Delete draft</button>
+                    </form>
+                @endif
                 @if ($drafts->isNotEmpty())
                     <label for="saved_letter">Saved drafts</label>
                     <select id="saved_letter" aria-label="Open a saved draft" data-draft-picker>
@@ -567,10 +577,6 @@
             </div>
         </div>
 
-        @if (session('status'))
-            <p class="letter-save-status" role="status">{{ session('status') }}</p>
-        @endif
-
         @if ($errors->any())
             <div class="validation-summary">
                 <strong>Complete the highlighted document details.</strong>
@@ -584,7 +590,7 @@
 
         <div class="letter-workspace">
             <form class="panel panel-padded letter-editor" method="POST" action="{{ $draft ? route('admin.letters.drafts.update', $draft) : route('admin.letters.drafts.store') }}"
-                data-letter-form>
+                data-letter-form data-unsaved="{{ $errors->any() ? '1' : '0' }}">
                 @csrf
 
                 <section class="form-section">
@@ -668,7 +674,7 @@
                             <div id="body" class="letter-rich-editor" contenteditable="true" role="textbox" aria-multiline="true"
                                 aria-labelledby="body-label" data-placeholder="Write the main message here..." data-body-editor>{!! \App\Support\LetterBody::clean($letter['body']) !!}</div>
                             <input type="hidden" name="body" value="{{ $letter['body'] }}" data-letter-field="body">
-                            <p class="form-help">Format your message with bold, italic, underline, and lists.</p>
+                            <p class="form-help">Format with bold, italic, underline and lists. <span data-word-count>0 words</span></p>
                         </div>
                     </div>
                 </section>
@@ -699,10 +705,11 @@
                 </section>
 
                 <div class="letter-actions">
-                    <p class="letter-actions-note">The generated PDF uses the same letterhead background shown in the preview.</p>
+                    <p class="letter-actions-note"><span data-dirty-note>All changes saved.</span> Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>S</kbd> to save a draft.</p>
                     <div class="letter-action-buttons">
                         <button class="ghost-button" type="reset">Clear edits</button>
-                        <button class="ghost-button" type="submit" formnovalidate>Save draft</button>
+                        <button class="ghost-button" type="submit" formnovalidate data-save-draft>Save draft</button>
+                        <button class="ghost-button" type="submit" formaction="{{ route('admin.letters.pdf') }}" formtarget="_blank" name="disposition" value="inline" data-pdf-button>Preview PDF</button>
                         <button class="button" type="submit" formaction="{{ route('admin.letters.pdf') }}" data-pdf-button>Download PDF</button>
                     </div>
                 </div>
@@ -726,7 +733,7 @@
                     </div>
                 </div>
                 <p class="letter-preview-guidance">The page uses the same type size and writing area as the PDF.</p>
-                <p class="letter-preview-overflow" data-preview-overflow role="status">This document continues onto another PDF page. The preview shows page one; the export keeps text clear of the letterhead footer.</p>
+                <p class="letter-preview-overflow" data-preview-overflow role="status">This document continues onto another PDF page. The preview shows page one; use <strong>Preview PDF</strong> to check every page before downloading.</p>
             </section>
         </div>
     </div>
@@ -746,6 +753,10 @@
             const previewContent = previewDocument?.querySelector('.letter-content');
             const overflowNotice = document.querySelector('[data-preview-overflow]');
             const initialBody = editor.innerHTML;
+            const wordCount = form.querySelector('[data-word-count]');
+            const dirtyNote = form.querySelector('[data-dirty-note]');
+            let savedSnapshot = '';
+            let allowUnload = false;
             const allowed = new Set(['P', 'BR', 'STRONG', 'EM', 'U', 'UL', 'OL', 'LI']);
 
             const cleanNode = (node, destination) => {
@@ -778,7 +789,7 @@
 
                 return Number.isNaN(date.getTime())
                     ? value
-                    : date.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+                    : date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
             };
 
             const updatePreview = () => {
@@ -809,7 +820,27 @@
                 if (previewContent && overflowNotice) {
                     overflowNotice.classList.toggle('is-visible', previewContent.scrollHeight > previewContent.clientHeight + 2);
                 }
+
+                if (wordCount) {
+                    const words = editor.textContent.trim().split(/\s+/).filter(Boolean).length;
+                    wordCount.textContent = `${words.toLocaleString()} ${words === 1 ? 'word' : 'words'}`;
+                }
+
+                if (dirtyNote) {
+                    const dirty = isDirty();
+                    dirtyNote.textContent = dirty ? 'Unsaved changes.' : 'All changes saved.';
+                    dirtyNote.classList.toggle('is-dirty', dirty);
+                }
             };
+
+            const snapshot = () => {
+                const data = new FormData(form);
+                data.delete('_token');
+                data.set('body', bodyHtml());
+                return JSON.stringify([...data.entries()]);
+            };
+            const isDirty = () => savedSnapshot !== '' && snapshot() !== savedSnapshot;
+            const confirmLeave = () => !isDirty() || window.confirm('You have unsaved changes to this letter. Leave without saving?');
 
             const sizePreview = () => {
                 if (!previewSheet || !previewDocument) return;
@@ -834,7 +865,7 @@
                 document.execCommand('insertText', false, event.clipboardData.getData('text/plain'));
             });
             editor.addEventListener('input', updatePreview);
-            form.querySelector('[data-pdf-button]').addEventListener('click', event => {
+            form.querySelectorAll('[data-pdf-button]').forEach(button => button.addEventListener('click', event => {
                 updatePreview();
                 if (!editor.textContent.trim()) {
                     event.preventDefault();
@@ -843,17 +874,63 @@
                 } else {
                     editor.removeAttribute('aria-invalid');
                 }
+            }));
+            const draftPicker = document.querySelector('[data-draft-picker]');
+            const currentDraft = draftPicker?.value ?? '';
+            draftPicker?.addEventListener('change', event => {
+                if (!event.target.value) return;
+                if (!confirmLeave()) {
+                    event.target.value = currentDraft;
+                    return;
+                }
+                allowUnload = true;
+                window.location.assign(event.target.value);
             });
-            document.querySelector('[data-draft-picker]')?.addEventListener('change', event => {
-                if (event.target.value) window.location.assign(event.target.value);
+            document.querySelectorAll('[data-leave-link]').forEach(link => link.addEventListener('click', event => {
+                if (!confirmLeave()) event.preventDefault();
+                else allowUnload = true;
+            }));
+            document.querySelector('[data-delete-draft]')?.addEventListener('submit', event => {
+                if (!window.confirm('Delete this saved draft? This cannot be undone.')) {
+                    event.preventDefault();
+                    return;
+                }
+                allowUnload = true;
             });
             form.addEventListener('input', updatePreview);
             form.addEventListener('change', updatePreview);
-            form.addEventListener('reset', () => window.requestAnimationFrame(() => {
-                editor.innerHTML = initialBody;
+            form.addEventListener('reset', event => {
+                if (isDirty() && !window.confirm('Clear all edits made since the page was opened?')) {
+                    event.preventDefault();
+                    return;
+                }
+                window.requestAnimationFrame(() => {
+                    editor.innerHTML = initialBody;
+                    updatePreview();
+                });
+            });
+            form.addEventListener('submit', event => {
                 updatePreview();
-            }));
-            form.addEventListener('submit', updatePreview);
+                // A PDF download keeps this page open, so only lift the guard briefly.
+                allowUnload = true;
+                window.setTimeout(() => { allowUnload = false; }, 1500);
+                if (event.submitter?.hasAttribute('data-save-draft')) savedSnapshot = snapshot();
+            });
+            document.addEventListener('keydown', event => {
+                if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {
+                    event.preventDefault();
+                    form.requestSubmit(form.querySelector('[data-save-draft]'));
+                }
+            });
+            window.addEventListener('beforeunload', event => {
+                if (!allowUnload && isDirty()) {
+                    event.preventDefault();
+                    event.returnValue = '';
+                }
+            });
+            updatePreview();
+            // After a failed submit the form holds input that was never stored.
+            savedSnapshot = form.dataset.unsaved === '1' ? 'unsaved' : snapshot();
             updatePreview();
             sizePreview();
         })();

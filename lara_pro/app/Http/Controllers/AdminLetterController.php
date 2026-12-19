@@ -53,6 +53,13 @@ class AdminLetterController extends Controller
         return redirect()->route('admin.letters.drafts.edit', $draft)->with('status', 'Letter draft updated.');
     }
 
+    public function destroyDraft(LetterDraft $draft): RedirectResponse
+    {
+        $draft->delete();
+
+        return redirect()->route('admin.letters.create')->with('status', 'Letter draft deleted.');
+    }
+
     private function draftFields(Request $request): array
     {
         $fields = $request->validate([
@@ -107,8 +114,11 @@ class AdminLetterController extends Controller
 
         DocumentTypography::registerDompdfFonts($pdf->getDomPDF());
 
-        return $pdf->download(Str::slug(
-            ($validated['document_type'] ?: 'letter').' '.$validated['recipient_name']
-        ).'.pdf');
+        $fileName = Str::slug(($validated['document_type'] ?: 'letter').' '.$validated['recipient_name']).'.pdf';
+
+        // "Preview PDF" opens the exact export in a new tab instead of downloading it.
+        return $request->input('disposition') === 'inline'
+            ? $pdf->stream($fileName)
+            : $pdf->download($fileName);
     }
 }

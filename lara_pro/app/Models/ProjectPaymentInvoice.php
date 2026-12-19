@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -88,6 +89,37 @@ class ProjectPaymentInvoice extends Model
     public function receipts(): HasMany
     {
         return $this->hasMany(ProjectPaymentReceipt::class);
+    }
+
+    /**
+     * Client payments recorded against this invoice in its own currency.
+     * Uses a preloaded `received_total` (see withReceivedTotal) when present.
+     */
+    public function amountReceived(): float
+    {
+        if (array_key_exists('received_total', $this->attributes)) {
+            return round((float) $this->attributes['received_total'], 2);
+        }
+
+        return round((float) $this->receipts()
+            ->whereIn('payment_type', ProjectPaymentReceipt::CLIENT_PAYMENT_TYPES)
+            ->where('currency', $this->currency)
+            ->sum('amount'), 2);
+    }
+
+    public function amountOutstanding(): float
+    {
+        return $this->isPaid() ? 0.0 : max(0.0, round((float) $this->total_amount - $this->amountReceived(), 2));
+    }
+
+    /** Adds `received_total`: client payments in each invoice's own currency. */
+    public function scopeWithReceivedTotal(Builder $query): Builder
+    {
+        return $query->withSum([
+            'receipts as received_total' => fn (Builder $receipts) => $receipts
+                ->whereIn('payment_type', ProjectPaymentReceipt::CLIENT_PAYMENT_TYPES)
+                ->whereColumn('project_payment_receipts.currency', 'project_payment_invoices.currency'),
+        ], 'amount');
     }
 
     public function isPaid(): bool

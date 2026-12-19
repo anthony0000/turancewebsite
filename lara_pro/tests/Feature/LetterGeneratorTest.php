@@ -162,3 +162,70 @@ it('keeps a letter with recipient details and a sign-off on one PDF page when it
     $shortBlocksResponse->assertOk();
     expect(preg_match_all('~/Type\s*/Page\b~', $shortBlocksResponse->getContent()))->toBe(1);
 });
+
+it('keeps numbered lists counting across pages and merges items into one list per page', function () {
+    $items = implode('', array_map(fn (int $number) => '<li>Item '.$number.' '.str_repeat('renewal detail ', 12).'</li>', range(1, 30)));
+    $pages = LetterPageLayout::pages(['body' => LetterBody::clean('<p>Intro.</p><ol>'.$items.'</ol>')]);
+
+    expect(count($pages))->toBeGreaterThan(1);
+
+    $expected = 1;
+    foreach ($pages as $page) {
+        expect(substr_count($page['body'], '<ol'))->toBe(1);
+        preg_match('/<ol(?: start="(\d+)")?>/', $page['body'], $match);
+        expect((int) ($match[1] ?? 1))->toBe($expected);
+        $expected += substr_count($page['body'], '<li>');
+    }
+    expect($expected - 1)->toBe(30);
+});
+
+it('keeps inline formatting when a long paragraph is split across pages', function () {
+    $paragraph = '<p>'.str_repeat('Plain words then <strong>bold words</strong> and <em>italic text</em> plus <u>underline</u>. ', 120).'</p>';
+    $pages = LetterPageLayout::pages(['body' => LetterBody::clean($paragraph)]);
+
+    expect(count($pages))->toBeGreaterThan(1);
+    foreach ($pages as $page) {
+        expect(substr_count($page['body'], '<strong>'))->toBeGreaterThan(0)
+            ->and(substr_count($page['body'], '<strong>'))->toBe(substr_count($page['body'], '</strong>'))
+            ->and(substr_count($page['body'], '<em>'))->toBe(substr_count($page['body'], '</em>'));
+    }
+
+    $words = fn (string $html) => preg_split('/\s+/u', trim(strip_tags($html)), -1, PREG_SPLIT_NO_EMPTY);
+    expect($words(implode(' ', array_column($pages, 'body'))))->toBe($words($paragraph));
+});
+
+it('previews the letter PDF inline and deletes saved drafts', function () {
+    $session = [
+        config('luxury-quotes.admin.session_key', 'luxury_quote_admin_authenticated') => true,
+        'luxury_quote_admin_email' => 'admin@example.com',
+    ];
+
+    $this->withSession($session)
+        ->post(route('admin.letters.pdf'), [
+            'document_type' => 'Official Letter',
+            'date' => '2026-12-19',
+            'recipient_name' => 'Amaka Okafor',
+            'greeting' => 'Dear Amaka,',
+            'body' => '<p>Preview only.</p>',
+            'closing' => 'Kind regards,',
+            'signatory_name' => 'Tony Stark',
+            'disposition' => 'inline',
+        ])
+        ->assertOk()
+        ->assertHeader('Content-Disposition', 'inline; filename=official-letter-amaka-okafor.pdf');
+
+    $draft = LetterDraft::query()->create(['content' => ['subject' => 'Old draft']]);
+
+    $this->withSession($session)
+        ->get(route('admin.letters.drafts.edit', $draft))
+        ->assertOk()
+        ->assertSee('Delete draft')
+        ->assertSee('Preview PDF')
+        ->assertDontSee('letter-save-status');
+
+    $this->withSession($session)
+        ->delete(route('admin.letters.drafts.destroy', $draft))
+        ->assertRedirect(route('admin.letters.create'));
+
+    expect(LetterDraft::query()->count())->toBe(0);
+});

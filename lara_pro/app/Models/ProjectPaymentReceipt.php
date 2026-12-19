@@ -16,6 +16,9 @@ class ProjectPaymentReceipt extends Model
         'other_payment' => 'Other payment',
     ];
 
+    /** Payment types that settle a client's payment invoice. */
+    public const CLIENT_PAYMENT_TYPES = ['project_part_payment', 'project_full_payment'];
+
     protected $fillable = [
         'project_id',
         'project_payment_invoice_id',

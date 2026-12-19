@@ -58,6 +58,30 @@
     .ppi-meta-row strong { text-align: right; }
     .ppi-paid-note { padding: 14px; border-radius: 12px; background: #eaf8f0; color: #16633f; line-height: 1.5; }
     .ppi-payment-form { display: grid; gap: 12px; }
+    .ppi-record-card { scroll-margin-top: 90px; }
+    .ppi-balance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+    .ppi-balance div { padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fcfaf5; }
+    .ppi-balance dt { color: var(--muted); font-size: 12px; font-weight: 700; }
+    .ppi-balance dd { margin: 4px 0 0; font-size: 15px; font-weight: 800; overflow-wrap: anywhere; }
+    .ppi-balance .ppi-balance__due { border-color: rgba(184, 137, 43, .35); background: #faf6ec; }
+    .ppi-balance-track { height: 6px; margin-bottom: 16px; overflow: hidden; border-radius: 999px; background: #f1ece2; }
+    .ppi-balance-track span { display: block; height: 100%; border-radius: inherit; background: #157347; }
+    .ppi-record-form { padding-top: 4px; }
+    .ppi-record-form small { color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .ppi-record-form [data-record-type-hint]:empty { display: none; }
+    .ppi-record-form [data-record-type-hint] { color: #8a6414; font-weight: 700; }
+    .ppi-record-row { display: grid; grid-template-columns: minmax(0, 1fr) 86px; gap: 10px; }
+    .ppi-record-currency input { text-transform: uppercase; }
+    .ppi-record-hint { margin: 0; color: var(--muted); font-size: 13px; }
+    .ppi-optional { color: var(--muted); font-size: 12px; font-weight: 400; }
+    .ppi-record-more { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .ppi-record-more > summary { padding: 10px 12px; color: #4a4438; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .ppi-record-more[open] > summary { border-bottom: 1px solid var(--line); }
+    .ppi-record-more > .field, .ppi-record-more > form { margin: 12px; }
+    .ppi-mark-paid { margin-top: 14px; background: #fcfaf5; }
+    .ppi-quick-pay { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border: 1px solid rgba(184, 137, 43, .35); border-radius: 8px; background: #faf6ec; color: #8a6414 !important; font-size: 12px; font-weight: 800; white-space: nowrap; }
+    .ppi-quick-pay:hover { background: #f3e9cf; }
+    .ppi-row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
     .ppi-receipt-grid { display: grid; grid-template-columns: minmax(300px, .8fr) minmax(0, 1.2fr); gap: 18px; align-items: start; }
     .ppi-upload-note { padding: 13px 15px; border: 1px solid #d9e7df; border-radius: 12px; background: #fbf9f4; color: #38604b; font-size: 14px; line-height: 1.55; }
     .ppi-file-input { padding: 13px; border: 1px dashed #d9cfbc; border-radius: 12px; background: #fbf9f4; }

@@ -5,6 +5,7 @@ use App\Models\ProposalSection;
 use App\Models\ProposalTemplate;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 
 uses(RefreshDatabase::class);
 
@@ -139,4 +140,100 @@ it('embeds the default Turance logo when a proposal has no custom logo', functio
         ->toContain('Proposal use &amp; intellectual property')
         ->toContain('Confidential / evaluation only')
         ->toContain('No reuse or implementation');
+});
+
+it('polishes section copy without adding writer instructions or repeating itself', function () {
+    $session = [
+        config('luxury-quotes.admin.session_key', 'luxury_quote_admin_authenticated') => true,
+        'luxury_quote_admin_email' => 'admin@example.com',
+    ];
+    $body = 'we will deliver the portal in three phases , each with a review point and a clear owner so decisions stay quick and well informed throughout the engagement';
+
+    $polished = $this->withSession($session)
+        ->postJson(route('admin.proposals.ai.improve'), ['mode' => 'improve', 'type' => 'scope_of_work', 'body' => $body])
+        ->assertOk()
+        ->json('content');
+
+    expect($polished)->toStartWith('We will deliver the portal in three phases, each')
+        ->toEndWith('engagement.')
+        ->not->toContain('revised wording')
+        ->not->toContain('The scope includes discovery');
+
+    $again = $this->withSession($session)
+        ->postJson(route('admin.proposals.ai.improve'), ['mode' => 'improve', 'type' => 'scope_of_work', 'body' => $polished])
+        ->json('content');
+    expect($again)->toBe($polished);
+});
+
+it('reopens the builder with the submitted content after a failed save', function () {
+    $session = [
+        config('luxury-quotes.admin.session_key', 'luxury_quote_admin_authenticated') => true,
+        'luxury_quote_admin_email' => 'admin@example.com',
+    ];
+    $this->withSession($session)->get(route('admin.proposals.index'))->assertOk();
+    $template = ProposalTemplate::query()->firstOrFail();
+
+    $this->withSession($session)
+        ->from(route('admin.proposals.index'))
+        ->post(route('admin.proposals.store'), [
+            'proposal_template_id' => $template->id,
+            'title' => '',
+            'client_company' => 'Kept Client Ltd',
+            'company_name' => 'Turance Technologies',
+            'primary_color' => '#111111',
+            'secondary_color' => '#f3f4f0',
+            'accent_color' => '#e8b51f',
+            'font_family' => 'Urbanist',
+            'header_style' => 'Editorial split',
+            'footer_style' => 'Gold folio',
+            'sections_payload' => json_encode([['type' => 'custom', 'title' => 'Unsaved Custom Section', 'body' => 'Work in progress']]),
+            'pricing_payload' => json_encode([['service_name' => 'Unsaved service line', 'quantity' => 2, 'unit_price' => 150, 'tax_rate' => 0]]),
+        ])
+        ->assertRedirect(route('admin.proposals.index'))
+        ->assertSessionHasErrors('title');
+
+    $this->withSession($session)
+        ->get(route('admin.proposals.index'))
+        ->assertOk()
+        ->assertSee('Kept Client Ltd')
+        ->assertSee('Unsaved Custom Section')
+        ->assertSee('Unsaved service line');
+});
+
+it('searches and paginates the proposal archive and reports totals per currency', function () {
+    $session = [
+        config('luxury-quotes.admin.session_key', 'luxury_quote_admin_authenticated') => true,
+        'luxury_quote_admin_email' => 'admin@example.com',
+    ];
+    $this->withSession($session)->get(route('admin.proposals.index'))->assertOk();
+    $template = ProposalTemplate::query()->firstOrFail();
+
+    foreach (range(1, 14) as $number) {
+        $this->travel(1)->minutes();
+        Proposal::query()->create([
+            'proposal_template_id' => $template->id,
+            'proposal_number' => sprintf('TT-PROP-TEST-%03d', $number),
+            'public_token' => Str::random(48),
+            'status' => $number === 1 ? 'accepted' : 'draft',
+            'theme_key' => $template->theme_key,
+            'title' => $number === 1 ? 'Harbour Logistics Platform' : 'Proposal '.$number,
+            'company_name' => 'Turance Technologies',
+            'currency' => $number <= 2 ? 'NGN' : 'USD',
+            'grand_total' => 100,
+        ]);
+    }
+
+    $this->withSession($session)
+        ->get(route('admin.proposals.index'))
+        ->assertOk()
+        ->assertSee('NGN 200 · USD 1,200')
+        ->assertSee('TT-PROP-TEST-014')
+        ->assertDontSee('TT-PROP-TEST-001')
+        ->assertSee('archive=2', false);
+
+    $this->withSession($session)
+        ->get(route('admin.proposals.index', ['q' => 'Harbour']))
+        ->assertOk()
+        ->assertSee('TT-PROP-TEST-001')
+        ->assertDontSee('TT-PROP-TEST-014');
 });

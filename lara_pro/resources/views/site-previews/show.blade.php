@@ -39,6 +39,13 @@
         .pill--admin { border-color: rgba(216, 178, 115, .35); color: var(--gold-1); }
         .pill--admin::before { background: var(--gold-2); box-shadow: 0 0 0 3px rgba(216, 178, 115, .2); }
 
+        .brand-home { display: block; flex: none; border-radius: 6px; }
+        .brand-home:focus-visible, .site-link:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; }
+        .site-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgba(216, 178, 115, .35); border-radius: 99px; color: var(--gold-1); font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .2s, border-color .2s; }
+        .site-link:hover { border-color: var(--gold-2); background: rgba(216, 178, 115, .12); }
+        .site-link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .site-link__short { display: none; }
+
         .stage { position: relative; display: grid; flex: 1; min-height: 0; place-items: stretch center; overflow: auto; background: radial-gradient(120% 80% at 50% 0%, #15151c, var(--bg)); }
         .frame { position: relative; width: 100%; height: 100%; transition: width .35s cubic-bezier(.19, 1, .22, 1), margin .35s cubic-bezier(.19, 1, .22, 1); }
         .stage[data-device="tablet"] .frame, .stage[data-device="mobile"] .frame { height: calc(100% - 48px); margin: 24px 0; overflow: hidden; border-radius: 22px; box-shadow: 0 0 0 1px var(--line), 0 30px 80px -20px rgba(0, 0, 0, .8); }
@@ -53,13 +60,15 @@
             .devices { display: none; }
             .bar { gap: 12px; }
             .meta .pill:not(.pill--admin) { display: none; }
+            .site-link__long { display: none; }
+            .site-link__short { display: inline; }
         }
     </style>
 </head>
 <body>
     <header class="bar">
         <div class="brand">
-            <img class="brand-logo" src="{{ asset('/assets/img/logo/logo-label.png') }}" width="686" height="207" alt="Turance Technologies" decoding="async">
+            <a class="brand-home" href="{{ url('/') }}" target="_blank" rel="noopener noreferrer" title="Open the Turance Technologies website"><img class="brand-logo" src="{{ asset('/assets/img/logo/logo-label.png') }}" width="686" height="207" alt="Turance Technologies website" decoding="async"></a>
             <div class="brand-text">
                 <strong>{{ $preview->title }}</strong>
                 <span>Private preview{{ $preview->client_name ? ' for '.$preview->client_name : '' }}</span>
@@ -75,6 +84,10 @@
         @endunless
 
         <div class="meta">
+            <a class="site-link" href="{{ url('/') }}" target="_blank" rel="noopener noreferrer">
+                <span class="site-link__long">Visit Turance website</span><span class="site-link__short">Turance site</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
             @if ($isAdminView)
                 <span class="pill pill--admin" title="You are signed in as an admin, so this visit was not counted.">Admin view · not counted</span>
             @endif

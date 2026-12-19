@@ -25,6 +25,12 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Zm3 5h6M9 12h6"/></svg>
                 Receipts
             </a>
+            @if (\App\Support\AdminAccess::isFullAdmin())
+                <a class="ghost-button" href="{{ route('admin.project-payments.receipts.create') }}">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM4 11h16M8 15h3"/></svg>
+                    Record payment
+                </a>
+            @endif
             <a class="button" href="{{ route('admin.project-payments.create') }}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
                 New payment invoice
@@ -82,10 +88,11 @@
                             <td><div class="ppi-invoice-identity"><span class="ppi-invoice-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v5h4M10 12h6M10 16h4"/></svg></span><div><a href="{{ route('admin.project-payments.show', $invoice) }}">{{ $invoice->invoice_number }}</a><small>{{ $invoice->original_invoice_number ? 'Linked to '.$invoice->original_invoice_number : 'Progress invoice' }}</small></div></div></td>
                             <td><strong>{{ $invoice->project_title }}</strong><small>{{ $invoice->client_company }} · {{ $invoice->project?->project_number }}</small></td>
                             <td><div class="ppi-progress-cell"><div><strong>{{ number_format((float) $invoice->completion_percentage, 0) }}%</strong><span>complete</span></div><div class="ppi-progress-track"><span style="width:{{ min(100, max(0, (float) $invoice->completion_percentage)) }}%"></span></div></div></td>
-                            <td><strong class="ppi-amount-primary">{{ $invoice->currencySymbol() }}{{ number_format((float) $invoice->total_amount, 2) }}</strong><small>{{ $invoice->local_currency }} {{ number_format($invoice->local_total_amount, 0) }}</small></td>
+                            @php($received = $invoice->amountReceived())
+                            <td><strong class="ppi-amount-primary">{{ $invoice->currencySymbol() }}{{ number_format((float) $invoice->total_amount, 2) }}</strong><small>@if (! $invoice->isPaid() && $received > 0){{ $invoice->currencySymbol() }}{{ number_format($invoice->amountOutstanding(), 2) }} outstanding @else{{ $invoice->local_currency }} {{ number_format($invoice->local_total_amount, 0) }}@endif</small></td>
                             <td><strong class="ppi-date-primary">{{ $invoice->issue_date->format('M d, Y') }}</strong><small>{{ $invoice->due_date ? 'Due '.$invoice->due_date->format('M d') : $invoice->payment_terms }}</small></td>
-                            <td><span class="ppi-status {{ $invoice->isPaid() ? 'ppi-status--paid' : '' }}">{{ $invoice->isPaid() ? 'Paid' : 'Unpaid' }}</span></td>
-                            <td><a class="ppi-row-action" href="{{ route('admin.project-payments.show', $invoice) }}" aria-label="Open {{ $invoice->invoice_number }}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a></td>
+                            <td><span class="ppi-status {{ $invoice->isPaid() ? 'ppi-status--paid' : '' }}">{{ $invoice->isPaid() ? 'Paid' : ($received > 0 ? 'Part paid' : 'Unpaid') }}</span></td>
+                            <td><div class="ppi-row-actions">@if (! $invoice->isPaid() && \App\Support\AdminAccess::isFullAdmin())<a class="ppi-quick-pay" href="{{ route('admin.project-payments.show', $invoice) }}#record-payment">Record payment</a>@endif<a class="ppi-row-action" href="{{ route('admin.project-payments.show', $invoice) }}" aria-label="Open {{ $invoice->invoice_number }}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></a></div></td>
                         </tr>
                     @endforeach
                     </tbody>

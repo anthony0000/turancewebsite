@@ -23,7 +23,7 @@ class AdminProjectPaymentInvoiceController extends Controller
 {
     public function index(Request $request): View
     {
-        $query = ProjectPaymentInvoice::query()->with(['project', 'paidBy'])->latest('issue_date')->latest('id');
+        $query = ProjectPaymentInvoice::query()->with(['project', 'paidBy'])->withReceivedTotal()->latest('issue_date')->latest('id');
         $search = trim((string) $request->string('q'));
         $status = in_array($request->string('status')->toString(), ['unpaid', 'paid'], true)
             ? $request->string('status')->toString()
@@ -109,6 +109,8 @@ class AdminProjectPaymentInvoiceController extends Controller
             'canMarkPaid' => AdminAccess::isFullAdmin() && ! $projectPaymentInvoice->isPaid(),
             'canManagePayments' => AdminAccess::isFullAdmin(),
             'paymentTypes' => ProjectPaymentReceipt::TYPES,
+            'amountReceived' => $projectPaymentInvoice->amountReceived(),
+            'amountOutstanding' => $projectPaymentInvoice->amountOutstanding(),
         ]);
     }
 

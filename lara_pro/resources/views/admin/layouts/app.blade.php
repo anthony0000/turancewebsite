@@ -2235,7 +2235,7 @@
             @include('admin.layouts.responsive')
         }
 </style>
-        <link rel="stylesheet" href="{{ asset('/assets/css/admin-classic.css') }}?v=1.1">
+        <link rel="stylesheet" href="{{ asset('/assets/css/admin-classic.css') }}?v=1.2">
     @endif
 </head>
 
@@ -2328,13 +2328,21 @@
                 let isPaused = false;
                 const delay = alert.classList.contains('alert-danger') ? 8000 : 5000;
 
-                const remove = () => {
-                    if (isPaused || alert.classList.contains('is-dismissing')) {
+                const dismiss = () => {
+                    if (alert.classList.contains('is-dismissing')) {
                         return;
                     }
 
+                    window.clearTimeout(dismissTimer);
                     alert.classList.add('is-dismissing');
-                    window.setTimeout(() => alert.remove(), 220);
+                    alert.addEventListener('animationend', () => alert.remove(), { once: true });
+                    window.setTimeout(() => alert.remove(), 400);
+                };
+
+                const remove = () => {
+                    if (!isPaused) {
+                        dismiss();
+                    }
                 };
 
                 const schedule = (timeout = delay) => {
@@ -2342,7 +2350,7 @@
                     dismissTimer = window.setTimeout(remove, timeout);
                 };
 
-                alert.querySelector('[data-admin-alert-close]')?.addEventListener('click', remove);
+                alert.querySelector('[data-admin-alert-close]')?.addEventListener('click', dismiss);
                 alert.addEventListener('mouseenter', () => {
                     isPaused = true;
                     window.clearTimeout(dismissTimer);
