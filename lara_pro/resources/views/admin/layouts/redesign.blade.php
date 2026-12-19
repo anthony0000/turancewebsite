@@ -5761,27 +5761,48 @@ body.is-admin .admin-alert-stack .alert-warning {
     background: #faf6ec;
 }
 
+/* Toasts slide in from the right edge of the viewport and slide back out. */
+body.is-admin .admin-alert-stack .alert {
+    animation: admin-alert-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.is-admin .admin-alert-stack .alert:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+body.is-admin .admin-alert-stack .alert.is-dismissing {
+    animation: admin-alert-out 0.28s cubic-bezier(0.55, 0, 1, 0.45) both;
+}
+
 @keyframes admin-alert-in {
     from {
         opacity: 0;
-        transform: translateY(-8px) scale(0.98);
+        transform: translateX(calc(100% + 32px));
     }
 
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateX(0);
     }
 }
 
 @keyframes admin-alert-out {
     from {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateX(0);
     }
 
     to {
         opacity: 0;
-        transform: translateY(-6px) scale(.98);
+        transform: translateX(calc(100% + 32px));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.is-admin .admin-alert-stack .alert,
+    body.is-admin .admin-alert-stack .alert.is-dismissing {
+        animation-duration: 0.01s;
+        animation-delay: 0s;
     }
 }
 

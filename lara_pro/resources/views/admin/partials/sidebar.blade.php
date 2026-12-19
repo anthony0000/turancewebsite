@@ -44,7 +44,7 @@
 <aside class="ad-side" id="admin-sidebar" aria-label="Admin navigation" data-admin-sidebar>
     <div class="ad-side__top">
         <a class="ad-brand" href="{{ route($homeRoute) }}">
-            <span class="ad-brand__mark" aria-hidden="true">T</span>
+            <span class="ad-brand__mark" aria-hidden="true"><img src="{{ asset('/assets/img/logo/favicon.png') }}" width="60" height="68" alt="" decoding="async"></span>
             <span class="ad-brand__copy"><strong>{{ $brandName }}</strong><span>Admin workspace</span></span>
         </a>
         <button class="ad-side__toggle" type="button" data-sidebar-toggle aria-expanded="true" aria-label="Collapse navigation">
