@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use DOMDocument;
+use DOMElement;
 use DOMNode;
 
 class LetterBody
@@ -67,6 +68,34 @@ class LetterBody
             $inside .= self::render($child);
         }
 
-        return in_array($tag, self::ALLOWED, true) ? "<{$tag}>{$inside}</{$tag}>" : $inside;
+        if (! in_array($tag, self::ALLOWED, true)) {
+            return $inside;
+        }
+
+        return '<'.$tag.self::listAttributes($tag, $node).'>'.$inside.'</'.$tag.'>';
+    }
+
+    /**
+     * Lists keep only the two attributes pagination relies on: an ordered
+     * list's starting number and the marker-free continuation of an item
+     * that was split across pages.
+     */
+    private static function listAttributes(string $tag, DOMNode $node): string
+    {
+        if (! $node instanceof DOMElement || ! in_array($tag, ['ol', 'ul'], true)) {
+            return '';
+        }
+
+        $attributes = '';
+        $start = (int) $node->getAttribute('start');
+        if ($tag === 'ol' && $start > 1) {
+            $attributes .= ' start="'.$start.'"';
+        }
+
+        if ($node->hasAttribute('data-continued')) {
+            $attributes .= ' data-continued="1"';
+        }
+
+        return $attributes;
     }
 }

@@ -118,6 +118,12 @@
     margin-bottom: 0.25em;
 }
 
+/* The second half of a list item split across pages carries no new marker. */
+.letter-body ul[data-continued],
+.letter-body ol[data-continued] {
+    list-style-type: none;
+}
+
 .letter-signoff {
     margin-top: 16px;
 }

@@ -404,6 +404,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::post('/drafts', [AdminLetterController::class, 'storeDraft'])->name('drafts.store');
             Route::get('/drafts/{draft}/edit', [AdminLetterController::class, 'edit'])->name('drafts.edit');
             Route::post('/drafts/{draft}', [AdminLetterController::class, 'updateDraft'])->name('drafts.update');
+            Route::delete('/drafts/{draft}', [AdminLetterController::class, 'destroyDraft'])->name('drafts.destroy');
             Route::post('/pdf', [AdminLetterController::class, 'downloadPdf'])->name('pdf');
         });
     });
