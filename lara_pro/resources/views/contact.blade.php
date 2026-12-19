@@ -263,6 +263,6 @@
         </script>
         <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     @endif
-    <script src="{{ asset('/assets/js/obsidian.js') }}?v=1.1" defer></script>
+    <script src="{{ asset('/assets/js/obsidian.js') }}?v=1.2" defer></script>
     <script src="{{ asset('/assets/js/contact-reference.js') }}?v=1.3" defer></script>
 @endpush

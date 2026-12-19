@@ -150,8 +150,8 @@
                                     <span style="width: {{ $usage }}%"></span>
                                 </div>
                                 <span><strong>{{ number_format($preview->view_count) }}</strong> / {{ number_format($preview->max_views) }} opens</span>
-                                <span title="{{ $preview->expires_at->format('M j, Y g:i A').' '.$timezone }}">
-                                    {{ $preview->revoked_at ? 'Revoked '.$preview->revoked_at->diffForHumans() : ($preview->expires_at->isPast() ? 'Expired ' : 'Expires ').$preview->expires_at->diffForHumans() }}
+                                <span title="{{ $preview->expires_at->format('M j, Y g:i A').' '.$timezone }}" @if (! $preview->revoked_at && $preview->expires_at->isFuture()) data-sp-expires-at="{{ $preview->expires_at->getTimestamp() }}" @endif>
+                                    {{ $preview->revoked_at ? 'Revoked '.$preview->revoked_at->diffForHumans() : ($preview->expires_at->isPast() ? 'Expired '.$preview->expires_at->diffForHumans() : 'Expires in …') }}
                                 </span>
                             </div>
 
@@ -218,6 +218,23 @@
 
     <script>
         (() => {
+            const updateCountdowns = () => {
+                document.querySelectorAll('[data-sp-expires-at]').forEach((label) => {
+                    const secondsLeft = Math.max(0, Math.ceil((Number(label.dataset.spExpiresAt) * 1000 - Date.now()) / 1000));
+                    if (secondsLeft === 0) {
+                        label.textContent = 'Expired';
+                        return;
+                    }
+                    const days = Math.floor(secondsLeft / 86400);
+                    const hours = Math.floor(secondsLeft % 86400 / 3600);
+                    const minutes = Math.floor(secondsLeft % 3600 / 60);
+                    const seconds = secondsLeft % 60;
+                    label.textContent = `Expires in ${days ? `${days}d ` : ''}${hours}h ${minutes}m ${seconds}s`;
+                });
+            };
+            updateCountdowns();
+            setInterval(updateCountdowns, 1000);
+
             const message = document.querySelector('[data-sp-message]');
             const showMessage = (text, isError = false) => {
                 message.textContent = text;

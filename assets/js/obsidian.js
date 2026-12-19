@@ -15,15 +15,24 @@
   /* Text preparation ------------------------------------------------------ */
   let letterIndex = 0;
   $$("[data-split]").forEach((line) => {
-    const letters = [...line.textContent.trim()];
+    // Letters are grouped by word so a line can wrap between words, never inside one.
+    const words = line.textContent.trim().split(/\s+/);
+    let position = 0;
     line.textContent = "";
     line.setAttribute("aria-hidden", "true");
-    letters.forEach((letter) => {
-      const span = document.createElement("span");
-      span.className = "tn-letter";
-      span.style.setProperty("--i", letterIndex++);
-      span.textContent = letter;
-      line.append(span);
+    line.style.setProperty("--count", words.join("").length);
+    words.forEach((word, wordIndex) => {
+      const group = document.createElement("span");
+      group.className = "tn-word-group";
+      [...word].forEach((letter) => {
+        const span = document.createElement("span");
+        span.className = "tn-letter";
+        span.style.setProperty("--i", letterIndex++);
+        span.style.setProperty("--n", position++);
+        span.textContent = letter;
+        group.append(span);
+      });
+      line.append(group, wordIndex < words.length - 1 ? " " : "");
     });
   });
 

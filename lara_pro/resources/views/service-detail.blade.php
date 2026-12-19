@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="{{ asset('/assets/css/obsidian-pages.css') }}?v=1.2">
 @endpush
 @push('scripts')
-<script src="{{ asset('/assets/js/obsidian.js') }}?v=1.1" defer></script>
+<script src="{{ asset('/assets/js/obsidian.js') }}?v=1.2" defer></script>
 @endpush
 @section('content')
 @php

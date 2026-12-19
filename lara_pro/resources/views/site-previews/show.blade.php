@@ -78,7 +78,9 @@
             @if ($isAdminView)
                 <span class="pill pill--admin" title="You are signed in as an admin, so this visit was not counted.">Admin view · not counted</span>
             @endif
-            <span class="pill" title="{{ $preview->expires_at->format('M j, Y g:i A T') }}">Expires {{ $preview->expires_at->diffForHumans() }}</span>
+            <span class="pill" title="{{ $preview->expires_at->format('M j, Y g:i A T') }}">
+                <time datetime="{{ $preview->expires_at->toIso8601String() }}" data-preview-expiry="{{ $preview->expires_at->getTimestamp() }}">Expires in …</time>
+            </span>
         </div>
     </header>
 
@@ -95,6 +97,24 @@
 
     <script nonce="{{ $nonce }}">
         (() => {
+            const expiry = document.querySelector('[data-preview-expiry]');
+            const expiresAt = Number(expiry.dataset.previewExpiry) * 1000;
+            const updateCountdown = () => {
+                const secondsLeft = Math.max(0, Math.ceil((expiresAt - Date.now()) / 1000));
+                if (secondsLeft === 0) {
+                    expiry.textContent = 'Expired';
+                    return;
+                }
+
+                const days = Math.floor(secondsLeft / 86400);
+                const hours = Math.floor(secondsLeft % 86400 / 3600);
+                const minutes = Math.floor(secondsLeft % 3600 / 60);
+                const seconds = secondsLeft % 60;
+                expiry.textContent = `Expires in ${days ? `${days}d ` : ''}${hours}h ${minutes}m ${seconds}s`;
+            };
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
             const stage = document.querySelector('[data-stage]');
             const buttons = document.querySelectorAll('.devices button');
             buttons.forEach((button) => button.addEventListener('click', () => {

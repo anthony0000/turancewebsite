@@ -7,7 +7,7 @@
 <x-obsidian.head :intro="true" />
 @endpush
 @push('scripts')
-<script src="{{ asset('/assets/js/obsidian.js') }}?v=1.1" defer></script>
+<script src="{{ asset('/assets/js/obsidian.js') }}?v=1.2" defer></script>
 @endpush
 @section('content')
 @php
@@ -63,9 +63,13 @@
             <div class="tn-hero__vignette" aria-hidden="true"></div>
             <div class="tn-wrap tn-hero__content" data-hero-content>
                 <p class="tn-label">Creative technology company, Abuja</p>
-                <h1 id="hero-title" aria-label="Excellence, delivered."><span class="tn-line" data-depth="14"><span data-split>Excellence,</span></span> <span class="tn-line" data-depth="30"><span class="tn-line__gold" data-split>delivered.</span></span></h1>
+                <h1 id="hero-title" aria-label="Digital products, built to lead."><span class="tn-line" data-depth="10"><span data-split>Digital products,</span></span><span class="tn-line" data-depth="22"><span data-split>built to</span> <span class="tn-line__gold" data-split>lead.</span></span></h1>
                 <div class="tn-hero__row">
-                    <p>We design and build <span class="tn-visually-hidden">websites, mobile apps, custom software, SaaS platforms and brand identities</span><span class="tn-slot" aria-hidden="true"><span data-slot>websites</span></span><br>for businesses that intend to lead.</p>
+                    <p class="tn-hero__lede">We design and build <span class="tn-visually-hidden">websites, mobile apps, custom software, SaaS platforms and brand identities</span><span class="tn-slot" aria-hidden="true"><span data-slot>websites</span></span> <br>for ambitious teams, with care from first sketch to launch&nbsp;and&nbsp;beyond.</p>
+                    <div class="tn-hero__actions">
+                        <a class="tn-hero__link" href="#work">See selected work <span aria-hidden="true">↓</span></a>
+                        <a class="tn-hero__link tn-hero__link--quiet" href="#pricing">View pricing</a>
+                    </div>
                     <a class="tn-ring" href="{{ route('contact.show') }}" data-conversion="hero_project" data-magnet>
                         <span class="tn-visually-hidden">Start your project</span>
                         <svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="tn-ring-path" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text><textPath href="#tn-ring-path" textLength="458">START YOUR PROJECT ✦ START YOUR PROJECT ✦</textPath></text></svg>
@@ -73,7 +77,11 @@
                     </a>
                 </div>
             </div>
-            <div class="tn-wrap tn-hero__meta" aria-hidden="true"><span>9.0765° N, 7.3986° E</span><span class="tn-hero__clock" data-clock>Abuja</span><span class="tn-hero__cue">Scroll to explore</span></div>
+            <div class="tn-wrap tn-hero__meta">
+                <p class="tn-hero__trust"><span class="tn-hero__trust-dot" aria-hidden="true"></span><span>Trusted by teams at <strong>Rex Insurance</strong>, <strong>IHcPro</strong> and <strong>KiddoVista</strong></span></p>
+                <span class="tn-hero__clock" data-clock aria-hidden="true">Abuja</span>
+                <span class="tn-hero__cue" aria-hidden="true">Scroll to explore</span>
+            </div>
         </section>
 
         @if ($promoIsActive)

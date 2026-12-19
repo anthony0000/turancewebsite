@@ -71,13 +71,15 @@ it('serves a packaged site through a signed grant and enforces the open limit', 
     Storage::disk('public_uploads')->assertExists($preview->storage_prefix.'/index.html');
 
     $this->withSession(previewAdminSession())->get(route('admin.site-previews.index'))
-        ->assertOk()->assertSee('Client redesign')->assertSee(route('site-previews.show', $token));
+        ->assertOk()->assertSee('Client redesign')->assertSee(route('site-previews.show', $token))
+        ->assertSee('data-sp-expires-at=', false);
 
     $this->flushSession();
 
     $viewer = $this->get(route('site-previews.show', $token))
         ->assertOk()
         ->assertSee('sandbox="allow-scripts"', false)
+        ->assertSee('data-preview-expiry=', false)
         ->assertSee('assets/img/logo/logo-label.png')
         ->assertSee('Turance preview')
         ->assertDontSee('Admin view');

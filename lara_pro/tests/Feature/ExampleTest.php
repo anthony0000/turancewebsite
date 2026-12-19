@@ -5,7 +5,8 @@ it('returns a successful response', function () {
 
     $response
         ->assertStatus(200)
-        ->assertSee('aria-label="Excellence, delivered."', false)
+        ->assertSee('aria-label="Digital products, built to lead."', false)
+        ->assertSee('Trusted by teams at')
         ->assertSee('Start your project')
         ->assertSee('data-silk', false)
         ->assertDontSee('Web Authority Sharper')
