@@ -191,6 +191,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/', [AdminSitePreviewController::class, 'index'])->name('index');
             Route::post('/', [AdminSitePreviewController::class, 'store'])->name('store');
             Route::post('/proposal', [AdminSitePreviewController::class, 'storeProposal'])->name('proposal.store');
+            Route::patch('/{sitePreview}', [AdminSitePreviewController::class, 'update'])->name('update');
             Route::post('/{sitePreview}/revoke', [AdminSitePreviewController::class, 'revoke'])->name('revoke');
             Route::delete('/{sitePreview}', [AdminSitePreviewController::class, 'destroy'])->name('destroy');
         });

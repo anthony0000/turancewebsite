@@ -78,6 +78,7 @@ it('serves a packaged site through a signed grant and enforces the open limit', 
     $viewer = $this->get(route('site-previews.show', $token))
         ->assertOk()
         ->assertSee('sandbox="allow-scripts"', false)
+        ->assertSee('assets/img/logo/logo-label.png')
         ->assertSee('Turance preview')
         ->assertDontSee('Admin view');
     $frame = frameUrl($viewer);
@@ -191,6 +192,71 @@ it('deletes a website preview and its files', function () {
 
     expect(SitePreview::query()->count())->toBe(0);
     Storage::disk('public_uploads')->assertMissing($preview->storage_prefix.'/index.html');
+});
+
+it('creates a website preview with an ajax response and editable details', function () {
+    $this->withSession(previewAdminSession())
+        ->postJson(route('admin.site-previews.store'), [
+            'title' => 'Original site',
+            'client_name' => 'First client',
+            'max_views' => 3,
+            'expires_at' => now()->addDay()->format('Y-m-d H:i:s'),
+            'package' => previewPackage(['index.html' => '<h1>Hi</h1>']),
+        ])
+        ->assertCreated()
+        ->assertJsonPath('message', 'Preview link created with 1 file.');
+
+    $preview = SitePreview::query()->firstOrFail();
+    $token = $preview->share_token;
+
+    $this->withSession(previewAdminSession())->get(route('admin.site-previews.index'))
+        ->assertOk()
+        ->assertSee('data-sp-ajax', false)
+        ->assertSee(route('admin.site-previews.update', $preview));
+
+    $this->withSession(previewAdminSession())
+        ->patchJson(route('admin.site-previews.update', $preview), [
+            'title' => 'Updated site',
+            'client_name' => 'New client',
+            'max_views' => 1,
+            'expires_at' => now()->addDays(2)->format('Y-m-d H:i:s'),
+        ])
+        ->assertOk()
+        ->assertJsonPath('message', 'Preview details updated.');
+
+    $preview->refresh();
+    expect($preview->title)->toBe('Updated site')
+        ->and($preview->client_name)->toBe('New client')
+        ->and($preview->max_views)->toBe(1)
+        ->and($preview->share_token)->toBe($token);
+
+    $this->flushSession();
+    $this->get(route('site-previews.show', $token))->assertOk()->assertSee('Updated site')->assertSee('New client');
+    $this->get(route('site-previews.show', $token))->assertStatus(410);
+});
+
+it('validates preview edits and requires admin access', function () {
+    uploadPreview($this, ['index.html' => '<h1>Hi</h1>']);
+    $preview = SitePreview::query()->firstOrFail();
+
+    $this->withSession(previewAdminSession())
+        ->patchJson(route('admin.site-previews.update', $preview), [
+            'title' => '',
+            'max_views' => 0,
+            'expires_at' => now()->subMinute()->format('Y-m-d H:i:s'),
+        ])
+        ->assertUnprocessable()
+        ->assertJsonValidationErrors(['title', 'max_views', 'expires_at']);
+
+    expect($preview->fresh()->title)->toBe('Client redesign');
+
+    $this->flushSession();
+    $this->patchJson(route('admin.site-previews.update', $preview), [
+        'title' => 'Unauthorized change',
+        'max_views' => 1,
+        'expires_at' => now()->addDay()->format('Y-m-d H:i:s'),
+    ])->assertRedirect(route('admin.login'));
+    expect($preview->fresh()->title)->toBe('Client redesign');
 });
 
 it('shares an existing proposal through a limited link and closes its old public URL', function () {

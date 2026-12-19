@@ -21,11 +21,10 @@
 
         .bar { display: flex; flex: none; align-items: center; gap: 20px; min-height: var(--bar); padding: 10px clamp(14px, 2.4vw, 28px); border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--raised), var(--bg)); }
         .brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
-        .mark { display: grid; flex: none; width: 32px; height: 32px; place-items: center; border-radius: 9px; background: linear-gradient(135deg, var(--gold-1), var(--gold-2) 50%, var(--gold-3)); color: #120d05; font-weight: 700; font-size: 15px; }
+        .brand-logo { display: block; flex: none; width: 108px; height: auto; }
         .brand-text { min-width: 0; }
         .brand-text strong { display: block; overflow: hidden; font-size: 15px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
         .brand-text span { display: block; overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
-        .brand-text em { font-style: normal; background: linear-gradient(90deg, var(--gold-1), var(--gold-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
         .devices { display: flex; flex: none; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 11px; background: rgba(255, 255, 255, .03); }
         .devices button { display: grid; width: 38px; height: 32px; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--muted); cursor: pointer; transition: background .2s, color .2s; }
@@ -60,10 +59,10 @@
 <body>
     <header class="bar">
         <div class="brand">
-            <span class="mark" aria-hidden="true">T</span>
+            <img class="brand-logo" src="{{ asset('/assets/img/logo/logo-label.png') }}" width="686" height="207" alt="Turance Technologies" decoding="async">
             <div class="brand-text">
                 <strong>{{ $preview->title }}</strong>
-                <span><em>Turance Technologies</em> · Private preview{{ $preview->client_name ? ' for '.$preview->client_name : '' }}</span>
+                <span>Private preview{{ $preview->client_name ? ' for '.$preview->client_name : '' }}</span>
             </div>
         </div>
 

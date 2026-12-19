@@ -6,6 +6,7 @@ use App\Models\Proposal;
 use App\Models\SitePreview;
 use App\Support\AdminAccess;
 use App\Support\SitePreviewPackage;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -33,7 +34,7 @@ class AdminSitePreviewController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): RedirectResponse|JsonResponse
     {
         $data = $request->validate([
             'title' => ['required', 'string', 'max:150'],
@@ -70,6 +71,35 @@ class AdminSitePreviewController extends Controller
             $count = count($result['skipped']);
             $status .= ' Skipped '.$count.' unsupported '.Str::plural('file', $count).': '
                 .implode(', ', array_slice($result['skipped'], 0, 3)).($count > 3 ? '…' : '').'.';
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json(['message' => $status], 201);
+        }
+
+        return redirect()->route('admin.site-previews.index')->with('status', $status);
+    }
+
+    public function update(Request $request, SitePreview $sitePreview): RedirectResponse|JsonResponse
+    {
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:150'],
+            'client_name' => ['nullable', 'string', 'max:150'],
+            'max_views' => ['required', 'integer', 'min:1', 'max:100000'],
+            'expires_at' => ['required', 'date', 'after:now'],
+        ]);
+
+        $sitePreview->update([
+            'title' => $data['title'],
+            'client_name' => $data['client_name'] ?? null,
+            'max_views' => $data['max_views'],
+            'expires_at' => $data['expires_at'],
+        ]);
+
+        $status = 'Preview details updated.';
+
+        if ($request->expectsJson()) {
+            return response()->json(['message' => $status]);
         }
 
         return redirect()->route('admin.site-previews.index')->with('status', $status);

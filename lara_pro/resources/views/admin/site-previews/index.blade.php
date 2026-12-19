@@ -23,17 +23,13 @@
             <h1>Site previews</h1>
             <p>Share an interactive website build or a proposal through a link that expires, caps how many times it opens, and can be revoked at any moment. Opening a link yourself while signed in never uses up an open.</p>
         </div>
-        <div class="hero-callout">
+        <div class="hero-callout" data-sp-stats>
             <div class="callout-card"><span class="metric-label">Active links</span><strong>{{ number_format($stats['active']) }}</strong><p>Live and accepting opens.</p></div>
             <div class="callout-card"><span class="metric-label">Client opens</span><strong>{{ number_format($stats['opens']) }}</strong><p>Across every link created.</p></div>
         </div>
     </section>
 
-    @if ($errors->any())
-        <div class="alert alert-danger sp-error" role="alert">
-            <span>{{ $errors->first() }}</span>
-        </div>
-    @endif
+    <div class="alert alert-danger sp-error" role="alert" data-sp-message @unless ($errors->any()) hidden @endunless>{{ $errors->first() }}</div>
 
     <div class="sp-layout">
         <section class="panel panel-padded sp-create" aria-labelledby="sp-create-title">
@@ -49,7 +45,7 @@
                 </div>
             @endif
 
-            <form id="sp-panel-package" class="sp-form" role="tabpanel" aria-labelledby="sp-tab-package" method="post" action="{{ route('admin.site-previews.store') }}" enctype="multipart/form-data" @if ($activeTab !== 'package') hidden @endif>
+            <form id="sp-panel-package" class="sp-form" role="tabpanel" aria-labelledby="sp-tab-package" method="post" action="{{ route('admin.site-previews.store') }}" enctype="multipart/form-data" data-sp-ajax @if ($activeTab !== 'package') hidden @endif>
                 @csrf
                 <div class="field">
                     <label for="sp-title">Preview title</label>
@@ -70,6 +66,8 @@
                 @include('admin.site-previews.partials.limits', ['prefix' => 'pkg'])
 
                 <button class="button sp-submit" type="submit">Create share link</button>
+                <div class="sp-upload-progress" data-sp-progress hidden><div data-sp-progress-bar></div></div>
+                <p class="sp-field-hint" data-sp-progress-label role="status" aria-live="polite"></p>
 
                 <details class="sp-tips">
                     <summary>How to package a site</summary>
@@ -105,7 +103,7 @@
             @endif
         </section>
 
-        <section class="panel panel-padded sp-links" aria-labelledby="sp-list-title">
+        <section class="panel panel-padded sp-links" aria-labelledby="sp-list-title" data-sp-links>
             <div class="panel-head">
                 <span class="eyebrow">Links</span>
                 <h2 id="sp-list-title">Preview links</h2>
@@ -165,6 +163,34 @@
                                 </div>
                             @endif
 
+                            <details class="sp-edit">
+                                <summary class="sp-text-button">Edit details</summary>
+                                <form class="sp-form sp-edit__form" method="post" action="{{ route('admin.site-previews.update', $preview) }}" data-sp-ajax>
+                                    @csrf
+                                    @method('PATCH')
+                                    <div class="field">
+                                        <label for="sp-edit-title-{{ $preview->id }}">Preview title</label>
+                                        <input id="sp-edit-title-{{ $preview->id }}" type="text" name="title" value="{{ $preview->title }}" maxlength="150" required>
+                                    </div>
+                                    <div class="field">
+                                        <label for="sp-edit-client-{{ $preview->id }}">Client or recipient <span class="sp-optional">optional</span></label>
+                                        <input id="sp-edit-client-{{ $preview->id }}" type="text" name="client_name" value="{{ $preview->client_name }}" maxlength="150">
+                                    </div>
+                                    <div class="sp-row">
+                                        <div class="field">
+                                            <label for="sp-edit-views-{{ $preview->id }}">Max opens</label>
+                                            <input id="sp-edit-views-{{ $preview->id }}" type="number" name="max_views" value="{{ $preview->max_views }}" min="1" max="100000" required inputmode="numeric">
+                                        </div>
+                                        <div class="field">
+                                            <label for="sp-edit-expires-{{ $preview->id }}">Expires</label>
+                                            <input id="sp-edit-expires-{{ $preview->id }}" type="datetime-local" name="expires_at" value="{{ $preview->expires_at->format('Y-m-d\TH:i') }}" min="{{ now()->format('Y-m-d\TH:i') }}" required>
+                                        </div>
+                                    </div>
+                                    <p class="sp-field-hint">Times are in {{ $timezone }}. Changing a limit or expiry affects the existing link immediately.</p>
+                                    <button class="button" type="submit">Save changes</button>
+                                </form>
+                            </details>
+
                             <div class="sp-item__actions">
                                 <span class="sp-item__created">Created {{ $preview->created_at?->format('M j, Y') }}</span>
                                 <div>
@@ -192,6 +218,26 @@
 
     <script>
         (() => {
+            const message = document.querySelector('[data-sp-message]');
+            const showMessage = (text, isError = false) => {
+                message.textContent = text;
+                message.hidden = false;
+                message.setAttribute('role', isError ? 'alert' : 'status');
+                message.classList.toggle('alert-danger', isError);
+                message.classList.toggle('alert-success', !isError);
+                message.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            };
+            const refreshLinks = async () => {
+                const response = await fetch(window.location.href, { headers: { Accept: 'text/html' }, cache: 'no-store' });
+                if (!response.ok) throw new Error('Could not refresh the preview links.');
+                const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+                for (const selector of ['[data-sp-stats]', '[data-sp-links]']) {
+                    const current = document.querySelector(selector);
+                    const fresh = page.querySelector(selector);
+                    if (!current || !fresh) throw new Error('Could not refresh the preview links.');
+                    current.replaceWith(fresh);
+                }
+            };
             const tabs = document.querySelectorAll('[data-sp-tab]');
             tabs.forEach((tab) => tab.addEventListener('click', () => {
                 tabs.forEach((other) => {
@@ -201,15 +247,29 @@
                 });
             }));
 
-            document.querySelectorAll('[data-sp-preset]').forEach((chip) => chip.addEventListener('click', () => {
-                const input = document.getElementById(chip.dataset.spTarget);
-                input.value = chip.dataset.spPreset;
-                chip.parentElement.querySelectorAll('[data-sp-preset]').forEach((other) => other.setAttribute('aria-pressed', String(other === chip)));
-            }));
+            document.addEventListener('click', async (event) => {
+                const chip = event.target.closest('[data-sp-preset]');
+                if (chip) {
+                    const input = document.getElementById(chip.dataset.spTarget);
+                    input.value = chip.dataset.spPreset;
+                    chip.parentElement.querySelectorAll('[data-sp-preset]').forEach((other) => other.setAttribute('aria-pressed', String(other === chip)));
+                }
+
+                const button = event.target.closest('[data-sp-copy]');
+                if (!button) return;
+                try {
+                    await navigator.clipboard.writeText(button.dataset.spCopy);
+                    button.textContent = 'Copied';
+                } catch (_) {
+                    button.closest('.sp-url').querySelector('[data-sp-url]').select();
+                    button.textContent = 'Press ⌘C';
+                }
+                setTimeout(() => { button.textContent = 'Copy'; }, 1800);
+            });
 
             const drop = document.querySelector('[data-sp-drop]');
+            const input = drop?.querySelector('[data-sp-file]');
             if (drop) {
-                const input = drop.querySelector('[data-sp-file]');
                 const label = drop.querySelector('[data-sp-file-name]');
                 const original = label.textContent;
                 const show = () => {
@@ -229,22 +289,74 @@
                 });
             }
 
-            document.querySelectorAll('[data-sp-copy]').forEach((button) => button.addEventListener('click', async () => {
-                try {
-                    await navigator.clipboard.writeText(button.dataset.spCopy);
-                    button.textContent = 'Copied';
-                } catch (_) {
-                    button.closest('.sp-url').querySelector('[data-sp-url]').select();
-                    button.textContent = 'Press ⌘C';
-                }
-                setTimeout(() => { button.textContent = 'Copy'; }, 1800);
-            }));
-
-            document.querySelectorAll('[data-sp-confirm]').forEach((form) => form.addEventListener('submit', (event) => {
-                if (!window.confirm(form.dataset.spConfirm)) {
+            document.addEventListener('submit', (event) => {
+                const form = event.target;
+                if (form.matches('[data-sp-confirm]') && !window.confirm(form.dataset.spConfirm)) {
                     event.preventDefault();
+                    return;
                 }
-            }));
+                if (!form.matches('[data-sp-ajax]')) return;
+                event.preventDefault();
+                if (!form.reportValidity()) return;
+
+                const submit = form.querySelector('[type="submit"]');
+                const originalLabel = submit.textContent;
+                const progress = form.querySelector('[data-sp-progress]');
+                const bar = form.querySelector('[data-sp-progress-bar]');
+                const progressLabel = form.querySelector('[data-sp-progress-label]');
+                submit.disabled = true;
+                submit.textContent = 'Saving…';
+                message.hidden = true;
+                if (progress) progress.hidden = false;
+                if (progressLabel) progressLabel.textContent = 'Uploading…';
+
+                const request = new XMLHttpRequest();
+                request.open(form.method.toUpperCase(), form.action);
+                request.setRequestHeader('Accept', 'application/json');
+                request.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+                if (progress) request.upload.addEventListener('progress', (upload) => {
+                    if (!upload.lengthComputable) return;
+                    const percent = Math.round(upload.loaded / upload.total * 100);
+                    bar.style.width = `${percent}%`;
+                    progressLabel.textContent = percent === 100 ? 'Processing ZIP…' : `Uploading… ${percent}%`;
+                });
+                request.addEventListener('load', async () => {
+                    let result = {};
+                    try { result = JSON.parse(request.responseText); } catch (_) {}
+                    try {
+                        if (request.status < 200 || request.status >= 300) {
+                            const firstError = Object.values(result.errors || {})[0];
+                            throw new Error(firstError?.[0] || result.message || 'The preview could not be saved.');
+                        }
+                        try {
+                            await refreshLinks();
+                        } catch (_) {
+                            showMessage((result.message || 'Preview saved.') + ' Reload this page to see the latest links.');
+                            return;
+                        }
+                        if (form.id === 'sp-panel-package') {
+                            form.reset();
+                            input.dispatchEvent(new Event('change'));
+                        }
+                        showMessage(result.message || 'Preview saved.');
+                    } catch (error) {
+                        showMessage(error.message, true);
+                    } finally {
+                        submit.disabled = false;
+                        submit.textContent = originalLabel;
+                        if (progress) progress.hidden = true;
+                        if (bar) bar.style.width = '0%';
+                        if (progressLabel) progressLabel.textContent = '';
+                    }
+                });
+                request.addEventListener('error', () => {
+                    showMessage('The connection failed. Please try again.', true);
+                    submit.disabled = false;
+                    submit.textContent = originalLabel;
+                    if (progress) progress.hidden = true;
+                });
+                request.send(new FormData(form));
+            });
         })();
     </script>
 @endsection
@@ -253,6 +365,7 @@
 <style>
 @layer admin-base {
     .sp-error { margin-top: 24px; }
+    .sp-error[hidden], .sp-upload-progress[hidden] { display: none; }
     .sp-layout { display: grid; grid-template-columns: minmax(320px, 420px) minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 24px; }
     .sp-create { position: sticky; top: 24px; }
 
@@ -282,6 +395,8 @@
     .sp-drop__title { color: var(--ink); font-size: 14px; font-weight: 650; overflow-wrap: anywhere; }
     .sp-drop__hint { color: var(--muted); font-size: 12px; }
     .sp-submit { width: 100%; }
+    .sp-upload-progress { height: 6px; overflow: hidden; border-radius: 99px; background: var(--line-soft); }
+    .sp-upload-progress div { height: 100%; width: 0; border-radius: inherit; background: var(--gold); transition: width .2s; }
 
     .sp-tips { border-top: 1px solid var(--line-soft); padding-top: 14px; color: var(--muted); font-size: 13px; }
     .sp-tips summary { color: var(--soft); font-weight: 600; cursor: pointer; }
@@ -319,6 +434,10 @@
     .is-admin .admin-main .sp-url .ghost-button { min-height: 38px; padding: 6px 14px; font-size: 13px; }
 
     .sp-item__actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+    .sp-edit { border-top: 1px solid var(--line-soft); padding-top: 8px; }
+    .sp-edit summary { display: inline-block; list-style: none; }
+    .sp-edit summary::-webkit-details-marker { display: none; }
+    .sp-edit__form { margin-top: 12px; padding: 16px; border-radius: 12px; background: var(--surface-soft); }
     .sp-item__actions > div { display: flex; gap: 4px; }
     .sp-item__created { color: var(--icon); font-size: 12px; }
     .sp-text-button { padding: 6px 10px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: 600 13px/1.3 var(--font-sans); cursor: pointer; }
