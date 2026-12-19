@@ -87,11 +87,22 @@
             <section class="panel panel-padded">
                 <span class="eyebrow">Shareable Link</span>
                 <h3 class="panel-title">Online proposal</h3>
-                <p class="panel-copy">Use this URL when the proposal is ready for client viewing.</p>
-                <div class="proposal-share-box">
-                    <input type="text" value="{{ $shareUrl }}" readonly>
-                    <a class="button" href="{{ $shareUrl }}" target="_blank" rel="noopener">Open Link</a>
-                </div>
+                @if ($limitedPreview)
+                    <p class="panel-copy">Limited link · {{ number_format($limitedPreview->view_count) }} of {{ number_format($limitedPreview->max_views) }} opens used · expires {{ $limitedPreview->expires_at->diffForHumans() }}. Opening it yourself while signed in does not count.</p>
+                @elseif ($hasLimitedPreviews)
+                    <p class="panel-copy">Every limited link for this proposal has been revoked, has expired, or has reached its open limit. Create a new one in Site previews.</p>
+                @else
+                    <p class="panel-copy">Use this URL when the proposal is ready for client viewing, or create a limited link that expires and counts opens.</p>
+                @endif
+                @if ($shareUrl)
+                    <div class="proposal-share-box">
+                        <input type="text" value="{{ $shareUrl }}" readonly aria-label="Proposal share link">
+                        <a class="button" href="{{ $shareUrl }}" target="_blank" rel="noopener">Open Link</a>
+                    </div>
+                @endif
+                @if (\App\Support\AdminAccess::can('site-previews'))
+                    <p style="margin: 12px 0 0;"><a class="panel-head__link" href="{{ route('admin.site-previews.index') }}">{{ $hasLimitedPreviews ? 'Manage limited links' : 'Create a limited link' }} →</a></p>
+                @endif
             </section>
 
             <section class="panel panel-padded">

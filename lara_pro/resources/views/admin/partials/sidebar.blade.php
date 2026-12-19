@@ -2,6 +2,7 @@
     $homeRoute = match (true) {
         $canInvoices => 'admin.quotes.index',
         $canProposals => 'admin.proposals.index',
+        $canSitePreviews => 'admin.site-previews.index',
         $canStaffContracts => 'admin.staff-contracts.index',
         $canProjects => 'admin.projects.index',
         default => 'admin.profile',
@@ -23,6 +24,7 @@
             [$canInvoices, 'Invoices', 'admin.quotes.create', $isQuoteBuilder || $isInvoicePreview || $isInvoiceEditor, '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],
             [$canInvoices, 'Project payments', 'admin.project-payments.index', $isProjectPaymentWorkspace, '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>'],
             [$canProposals, 'Proposals', 'admin.proposals.index', $isProposalWorkspace, '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>'],
+            [$canSitePreviews, 'Site previews', 'admin.site-previews.index', $isSitePreviewWorkspace, '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 13l-2 2 2 2M16 13l2 2-2 2"/>'],
             [$canStaffContracts, 'Staff contracts', 'admin.staff-contracts.index', $isStaffContractWorkspace, '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="m17 11 2 2 3-4"/>'],
         ],
         'Workspace' => [

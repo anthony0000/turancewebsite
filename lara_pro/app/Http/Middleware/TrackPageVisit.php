@@ -72,7 +72,8 @@ class TrackPageVisit
             return false;
         }
 
-        if ($request->is('admin') || $request->is('admin/*') || $request->is('up')) {
+        // Private client previews carry their share token in the path; never record them.
+        if ($request->is('admin') || $request->is('admin/*') || $request->is('up') || $request->is('preview/*')) {
             return false;
         }
 

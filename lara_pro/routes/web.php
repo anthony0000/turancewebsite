@@ -11,12 +11,14 @@ use App\Http\Controllers\AdminProjectPaymentInvoiceController;
 use App\Http\Controllers\AdminProjectPaymentReceiptController;
 use App\Http\Controllers\AdminProposalController;
 use App\Http\Controllers\AdminSearchController;
+use App\Http\Controllers\AdminSitePreviewController;
 use App\Http\Controllers\AdminStaffContractController;
 use App\Http\Controllers\AdminSubaccountController;
 use App\Http\Controllers\AdminVisitAnalyticsController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PublicMcpController;
 use App\Http\Controllers\ProjectManagementApiController;
+use App\Http\Controllers\SitePreviewController;
 use App\Http\Middleware\EnsureLuxuryQuoteAdminAuthenticated;
 use App\Support\AdminAccess;
 use Illuminate\Support\Facades\Route;
@@ -133,6 +135,22 @@ Route::redirect('/privacy-policy', '/privacy', 301);
 Route::redirect('/terms-of-service', '/terms', 301);
 Route::redirect('/terms-and-conditions', '/terms', 301);
 Route::get('/p/{token}', [AdminProposalController::class, 'share'])->name('proposals.share');
+Route::get('/preview/{token}', [SitePreviewController::class, 'show'])
+    ->middleware('throttle:30,1')->name('site-previews.show');
+// Files for the sandboxed viewer frame. Access comes from the signed {grant} in the path,
+// not the session (the frame's opaque origin never receives SameSite cookies), so skip
+// session start-up and visit tracking for what can be dozens of requests per open.
+Route::get('/preview/{token}/v/{grant}/{path?}', [SitePreviewController::class, 'asset'])
+    ->where(['grant' => '\d+\.[a-f0-9]{64}', 'path' => '.*'])
+    ->withoutMiddleware([
+        \Illuminate\Cookie\Middleware\EncryptCookies::class,
+        \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+        \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class,
+        \App\Http\Middleware\TrackPageVisit::class,
+    ])
+    ->name('site-previews.asset');
 Route::get('/shared/project-files/{projectFile:share_token}', [AdminProjectController::class, 'sharedFile'])
     ->name('project-files.share');
 Route::get('/shared/project-files/{projectFile:share_token}/download', [AdminProjectController::class, 'downloadSharedFile'])
@@ -150,13 +168,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
                 ? 'admin.quotes.index'
                 : (AdminAccess::can('proposals')
                     ? 'admin.proposals.index'
+                    : (AdminAccess::can('site-previews')
+                        ? 'admin.site-previews.index'
                     : (AdminAccess::can('staff-contracts')
                         ? 'admin.staff-contracts.index'
                         : (AdminAccess::can('projects')
                             ? (AdminAccess::isFullAdmin() || AdminAccess::can('project-management')
                                 ? 'admin.project-management.dashboard'
                                 : 'admin.project-management.projects')
-                            : (AdminAccess::can('letters') ? 'admin.letters.create' : 'admin.profile'))));
+                            : (AdminAccess::can('letters') ? 'admin.letters.create' : 'admin.profile')))));
 
             return redirect()->route($route);
         })->name('home');
@@ -166,6 +186,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/profile', [AdminProfileController::class, 'edit'])->name('profile');
         Route::put('/profile', [AdminProfileController::class, 'update'])->name('profile.update');
+
+        Route::middleware('admin.permission:site-previews')->prefix('site-previews')->name('site-previews.')->group(function () {
+            Route::get('/', [AdminSitePreviewController::class, 'index'])->name('index');
+            Route::post('/', [AdminSitePreviewController::class, 'store'])->name('store');
+            Route::post('/proposal', [AdminSitePreviewController::class, 'storeProposal'])->name('proposal.store');
+            Route::post('/{sitePreview}/revoke', [AdminSitePreviewController::class, 'revoke'])->name('revoke');
+            Route::delete('/{sitePreview}', [AdminSitePreviewController::class, 'destroy'])->name('destroy');
+        });
 
         Route::middleware('admin.permission:projects')->prefix('credentials')->name('credentials.')->group(function () {
             Route::get('/', [AdminProjectCredentialController::class, 'index'])->name('index');

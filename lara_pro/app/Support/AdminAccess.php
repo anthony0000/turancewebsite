@@ -21,6 +21,10 @@ final class AdminAccess
             'label' => 'Proposals',
             'description' => 'Build, edit, share, and export proposals.',
         ],
+        'site-previews' => [
+            'label' => 'Site previews',
+            'description' => 'Upload website and proposal previews, create limited share links, and revoke access.',
+        ],
         'staff-contracts' => [
             'label' => 'Staff contracts',
             'description' => 'Create, edit, review, and export staff contracts.',

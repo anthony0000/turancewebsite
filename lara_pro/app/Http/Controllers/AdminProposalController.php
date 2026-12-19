@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Proposal;
 use App\Models\ProposalTemplate;
+use App\Models\SitePreview;
 use App\Support\DocumentTypography;
 use App\Support\ProposalPdfRenderer;
 use Illuminate\Contracts\View\View;
@@ -55,9 +56,18 @@ class AdminProposalController extends Controller
 
     public function show(Proposal $proposal): View
     {
+        $limitedPreviews = SitePreview::query()->where('proposal_id', $proposal->id)->latest('id')->get();
+        $limitedPreview = $limitedPreviews->first(fn (SitePreview $preview) => $preview->isActive());
+
         return view('admin.proposals.show', [
             'proposal' => $this->loadProposalDocument($proposal),
-            'shareUrl' => route('proposals.share', $proposal->public_token),
+            'shareUrl' => match (true) {
+                $limitedPreview !== null => route('site-previews.show', $limitedPreview->share_token),
+                $limitedPreviews->isEmpty() => route('proposals.share', $proposal->public_token),
+                default => null,
+            },
+            'limitedPreview' => $limitedPreview,
+            'hasLimitedPreviews' => $limitedPreviews->isNotEmpty(),
         ]);
     }
 
@@ -247,6 +257,8 @@ class AdminProposalController extends Controller
             ->where('public_token', $token)
             ->with(['template', 'settings', 'sections', 'pricingItems', 'timelines', 'teamMembers'])
             ->firstOrFail();
+
+        abort_if(SitePreview::query()->where('proposal_id', $proposal->id)->exists(), 410);
 
         if ($proposal->status === 'sent') {
             $proposal->update(['status' => 'viewed']);

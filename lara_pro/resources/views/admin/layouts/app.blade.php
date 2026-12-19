@@ -8,6 +8,7 @@
     $isProposalPreview = request()->routeIs('admin.proposals.show');
     $isProposalEditor = request()->routeIs('admin.proposals.edit');
     $isProposalWorkspace = request()->routeIs('admin.proposals.*');
+    $isSitePreviewWorkspace = request()->routeIs('admin.site-previews.*');
     $isStaffContractDashboard = request()->routeIs('admin.staff-contracts.index');
     $isStaffContractPreview = request()->routeIs('admin.staff-contracts.show');
     $isStaffContractEditor = request()->routeIs('admin.staff-contracts.edit');
@@ -25,6 +26,7 @@
     $isSubaccountWorkspace = request()->routeIs('admin.subaccounts.*');
     $canInvoices = \App\Support\AdminAccess::can('invoices');
     $canProposals = \App\Support\AdminAccess::can('proposals');
+    $canSitePreviews = \App\Support\AdminAccess::can('site-previews');
     $canStaffContracts = \App\Support\AdminAccess::can('staff-contracts');
     $canProjects = \App\Support\AdminAccess::can('projects');
     $canProjectManagement = \App\Support\AdminAccess::can('project-management');
@@ -41,6 +43,7 @@
     $isQuoteBuilder = request()->routeIs('admin.quotes.create');
     $isQuoteArchive = request()->routeIs('admin.quotes.archive');
     $currentAdminView = match (true) {
+        $isSitePreviewWorkspace => 'Site Previews',
         $isVisitAnalytics => 'Website visits',
         $isCredentialWorkspace => 'Credentials',
         $isProjectPaymentWorkspace => 'Project Payment Invoices',
@@ -69,6 +72,7 @@
         default => 'Analytics Dashboard',
     };
     $currentAdminHint = match (true) {
+        $isSitePreviewWorkspace => 'Share interactive website and proposal previews through limited links.',
         $isVisitAnalytics => 'Explore traffic, pages, referrers, and visitor technology over time.',
         $isCredentialWorkspace => 'Store encrypted project access details and export secure letterhead handover documents.',
         $isProjectPaymentWorkspace => 'Generate progress-payment invoices from live projects and record when each request is paid.',
@@ -97,6 +101,7 @@
         default => 'Track demand and create the next invoice.',
     };
     $adminPageTitle = match (true) {
+        $isSitePreviewWorkspace => 'Site Previews',
         $isVisitAnalytics => 'Website visits',
         $isCredentialWorkspace => 'Credentials',
         $isProjectPaymentWorkspace => 'Project Payments',
