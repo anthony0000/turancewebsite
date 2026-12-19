@@ -12,4 +12,4 @@
     })(document.documentElement);
 </script>
 <link rel="preload" as="font" type="font/ttf" crossorigin href="{{ asset('/assets/fonts/Urbanist-Regular.ttf') }}">
-<link rel="stylesheet" href="{{ asset('/assets/css/obsidian.css') }}?v=1.2">
+<link rel="stylesheet" href="{{ asset('/assets/css/obsidian.css') }}?v=1.3">

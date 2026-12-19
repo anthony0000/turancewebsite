@@ -33,6 +33,10 @@
 @keyframes tn-sheen{to{background-position:-200% 0}}
 .tn-home .tn-label{display:flex;align-items:center;gap:12px;margin:0;color:var(--gold-2);font:500 14px/1.4 Urbanist,Arial,sans-serif;letter-spacing:.02em}
 .tn-label::before{content:"";width:28px;height:1px;background:var(--gold-2)}
+.tn-hero .tn-label{flex-wrap:wrap;row-gap:6px}
+.tn-label__motto{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600;letter-spacing:.04em}
+.tn-label__sep{width:4px;height:4px;border-radius:50%;background:var(--gold-2);opacity:.7}
+.tn-hero .tn-label>span:last-child{color:var(--soft)}
 .tn-glow{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:.5}
 .tn-anchor{position:absolute;top:0}
 

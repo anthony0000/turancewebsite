@@ -81,6 +81,8 @@ it('serves a packaged site through a signed grant and enforces the open limit', 
         ->assertSee('sandbox="allow-scripts"', false)
         ->assertSee('data-preview-expiry=', false)
         ->assertSee('assets/img/logo/logo-label.png')
+        ->assertSee('Visit Turance website')
+        ->assertSee('href="'.url('/').'" target="_blank" rel="noopener noreferrer"', false)
         ->assertSee('Turance preview')
         ->assertDontSee('Admin view');
     $frame = frameUrl($viewer);

@@ -62,7 +62,7 @@
             <canvas class="tn-hero__silk" data-silk aria-hidden="true"></canvas>
             <div class="tn-hero__vignette" aria-hidden="true"></div>
             <div class="tn-wrap tn-hero__content" data-hero-content>
-                <p class="tn-label">Creative technology company, Abuja</p>
+                <p class="tn-label"><span class="tn-label__motto">Excellence, delivered.</span><span class="tn-label__sep" aria-hidden="true"></span><span>Creative technology company, Abuja</span></p>
                 <h1 id="hero-title" aria-label="Digital products, built to lead."><span class="tn-line" data-depth="10"><span data-split>Digital products,</span></span><span class="tn-line" data-depth="22"><span data-split>built to</span> <span class="tn-line__gold" data-split>lead.</span></span></h1>
                 <div class="tn-hero__row">
                     <p class="tn-hero__lede">We design and build <span class="tn-visually-hidden">websites, mobile apps, custom software, SaaS platforms and brand identities</span><span class="tn-slot" aria-hidden="true"><span data-slot>websites</span></span> <br>for ambitious teams, with care from first sketch to launch&nbsp;and&nbsp;beyond.</p>
