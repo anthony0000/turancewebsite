@@ -121,10 +121,6 @@
 
         .letter-toolbar button:hover { background: rgba(184, 137, 43, 0.1); }
 
-        .letter-drafts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-        .letter-drafts a { color: var(--accent-soft); }
-        .letter-drafts select { max-width: 300px; }
-
         .letter-delete-draft { min-height: 38px; padding: 0 14px; border: 1px solid rgba(185, 74, 61, .3); border-radius: 6px; background: #fff; color: #9f352f; font-size: 13px; font-weight: 700; cursor: pointer; }
         .letter-delete-draft:hover { background: rgba(185, 74, 61, .08); }
         .letter-actions-note kbd { padding: 1px 5px; border: 1px solid #ece6d9; border-radius: 4px; background: #faf6ec; font: inherit; font-size: 12px; }
@@ -367,86 +363,6 @@
             line-height: 1.65;
         }
 
-        .letter-hero-aside {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 24px;
-            padding: 23px 26px;
-            border: 1px solid rgba(255, 255, 255, .14);
-            border-radius: 12px;
-            background: rgba(255, 255, 255, .07);
-        }
-
-        .letter-hero-aside .metric-label {
-            color: #d9c08a;
-            font-size: 12px;
-            letter-spacing: .14em;
-            text-transform: uppercase;
-        }
-
-        .letter-hero-aside strong {
-            display: block;
-            margin-top: 8px;
-            color: #fff;
-            font-size: 18px;
-        }
-
-        .letter-hero-aside p {
-            max-width: 260px;
-            margin: 8px 0 0;
-            color: #d9cfbc;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .letter-hero-aside .letter-hero-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .letter-hero-meta span {
-            padding: 6px 9px;
-            border: 1px solid rgba(228, 184, 79, .3);
-            border-radius: 4px;
-            color: #d9c08a;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        body.is-admin .letter-generator .letter-drafts {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            padding: 16px 19px;
-            border: 1px solid #ece6d9;
-            border-radius: 10px;
-            background: #fff;
-        }
-
-        .letter-drafts-title { display: grid; gap: 3px; }
-        .letter-drafts-title strong { font-size: 14px; }
-        .letter-drafts-title span { color: var(--studio-muted); font-size: 13px; }
-        .letter-drafts-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-
-        body.is-admin .letter-drafts .letter-new-link {
-            display: inline-flex;
-            align-items: center;
-            min-height: 38px;
-            padding: 0 14px;
-            border: 1px solid #ece6d9;
-            border-radius: 6px;
-            color: var(--studio-ink);
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .letter-drafts label { color: var(--studio-muted); font-size: 13px; font-weight: 700; }
-        body.is-admin .letter-drafts select { min-height: 38px; max-width: 320px; padding: 6px 10px; border: 1px solid #ece6d9; border-radius: 6px; background: #fff; color: var(--studio-ink); font-size: 13px; }
-
         body.is-admin .letter-workspace {
             grid-template-columns: minmax(340px, .9fr) minmax(0, 1.1fr);
             gap: 20px;
@@ -515,16 +431,37 @@
         body.is-admin .letter-actions-note { color: var(--studio-muted); }
         .letter-action-buttons { display: flex; flex-wrap: wrap; gap: 9px; }
 
+        /* Compact header: the draft picker lives beside the title. */
+        .letter-hero-drafts { display: grid; flex: 1 1 320px; gap: 8px; justify-items: end; }
+        .letter-hero-state { color: var(--studio-muted); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+        .letter-hero-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
+        .letter-hero-hint { color: var(--studio-muted); font-size: 13px; }
+        body.is-admin .letter-hero-controls select { min-height: 40px; max-width: 340px; padding: 6px 34px 6px 12px; border: 1px solid #ece6d9; border-radius: 10px; background-color: #fff; color: var(--studio-ink); font-size: 13px; }
+
+        .field-optional { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #f4efe4; color: #7a7263; font-size: 11px; font-weight: 600; letter-spacing: .02em; vertical-align: 1px; }
+
+        .letter-save-state { display: inline-flex; align-items: center; gap: 6px; }
+        .letter-save-state::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #5f9b6e; }
+        .letter-save-state.is-dirty { color: #8a6414 !important; font-weight: 700; }
+        .letter-save-state.is-dirty::before { background: #d39b2a; }
+        .letter-preview-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+        .letter-preview-actions .button { margin-left: auto; }
+        .letter-preview-sheet .letter-preview-placeholder { color: #b3ab9c; }
+
+        /* Beside the form, size the page to the window so the sticky panel and its buttons stay in view. */
+        @media (min-width: 1251px) {
+            body.is-admin .letter-preview-sheet { max-width: min(650px, calc((100vh - 300px) / 1.4142)); }
+        }
+
         @media (max-width: 1250px) {
             body.is-admin .letter-workspace { grid-template-columns: 1fr; }
             body.is-admin .letter-preview-panel { position: static; }
         }
         @media (max-width: 700px) {
             body.is-admin .letter-generator .letter-hero { grid-template-columns: 1fr; padding: 25px; }
-            .letter-hero-aside { gap: 12px; }
-            body.is-admin .letter-generator .letter-drafts { align-items: stretch; flex-direction: column; }
-            .letter-drafts-controls { align-items: stretch; }
-            body.is-admin .letter-drafts select { max-width: none; width: 100%; }
+            .letter-hero-drafts { justify-items: stretch; }
+            .letter-hero-controls { justify-content: stretch; }
+            body.is-admin .letter-hero-controls select { max-width: none; width: 100%; }
             body.is-admin .letter-editor { padding: 0 17px; }
             body.is-admin .letter-editor .form-grid { grid-template-columns: 1fr; }
             body.is-admin .letter-preview-stage { padding: 12px; }
@@ -537,45 +474,35 @@
             <div>
                 <span class="eyebrow">Turance / Document studio</span>
                 <h1>Write it on the Turance letterhead.</h1>
-                <p class="section-copy">
-                    Create a letter or memo with the company identity already in place. See every edit on the page,
-                    then export a ready-to-send PDF.
-                </p>
+                <p class="section-copy">Fill in the form and the page beside it updates as you type. The PDF matches the preview.</p>
             </div>
-            <div class="letter-hero-aside">
-                <div>
-                    <span class="metric-label">On brand, from the first line</span>
-                    <strong>Corporate identity</strong>
-                    <p>The official Turance letterhead is applied automatically to every page.</p>
+            <div class="letter-hero-drafts">
+                <span class="letter-hero-state">{{ $draft ? 'Editing a saved draft' : 'New letter' }}</span>
+                <div class="letter-hero-controls">
+                    @if ($drafts->isNotEmpty())
+                        <label class="sr-only" for="saved_letter">Open a saved draft</label>
+                        <select id="saved_letter" data-draft-picker>
+                            <option value="">Open a saved draft ({{ $drafts->count() }})</option>
+                            @foreach ($drafts as $savedDraft)
+                                <option value="{{ route('admin.letters.drafts.edit', $savedDraft) }}" @selected($draft?->is($savedDraft))>
+                                    {{ ($savedDraft->content['subject'] ?? null) ?: (($savedDraft->content['recipient_name'] ?? null) ?: 'Untitled letter') }} · {{ $savedDraft->updated_at->format('M j, Y') }}
+                                </option>
+                            @endforeach
+                        </select>
+                    @else
+                        <span class="letter-hero-hint">Saved drafts will appear here.</span>
+                    @endif
+                    @if ($draft)
+                        <a class="letter-new-link" href="{{ route('admin.letters.create') }}" data-leave-link>+ New letter</a>
+                        <form method="POST" action="{{ route('admin.letters.drafts.destroy', $draft) }}" data-delete-draft>
+                            @csrf
+                            @method('DELETE')
+                            <button class="letter-delete-draft" type="submit">Delete draft</button>
+                        </form>
+                    @endif
                 </div>
-                <div class="letter-hero-meta"><span>Live preview</span><span>A4 export</span><span>Saved drafts</span></div>
             </div>
         </section>
-
-        <div class="letter-drafts">
-            <div class="letter-drafts-title"><strong>{{ $draft ? 'Editing saved draft' : 'New document' }}</strong><span>{{ $draft ? 'Changes can be saved to this draft.' : 'Start writing or open a previous draft.' }}</span></div>
-            <div class="letter-drafts-controls">
-                <a class="letter-new-link" href="{{ route('admin.letters.create') }}" data-leave-link>+ New letter</a>
-                @if ($draft)
-                    <form method="POST" action="{{ route('admin.letters.drafts.destroy', $draft) }}" data-delete-draft>
-                        @csrf
-                        @method('DELETE')
-                        <button class="letter-delete-draft" type="submit">Delete draft</button>
-                    </form>
-                @endif
-                @if ($drafts->isNotEmpty())
-                    <label for="saved_letter">Saved drafts</label>
-                    <select id="saved_letter" aria-label="Open a saved draft" data-draft-picker>
-                        <option value="">Choose a draft</option>
-                        @foreach ($drafts as $savedDraft)
-                            <option value="{{ route('admin.letters.drafts.edit', $savedDraft) }}" @selected($draft?->is($savedDraft))>
-                                {{ ($savedDraft->content['subject'] ?? null) ?: (($savedDraft->content['recipient_name'] ?? null) ?: 'Untitled letter') }} · {{ $savedDraft->updated_at->format('M j, Y') }}
-                            </option>
-                        @endforeach
-                    </select>
-                @endif
-            </div>
-        </div>
 
         @if ($errors->any())
             <div class="validation-summary">
@@ -589,8 +516,8 @@
         @endif
 
         <div class="letter-workspace">
-            <form class="panel panel-padded letter-editor" method="POST" action="{{ $draft ? route('admin.letters.drafts.update', $draft) : route('admin.letters.drafts.store') }}"
-                data-letter-form data-unsaved="{{ $errors->any() ? '1' : '0' }}">
+            <form id="letter-form" class="panel panel-padded letter-editor" method="POST" action="{{ $draft ? route('admin.letters.drafts.update', $draft) : route('admin.letters.drafts.store') }}"
+                data-letter-form data-unsaved="{{ $errors->any() ? '1' : '0' }}" data-has-draft="{{ $draft ? '1' : '0' }}">
                 @csrf
 
                 <section class="form-section">
@@ -705,7 +632,7 @@
                 </section>
 
                 <div class="letter-actions">
-                    <p class="letter-actions-note"><span data-dirty-note>All changes saved.</span> Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>S</kbd> to save a draft.</p>
+                    <p class="letter-actions-note">Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>S</kbd> to save a draft at any time.</p>
                     <div class="letter-action-buttons">
                         <button class="ghost-button" type="reset">Clear edits</button>
                         <button class="ghost-button" type="submit" formnovalidate data-save-draft>Save draft</button>
@@ -720,9 +647,14 @@
                     <div>
                         <span class="eyebrow">Live document</span>
                         <h2 id="letter-preview-title">Letterhead preview</h2>
-                        <p>Review the content placement before downloading.</p>
+                        <p class="letter-save-state" data-dirty-note role="status">{{ $draft ? 'All changes saved' : 'Not saved as a draft yet' }}</p>
                     </div>
                     <span class="letter-preview-badge">A4 PDF</span>
+                </div>
+                <div class="letter-preview-actions">
+                    <button class="ghost-button" type="submit" form="letter-form" formnovalidate data-save-draft>Save draft</button>
+                    <button class="ghost-button" type="submit" form="letter-form" formaction="{{ route('admin.letters.pdf') }}" formtarget="_blank" name="disposition" value="inline" data-pdf-button>Preview PDF</button>
+                    <button class="button" type="submit" form="letter-form" formaction="{{ route('admin.letters.pdf') }}" data-pdf-button>Download PDF</button>
                 </div>
                 <div class="letter-preview-stage">
                     <div class="letter-preview-sheet">
@@ -754,7 +686,7 @@
             const overflowNotice = document.querySelector('[data-preview-overflow]');
             const initialBody = editor.innerHTML;
             const wordCount = form.querySelector('[data-word-count]');
-            const dirtyNote = form.querySelector('[data-dirty-note]');
+            const dirtyNote = document.querySelector('[data-dirty-note]');
             let savedSnapshot = '';
             let allowUnload = false;
             const allowed = new Set(['P', 'BR', 'STRONG', 'EM', 'U', 'UL', 'OL', 'LI']);
@@ -799,6 +731,12 @@
                     const previewValue = key === 'date' ? formatDate(value) : value;
 
                     document.querySelectorAll(`[data-letter-preview="${key}"]`).forEach((target) => {
+                        // Required lines keep a faint placeholder so the page layout stays readable.
+                        if (target.dataset.placeholder) {
+                            target.textContent = previewValue || target.dataset.placeholder;
+                            target.classList.toggle('letter-preview-placeholder', !previewValue);
+                            return;
+                        }
                         target.textContent = previewValue;
                         target.classList.toggle('is-empty', !previewValue);
                     });
@@ -828,7 +766,9 @@
 
                 if (dirtyNote) {
                     const dirty = isDirty();
-                    dirtyNote.textContent = dirty ? 'Unsaved changes.' : 'All changes saved.';
+                    dirtyNote.textContent = dirty
+                        ? 'Unsaved changes'
+                        : (form.dataset.hasDraft === '1' ? 'All changes saved' : 'Not saved as a draft yet');
                     dirtyNote.classList.toggle('is-dirty', dirty);
                 }
             };
@@ -865,7 +805,7 @@
                 document.execCommand('insertText', false, event.clipboardData.getData('text/plain'));
             });
             editor.addEventListener('input', updatePreview);
-            form.querySelectorAll('[data-pdf-button]').forEach(button => button.addEventListener('click', event => {
+            document.querySelectorAll('[data-pdf-button]').forEach(button => button.addEventListener('click', event => {
                 updatePreview();
                 if (!editor.textContent.trim()) {
                     event.preventDefault();

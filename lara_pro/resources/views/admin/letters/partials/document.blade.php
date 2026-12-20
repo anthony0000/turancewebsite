@@ -24,7 +24,8 @@
         <div class="letter-date" data-letter-preview="date">{{ $letter['date_label'] }}</div>
 
         <section class="letter-recipient" aria-label="Recipient">
-            <strong data-letter-preview="recipient_name">{{ $letter['recipient_name'] ?: 'Recipient name' }}</strong>
+            <strong class="{{ blank($letter['recipient_name']) ? 'letter-preview-placeholder' : '' }}" data-letter-preview="recipient_name"
+                data-placeholder="Recipient name">{{ $letter['recipient_name'] ?: 'Recipient name' }}</strong>
             <span class="letter-recipient-line {{ blank($letter['recipient_role']) ? 'is-empty' : '' }}"
                 data-letter-preview-wrap="recipient_role">
                 <span data-letter-preview="recipient_role">{{ $letter['recipient_role'] }}</span>
@@ -58,7 +59,8 @@
             @if ($showSignoff ?? true)
             <div class="letter-signoff">
                 <p data-letter-preview="closing">{{ $letter['closing'] }}</p>
-                <strong data-letter-preview="signatory_name">{{ $letter['signatory_name'] ?: 'Your name' }}</strong>
+                <strong class="{{ blank($letter['signatory_name']) ? 'letter-preview-placeholder' : '' }}" data-letter-preview="signatory_name"
+                    data-placeholder="Your name">{{ $letter['signatory_name'] ?: 'Your name' }}</strong>
                 <span class="letter-signatory-title {{ blank($letter['signatory_title']) ? 'is-empty' : '' }}"
                     data-letter-preview-wrap="signatory_title">
                     <span data-letter-preview="signatory_title">{{ $letter['signatory_title'] }}</span>

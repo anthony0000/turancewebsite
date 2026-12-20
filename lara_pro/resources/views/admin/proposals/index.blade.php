@@ -79,7 +79,13 @@
             line-height: 1.45;
         }
 
+        /* Thumbnails take each template's real palette, the same way the PDF cover does. */
         .template-mini-preview {
+            --mini-cover: #143d32;
+            --mini-cover-ink: #ffffff;
+            --mini-highlight: #8ccf5f;
+            --mini-accent: #8ccf5f;
+            --mini-primary: #143d32;
             display: grid;
             grid-template-columns: 0.85fr 1fr;
             gap: 8px;
@@ -89,34 +95,43 @@
         .template-mini-cover,
         .template-mini-pages {
             border: 1px solid rgba(20, 20, 20, 0.1);
+            border-radius: 4px;
             overflow: hidden;
         }
 
         .template-mini-cover {
             position: relative;
-            padding: 12px;
-            background: #143d32;
-            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px;
+            background: var(--mini-cover);
+            color: var(--mini-cover-ink);
         }
 
-        .template-mini-cover::after {
-            content: "";
-            position: absolute;
-            right: 12px;
-            top: 20px;
-            width: 28%;
-            height: 62%;
-            background: linear-gradient(160deg, #111, #777);
+        .template-mini-cover i {
+            display: block;
+            width: 34%;
+            height: 34px;
+            margin-left: auto;
+            border-radius: 2px;
+            background: linear-gradient(160deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.18));
         }
 
         .template-mini-cover b {
-            position: absolute;
-            left: 12px;
-            bottom: 14px;
-            max-width: 70%;
-            font-size: 13px;
-            line-height: 0.95;
+            display: block;
+            font-size: 11px;
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: 0.02em;
             text-transform: uppercase;
+        }
+
+        .template-mini-cover b em {
+            display: block;
+            color: var(--mini-highlight);
+            font-style: normal;
+            font-weight: 500;
         }
 
         .template-mini-pages {
@@ -144,31 +159,19 @@
             width: 58%;
         }
 
+        .template-mini-line.title {
+            width: 75%;
+            height: 4px;
+            background: var(--mini-primary);
+            opacity: 0.85;
+        }
+
         .template-mini-accent {
             display: block;
             width: 40%;
             height: 7px;
             margin-bottom: 6px;
-            background: #8ccf5f;
-        }
-
-        .template-mini-preview[data-theme="gold"] .template-mini-cover,
-        .template-mini-preview[data-theme="white"] .template-mini-cover,
-        .template-mini-preview[data-theme="agency"] .template-mini-cover {
-            background: #e8b51f;
-            color: #111111;
-        }
-
-        .template-mini-preview[data-theme="gold"] .template-mini-accent {
-            background: #e8b51f;
-        }
-
-        .template-mini-preview[data-theme="dark"] .template-mini-cover {
-            background: #15171c;
-        }
-
-        .template-mini-preview[data-theme="agency"] .template-mini-accent {
-            background: #4ab3c7;
+            background: var(--mini-accent);
         }
 
         .proposal-dashboard-grid {
@@ -176,13 +179,21 @@
             align-items: start;
         }
 
+        /* The builder fills one screen: each column scrolls on its own, so the
+           page no longer grows by the height of every proposal page. */
         .proposal-builder-shell {
             grid-template-columns: 290px minmax(0, 1fr) 340px;
-            align-items: start;
+            align-items: stretch;
+            height: calc(100vh - 40px);
+            min-height: 620px;
+            scroll-margin-top: 20px;
         }
 
         .proposal-builder-panel {
+            display: flex;
+            flex-direction: column;
             min-width: 0;
+            min-height: 0;
             border: 1px solid var(--line);
             border-radius: 8px;
             background: rgba(255, 255, 255, 0.92);
@@ -195,6 +206,10 @@
         }
 
         .proposal-builder-panel-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
             padding: 18px;
         }
 
@@ -360,9 +375,11 @@
         }
 
         .proposal-preview-stage {
-            min-height: 760px;
+            flex: 1 1 auto;
+            min-height: 0;
             padding: 24px;
             overflow: auto;
+            overscroll-behavior: contain;
             background:
                 linear-gradient(45deg, rgba(20, 20, 20, 0.035) 25%, transparent 25%),
                 linear-gradient(-45deg, rgba(20, 20, 20, 0.035) 25%, transparent 25%),
@@ -373,16 +390,30 @@
         .proposal-live-document {
             width: 820px;
             margin: 0 auto;
-            transform-origin: top center;
-            transition: transform 0.2s ease;
         }
 
-        .proposal-live-document.zoom-90 {
-            transform: scale(0.9);
+        .proposal-zoom-group .ghost-button[aria-pressed="true"] {
+            border-color: #b8892b;
+            background: #faf6ec;
+            color: #8a6414;
         }
 
-        .proposal-live-document.zoom-75 {
-            transform: scale(0.75);
+        .proposal-page-count {
+            align-self: center;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .live-page {
+            scroll-margin-top: 16px;
+            transition: outline-color 0.2s ease;
+            outline: 3px solid transparent;
+            outline-offset: 6px;
+        }
+
+        .live-page.is-selected {
+            outline-color: rgba(184, 137, 43, 0.7);
         }
 
         .live-page {
@@ -405,8 +436,8 @@
             display: grid;
             grid-template-columns: 1.1fr 0.72fr;
             padding: 0;
-            background: var(--proposal-primary, #143d32);
-            color: #ffffff;
+            background: var(--proposal-cover-bg, var(--proposal-primary, #143d32));
+            color: var(--proposal-cover-ink, #ffffff);
         }
 
         .live-cover-main {
@@ -418,7 +449,7 @@
         .live-cover-year {
             display: block;
             margin-top: 58px;
-            color: var(--proposal-accent, #8ccf5f);
+            color: var(--proposal-cover-year, var(--proposal-accent, #8ccf5f));
             font-size: 30px;
             font-weight: 900;
         }
@@ -438,7 +469,7 @@
 
         .live-cover h1 span {
             display: block;
-            color: var(--proposal-accent, #8ccf5f);
+            color: var(--proposal-cover-highlight, var(--proposal-accent, #8ccf5f));
             font-weight: 500;
         }
 
@@ -479,7 +510,7 @@
         .live-meta-item span {
             display: block;
             margin-bottom: 4px;
-            color: rgba(255, 255, 255, 0.66);
+            color: var(--proposal-cover-muted, rgba(255, 255, 255, 0.66));
             font-size: 9px;
             font-weight: 900;
             letter-spacing: 0.09em;
@@ -494,7 +525,7 @@
 
         .live-meta-item small {
             margin-top: 2px;
-            color: rgba(255, 255, 255, 0.62);
+            color: var(--proposal-cover-muted, rgba(255, 255, 255, 0.62));
         }
 
         .live-page-kicker,
@@ -549,7 +580,7 @@
         .live-aside {
             padding: 20px;
             border: 1px solid rgba(20, 20, 20, 0.1);
-            background: var(--proposal-secondary, #f3f4f0);
+            background: var(--proposal-surface, #f3f4f0);
         }
 
         .live-stat-grid,
@@ -564,7 +595,7 @@
         .live-card,
         .live-timeline-item {
             border: 1px solid rgba(20, 20, 20, 0.1);
-            background: var(--proposal-secondary, #f3f4f0);
+            background: var(--proposal-surface, #f3f4f0);
         }
 
         .live-stat {
@@ -591,7 +622,7 @@
             gap: 8px;
             padding: 12px;
             border: 1px solid rgba(20, 20, 20, 0.1);
-            background: var(--proposal-secondary, #f3f4f0);
+            background: var(--proposal-surface, #f3f4f0);
         }
 
         .live-protection-clause > span {
@@ -659,7 +690,7 @@
         }
 
         .live-table th {
-            background: var(--proposal-secondary, #f3f4f0);
+            background: var(--proposal-surface, #f3f4f0);
             color: #667085;
             font-size: 10px;
             text-transform: uppercase;
@@ -945,6 +976,19 @@
             .proposal-dashboard-grid {
                 grid-template-columns: 1fr;
             }
+
+            .proposal-builder-shell {
+                height: auto;
+            }
+
+            .proposal-builder-panel-body {
+                max-height: 70vh;
+            }
+
+            .proposal-preview-stage {
+                height: 80vh;
+                flex: none;
+            }
         }
 
         @media (max-width: 760px) {
@@ -1022,18 +1066,26 @@
                 <label class="proposal-template-card" data-template-card data-template-id="{{ $template->id }}">
                     <input type="radio" name="proposal_template_selector" value="{{ $template->id }}"
                         @checked((int) $builderState['proposal']['proposal_template_id'] === $template->id)>
-                    <div class="template-mini-preview" data-theme="{{ $template->theme_key }}">
-                        <div class="template-mini-cover">
-                            <b>{{ Str::headline($template->theme_key) }} Proposal</b>
+                    @php
+                        $miniPalette = $template->palette ?? [];
+                        $miniDark = in_array($template->theme_key, ['green', 'dark'], true);
+                        $miniPrimary = $miniPalette['primary'] ?? '#111111';
+                        $miniAccent = $miniPalette['accent'] ?? '#e8b51f';
+                    @endphp
+                    <div class="template-mini-preview" data-theme="{{ $template->theme_key }}"
+                        style="--mini-cover: {{ $miniDark ? $miniPrimary : $miniAccent }}; --mini-cover-ink: {{ $miniDark ? '#ffffff' : '#111111' }}; --mini-highlight: {{ $miniDark ? $miniAccent : '#ffffff' }}; --mini-accent: {{ $miniAccent }}; --mini-primary: {{ $miniPrimary }};">
+                        <div class="template-mini-cover" aria-hidden="true">
+                            <i></i>
+                            <b><em>{{ Str::headline($template->theme_key) }}</em>Proposal</b>
                         </div>
-                        <div class="template-mini-pages">
+                        <div class="template-mini-pages" aria-hidden="true">
                             <div class="template-mini-page">
                                 <span class="template-mini-accent"></span>
-                                <span class="template-mini-line"></span>
+                                <span class="template-mini-line title"></span>
                                 <span class="template-mini-line short"></span>
                             </div>
                             <div class="template-mini-page">
-                                <span class="template-mini-line"></span>
+                                <span class="template-mini-line title"></span>
                                 <span class="template-mini-line"></span>
                                 <span class="template-mini-accent"></span>
                             </div>
@@ -1098,10 +1150,11 @@
 
             <section class="proposal-builder-panel">
                 <div class="proposal-builder-toolbar">
-                    <div class="proposal-builder-toolbar-group">
-                        <button type="button" class="ghost-button" data-preview-zoom="100">100%</button>
-                        <button type="button" class="ghost-button" data-preview-zoom="90">90%</button>
-                        <button type="button" class="ghost-button" data-preview-zoom="75">75%</button>
+                    <div class="proposal-builder-toolbar-group proposal-zoom-group" role="group" aria-label="Preview zoom">
+                        <button type="button" class="ghost-button" data-preview-zoom="fit" aria-pressed="true" title="Fit the page to the canvas width">Fit</button>
+                        <button type="button" class="ghost-button" data-preview-zoom="100" aria-pressed="false">100%</button>
+                        <button type="button" class="ghost-button" data-preview-zoom="75" aria-pressed="false">75%</button>
+                        <span class="proposal-page-count" data-page-count aria-live="polite"></span>
                     </div>
                     <div class="proposal-builder-toolbar-group">
                         <span class="admin-pill" data-autosave-status>Ready</span>
@@ -1453,6 +1506,43 @@
             const autosaveStatus = form.querySelector('[data-autosave-status]');
             const selectedSectionLabel = form.querySelector('[data-selected-section-label]');
             const storageKey = `proposal-builder:${form.dataset.builderId}`;
+            const previewStage = form.querySelector('.proposal-preview-stage');
+            const pageCount = form.querySelector('[data-page-count]');
+            const darkThemes = ['green', 'dark'];
+            let previewZoom = 'fit';
+
+            // CSS zoom scales layout too, so the canvas scrolls by the real page height.
+            const applyZoom = () => {
+                const stageWidth = previewStage.clientWidth - 48;
+                const scale = previewZoom === 'fit'
+                    ? Math.min(1, Math.max(0.35, stageWidth / 820))
+                    : Number(previewZoom) / 100;
+                livePreview.style.zoom = String(scale);
+            };
+
+            const isDarkColor = (hex) => {
+                const value = String(hex || '').replace('#', '');
+                if (!/^[0-9a-f]{6}$/i.test(value)) {
+                    return false;
+                }
+                const [r, g, b] = [0, 2, 4].map((offset) => parseInt(value.slice(offset, offset + 2), 16) / 255);
+                return (0.2126 * r) + (0.7152 * g) + (0.0722 * b) < 0.5;
+            };
+
+            const markSelectedPage = () => {
+                livePreview.querySelectorAll('[data-preview-section]').forEach((page) => {
+                    page.classList.toggle('is-selected', page.dataset.previewSection === selectedSectionId);
+                });
+            };
+
+            const scrollToSelectedPage = () => {
+                const page = livePreview.querySelector(`[data-preview-section="${CSS.escape(selectedSectionId || '')}"]`);
+                if (!page) {
+                    return;
+                }
+                const top = page.getBoundingClientRect().top - previewStage.getBoundingClientRect().top + previewStage.scrollTop - 16;
+                previewStage.scrollTo({ top, behavior: 'smooth' });
+            };
             let selectedSectionId = null;
             let dragSectionId = null;
             let autosaveTimer = null;
@@ -1735,6 +1825,17 @@
                 livePreview.style.setProperty('--proposal-accent', state.settings.accent_color);
                 livePreview.style.setProperty('--proposal-font', state.settings.font_family);
 
+                // Match the PDF: dark themes keep a primary cover, light themes use the accent.
+                const activeTemplate = templates.find((template) => Number(template.id) === Number(selectedTemplateInput.value));
+                const darkCover = darkThemes.includes(activeTemplate?.theme_key);
+                livePreview.style.setProperty('--proposal-cover-bg', darkCover ? state.settings.primary_color : state.settings.accent_color);
+                livePreview.style.setProperty('--proposal-cover-ink', darkCover ? '#ffffff' : '#111111');
+                livePreview.style.setProperty('--proposal-cover-year', darkCover ? state.settings.accent_color : '#111111');
+                livePreview.style.setProperty('--proposal-cover-highlight', darkCover ? state.settings.accent_color : '#ffffff');
+                livePreview.style.setProperty('--proposal-cover-muted', darkCover ? 'rgba(255, 255, 255, 0.66)' : 'rgba(0, 0, 0, 0.55)');
+                // Cards, tables and asides sit under dark text, so a dark secondary colour gets a light tint.
+                livePreview.style.setProperty('--proposal-surface', isDarkColor(state.settings.secondary_color) ? '#eef3e8' : state.settings.secondary_color);
+
                 const visible = [
                     ...state.sections.filter((section) => section.is_visible !== false),
                     {
@@ -1751,7 +1852,7 @@
                 livePreview.innerHTML = visible.map((section, index) => {
                     if (section.type === 'cover') {
                         return `
-                            <section class="live-page live-cover">
+                            <section class="live-page live-cover" data-preview-section="${section.id}">
                                 <div class="live-cover-main">
                                     <span class="live-cover-year">${escapeHtml((state.proposal.proposal_date || new Date().toISOString()).slice(0, 4))}</span>
                                     <h1><span>${escapeHtml((state.proposal.title || 'Business Proposal').split(' ').slice(0, -1).join(' ') || 'Business')}</span>${escapeHtml((state.proposal.title || 'Proposal').split(' ').slice(-1)[0])}</h1>
@@ -1781,7 +1882,7 @@
 
                     if (section.type === 'table_of_contents') {
                         return `
-                            <section class="live-page">
+                            <section class="live-page" data-preview-section="${section.id}">
                                 <span class="live-page-kicker">${escapeHtml(state.proposal.company_name)} / ${String(index + 1).padStart(2, '0')}</span>
                                 <span class="live-eyebrow" contenteditable data-edit-section="${section.id}" data-edit-field="eyebrow">${escapeHtml(section.eyebrow)}</span>
                                 <h2 class="live-title" contenteditable data-edit-section="${section.id}" data-edit-field="title">${escapeHtml(section.title)}</h2>
@@ -1795,7 +1896,7 @@
 
                     if (section.type === 'pricing') {
                         return `
-                            <section class="live-page">
+                            <section class="live-page" data-preview-section="${section.id}">
                                 <span class="live-page-kicker">${escapeHtml(state.proposal.company_name)} / ${String(index + 1).padStart(2, '0')}</span>
                                 <span class="live-eyebrow" contenteditable data-edit-section="${section.id}" data-edit-field="eyebrow">${escapeHtml(section.eyebrow)}</span>
                                 <h2 class="live-title" contenteditable data-edit-section="${section.id}" data-edit-field="title">${escapeHtml(section.title)}</h2>
@@ -1822,7 +1923,7 @@
 
                     if (section.type === 'timeline' || section.type === 'work_process') {
                         return `
-                            <section class="live-page">
+                            <section class="live-page" data-preview-section="${section.id}">
                                 <span class="live-page-kicker">${escapeHtml(state.proposal.company_name)} / ${String(index + 1).padStart(2, '0')}</span>
                                 <span class="live-eyebrow" contenteditable data-edit-section="${section.id}" data-edit-field="eyebrow">${escapeHtml(section.eyebrow)}</span>
                                 <h2 class="live-title" contenteditable data-edit-section="${section.id}" data-edit-field="title">${escapeHtml(section.title)}</h2>
@@ -1837,7 +1938,7 @@
 
                     if (section.type === 'team') {
                         return `
-                            <section class="live-page">
+                            <section class="live-page" data-preview-section="${section.id}">
                                 <span class="live-page-kicker">${escapeHtml(state.proposal.company_name)} / ${String(index + 1).padStart(2, '0')}</span>
                                 <span class="live-eyebrow" contenteditable data-edit-section="${section.id}" data-edit-field="eyebrow">${escapeHtml(section.eyebrow)}</span>
                                 <h2 class="live-title" contenteditable data-edit-section="${section.id}" data-edit-field="title">${escapeHtml(section.title)}</h2>
@@ -1854,7 +1955,7 @@
                         const clauses = section.payload?.clauses || [];
 
                         return `
-                            <section class="live-page">
+                            <section class="live-page" data-preview-section="${section.id}">
                                 <span class="live-page-kicker">${escapeHtml(state.proposal.company_name)} / ${String(index + 1).padStart(2, '0')}</span>
                                 <span class="live-eyebrow">${escapeHtml(section.eyebrow)}</span>
                                 <h2 class="live-title">${escapeHtml(section.title)}</h2>
@@ -1896,6 +1997,11 @@
                         </section>
                     `;
                 }).join('');
+
+                markSelectedPage();
+                if (pageCount) {
+                    pageCount.textContent = `${visible.length} ${visible.length === 1 ? 'page' : 'pages'}`;
+                }
             };
 
             const renderAll = () => {
@@ -1991,6 +2097,9 @@
                 }
 
                 renderAll();
+                if (select || duplicate) {
+                    scrollToSelectedPage();
+                }
             });
 
             form.querySelector('[data-add-section]').addEventListener('click', () => {
@@ -1999,6 +2108,7 @@
                 state.sections.push(section);
                 selectedSectionId = section.id;
                 renderAll();
+                scrollToSelectedPage();
             });
 
             form.querySelectorAll('[data-field], [data-setting]').forEach((field) => {
@@ -2029,12 +2139,27 @@
                 scheduleAutosave();
             });
 
+            livePreview.addEventListener('click', (event) => {
+                const page = event.target.closest('[data-preview-section]');
+                if (!page || page.dataset.previewSection === selectedSectionId
+                    || !state.sections.some((section) => section.id === page.dataset.previewSection)) {
+                    return;
+                }
+
+                selectedSectionId = page.dataset.previewSection;
+                renderSectionList();
+                renderSelectedSectionControls();
+                markSelectedPage();
+                sectionList.querySelector('.proposal-section-item.is-active')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            });
+
             livePreview.addEventListener('focusin', (event) => {
                 const editable = event.target.closest('[data-edit-section]');
                 if (editable) {
                     selectedSectionId = editable.dataset.editSection;
                     renderSectionList();
                     renderSelectedSectionControls();
+                    markSelectedPage();
                 }
             });
 
@@ -2120,12 +2245,14 @@
 
             form.querySelectorAll('[data-preview-zoom]').forEach((button) => {
                 button.addEventListener('click', () => {
-                    livePreview.classList.remove('zoom-90', 'zoom-75');
-                    if (button.dataset.previewZoom !== '100') {
-                        livePreview.classList.add(`zoom-${button.dataset.previewZoom}`);
-                    }
+                    previewZoom = button.dataset.previewZoom;
+                    form.querySelectorAll('[data-preview-zoom]').forEach((other) => {
+                        other.setAttribute('aria-pressed', String(other === button));
+                    });
+                    applyZoom();
                 });
             });
+            new ResizeObserver(applyZoom).observe(previewStage);
 
             const runAi = async (mode) => {
                 const section = selectedSection();

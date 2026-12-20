@@ -237,3 +237,20 @@ it('searches and paginates the proposal archive and reports totals per currency'
         ->assertSee('TT-PROP-TEST-001')
         ->assertDontSee('TT-PROP-TEST-014');
 });
+
+it('fits the live preview to the canvas and colours template thumbnails from each palette', function () {
+    $sessionKey = config('luxury-quotes.admin.session_key', 'luxury_quote_admin_authenticated');
+
+    $response = $this
+        ->withSession([$sessionKey => true, 'luxury_quote_admin_email' => 'admin@example.com'])
+        ->get(route('admin.proposals.index'))
+        ->assertOk()
+        ->assertSee('data-preview-zoom="fit" aria-pressed="true"', false)
+        ->assertSee('data-page-count', false)
+        ->assertDontSee('zoom-90', false);
+
+    // Dark themes keep a primary cover; light themes use the accent, as the PDF cover does.
+    $response->assertSee('--mini-cover: #143d32', false);
+    $response->assertSee('--mini-cover: #e8b51f', false);
+    $response->assertSee('--mini-cover: #4ab3c7', false);
+});

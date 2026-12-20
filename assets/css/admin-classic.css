@@ -410,7 +410,8 @@ body.is-admin:not(.is-dashboard-overview) .admin-main {
     font-size: 14px;
     font-weight: 500;
 }
-.is-admin .admin-main select { padding-right: 34px; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236F6757' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-position: right 11px center; background-repeat: no-repeat; background-size: 15px; text-overflow: ellipsis; }
+/* Matches the specificity of the shared input rule above so the arrow keeps its room. */
+.is-admin .admin-main select:not(.rich-editor-source, .pm-task-assignee select):not([multiple], [size]) { padding-right: 34px; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236F6757' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-position: right 11px center; background-repeat: no-repeat; background-size: 15px; text-overflow: ellipsis; }
 .is-admin .admin-main :is(input, select, textarea)::placeholder { color: #857C6B; }
 .is-admin .admin-main :is(input, select, textarea):not([type="checkbox"], [type="radio"]):focus { border-color: var(--gold); outline: 0; box-shadow: 0 0 0 3px rgba(184, 137, 43, .18); }
 .is-admin .admin-main :is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--gold); }
