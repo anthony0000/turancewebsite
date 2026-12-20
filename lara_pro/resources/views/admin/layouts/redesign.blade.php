@@ -4608,17 +4608,16 @@ body.is-admin {
     overflow-x: clip;
 }
 
-/* The admin loads 400, 500, 600, 700 and 800 only; avoid synthetic heavy faces. */
+/* The admin loads 400, 500, 600, 700 and 800 only; avoid synthetic heavy faces.
+ * Document previews are left alone (the :where list matches admin-classic.css) so their
+ * bold text and headings match the PDF they export. */
 body.is-admin .admin-sidebar .admin-brand-copy strong,
 body.is-admin .admin-sidebar .admin-nav-link strong,
-body.is-admin .admin-main strong,
-body.is-admin .admin-main b {
+body.is-admin .admin-main :is(strong, b):not(:where(.document-frame, .proposal-document, .proposal-live-document, .staff-contract-document, .letter-preview-sheet, .ppi-document-frame, .template-mini-preview) *) {
     font-weight: 600;
 }
 
-body.is-admin .admin-main h1,
-body.is-admin .admin-main h2,
-body.is-admin .admin-main h3,
+body.is-admin .admin-main :is(h1, h2, h3):not(:where(.document-frame, .proposal-document, .proposal-live-document, .staff-contract-document, .letter-preview-sheet, .ppi-document-frame, .template-mini-preview) *),
 body.is-admin .admin-pagebar h1,
 body.is-admin .admin-sidebar .admin-sidebar-meta strong {
     font-family: var(--font-sans);

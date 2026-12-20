@@ -15,6 +15,8 @@
     $soft = $isDarkTheme ? '#eef3e8' : '#f5f5f2';
 @endphp
 
+{{-- Only Urbanist 400-700 is bundled for the PDF renderers, so document text stops at
+     700: anything heavier exported as Bold while the browser preview showed ExtraBold. --}}
 @include('admin.partials.document-fonts')
 
 .proposal-document {
@@ -204,7 +206,7 @@
     max-width: 400px;
     font-size: 38px;
     line-height: 1.04;
-    font-weight: 900;
+    font-weight: 700;
     text-transform: uppercase;
     word-break: normal;
 }
@@ -235,7 +237,7 @@
 .proposal-cover-meta-item span {
     display: block;
     font-size: 7.5px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .proposal-cover-meta-item strong,
@@ -853,7 +855,7 @@
     bottom: 130px;
     color: rgba(20, 20, 20, 0.035);
     font-size: 74px;
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1;
     text-transform: uppercase;
     transform: rotate(-90deg);

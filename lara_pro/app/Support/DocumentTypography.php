@@ -39,6 +39,16 @@ final class DocumentTypography
             : 'file:///'.ltrim($path, '/');
     }
 
+    /**
+     * The same files, served over the web from the site's public assets/fonts/urbanist
+     * folder. Browsers refuse file:// fonts on a web page, so in-browser previews
+     * load this copy instead.
+     */
+    public static function urbanistWebUrl(string $file): string
+    {
+        return asset('/assets/fonts/urbanist/'.$file);
+    }
+
     public static function registerDompdfFonts(Dompdf $dompdf): void
     {
         $fontDirectory = $dompdf->getOptions()->getFontDir();
@@ -61,6 +71,17 @@ final class DocumentTypography
                 throw new \RuntimeException('Urbanist could not be registered with the PDF renderer.');
             }
         }
+    }
+
+    /**
+     * Dompdf sizes each line as CSS line-height x the font's own height
+     * (Urbanist: ascender 950 + descender 250 = 1.2em) x font_height_ratio, so
+     * with the default ratio of 1.1 every line came out 32% taller than in the
+     * browser preview. 1 / 1.2 makes the PDF's line-height match the CSS.
+     */
+    public static function useCssLineHeights(Dompdf $dompdf): void
+    {
+        $dompdf->getOptions()->setFontHeightRatio(1 / 1.2);
     }
 
     /**

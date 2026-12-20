@@ -25,6 +25,8 @@ it('renders the dynamic Turance letterhead workspace and downloads a PDF', funct
         ->assertSee('form="letter-form"', false)
         ->assertSee('data-placeholder="Recipient name"', false)
         ->assertSee('data-placeholder="Your name"', false)
+        // Browsers refuse the file:// font on a web page, so the preview needs the web copy.
+        ->assertSee('/assets/fonts/urbanist/Urbanist-Regular.ttf', false)
         ->assertSee('.letterhead-background')
         ->assertSee('position: absolute')
         ->assertDontSee('letter-document-type')

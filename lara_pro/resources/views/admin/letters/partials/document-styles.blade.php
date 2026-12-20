@@ -9,7 +9,8 @@
     color: #17202b;
     background: transparent;
     font-family: 'Urbanist', sans-serif;
-    font-size: 11px;
+    /* 13px is about 10pt: a standard size for a printed business letter. */
+    font-size: 13px;
     line-height: 1.55;
 }
 
@@ -34,7 +35,8 @@
     position: absolute;
     top: 68mm;
     right: 20mm;
-    bottom: 48mm;
+    /* Clears the footer artwork on the letterhead with a visible gap. */
+    bottom: 56mm;
     left: 20mm;
     z-index: 1;
     overflow: hidden;
@@ -43,7 +45,7 @@
 .letter-date {
     margin-top: 12px;
     color: #56606c;
-    font-size: 10.5px;
+    font-size: 12px;
 }
 
 .letter-recipient {
@@ -59,7 +61,7 @@
 }
 
 .letter-recipient strong {
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
 }
 
@@ -138,7 +140,8 @@
 }
 
 .letter-signoff strong {
-    font-size: 12px;
+    font-size: 14px;
+    font-weight: 700;
 }
 
 .letter-signatory-title {

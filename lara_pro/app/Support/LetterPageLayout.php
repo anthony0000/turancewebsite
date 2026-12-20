@@ -87,6 +87,7 @@ final class LetterPageLayout
         ])->setPaper('a4', 'portrait');
         $dompdf = $pdf->getDomPDF();
         DocumentTypography::registerDompdfFonts($dompdf);
+        DocumentTypography::useCssLineHeights($dompdf);
         $dompdf->setCallbacks([['event' => 'end_frame', 'f' => static function ($frame) use (&$measurements): void {
             $node = $frame->get_node();
             if (! $node instanceof DOMElement) {

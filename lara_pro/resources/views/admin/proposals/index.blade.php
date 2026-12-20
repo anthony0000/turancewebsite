@@ -451,7 +451,7 @@
             margin-top: 58px;
             color: var(--proposal-cover-year, var(--proposal-accent, #8ccf5f));
             font-size: 30px;
-            font-weight: 900;
+            font-weight: 700;
         }
 
         .live-cover h1 {
@@ -512,7 +512,7 @@
             margin-bottom: 4px;
             color: var(--proposal-cover-muted, rgba(255, 255, 255, 0.66));
             font-size: 9px;
-            font-weight: 900;
+            font-weight: 700;
             letter-spacing: 0.09em;
             text-transform: uppercase;
         }
@@ -544,7 +544,7 @@
             border-bottom: 1px solid rgba(20, 20, 20, 0.1);
             color: #667085;
             font-size: 10px;
-            font-weight: 900;
+            font-weight: 700;
         }
 
         .live-eyebrow {
@@ -552,7 +552,7 @@
             margin-bottom: 10px;
             color: var(--proposal-accent, #e8b51f);
             font-size: 11px;
-            font-weight: 900;
+            font-weight: 700;
         }
 
         .live-title {
@@ -561,7 +561,7 @@
             color: var(--proposal-primary, #111111);
             font-size: 40px;
             line-height: 1.08;
-            font-weight: 900;
+            font-weight: 700;
         }
 
         .live-body {
@@ -628,7 +628,7 @@
         .live-protection-clause > span {
             color: var(--proposal-accent, #e8b51f);
             font-size: 10px;
-            font-weight: 900;
+            font-weight: 700;
         }
 
         .live-protection-clause h3 {
@@ -670,7 +670,7 @@
 
         .live-toc-number {
             color: var(--proposal-accent, #e8b51f);
-            font-weight: 900;
+            font-weight: 700;
         }
 
         .live-table {
@@ -727,7 +727,7 @@
 
         .live-table .amount {
             color: var(--proposal-primary, #111111);
-            font-weight: 900;
+            font-weight: 700;
             text-align: right;
             white-space: nowrap;
         }
@@ -768,7 +768,7 @@
             border-radius: 50%;
             background: var(--proposal-primary, #111111);
             color: #ffffff;
-            font-weight: 900;
+            font-weight: 700;
         }
 
         .live-footer {
@@ -782,7 +782,7 @@
             border-top: 1px solid rgba(20, 20, 20, 0.1);
             color: #667085;
             font-size: 10px;
-            font-weight: 800;
+            font-weight: 700;
         }
 
         .proposal-rows {

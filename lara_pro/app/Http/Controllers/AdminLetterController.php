@@ -113,6 +113,7 @@ class AdminLetterController extends Controller
         ])->setPaper('a4', 'portrait');
 
         DocumentTypography::registerDompdfFonts($pdf->getDomPDF());
+        DocumentTypography::useCssLineHeights($pdf->getDomPDF());
 
         $fileName = Str::slug(($validated['document_type'] ?: 'letter').' '.$validated['recipient_name']).'.pdf';
 

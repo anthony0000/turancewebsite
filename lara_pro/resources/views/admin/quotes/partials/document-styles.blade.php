@@ -86,7 +86,7 @@
     display: block;
     color: #141b25;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .quote-document-ref {
@@ -102,7 +102,7 @@
     color: #141b25;
     font-size: 13px;
     line-height: 1.25;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
 }
@@ -152,7 +152,7 @@
     display: block;
     color: #7a818c;
     font-size: 8.5px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .quote-meta-line strong {
@@ -169,7 +169,7 @@
     color: #141b25;
     font-size: 16px;
     line-height: 1.14;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .quote-to-role,
@@ -201,7 +201,7 @@
     color: #ffffff;
     font-size: 21px;
     line-height: 1;
-    font-weight: 800;
+    font-weight: 700;
     text-align: center;
 }
 
@@ -215,7 +215,7 @@
     margin-top: 7px;
     color: #2a2114;
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .quote-header-secondary td {
@@ -256,7 +256,7 @@
     border-bottom: 1px solid #e3e5ea;
     color: #777f8b;
     font-size: 8.5px;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-align: left;
     text-transform: uppercase;
@@ -321,7 +321,7 @@
 .quote-col-amount {
     width: 22%;
     color: #141b25;
-    font-weight: 800;
+    font-weight: 700;
     text-align: right;
 }
 
@@ -343,7 +343,7 @@
     margin: 0 0 6px;
     color: #141b25;
     font-size: 8.5px;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .quote-payment-cell p {
@@ -366,7 +366,7 @@
     display: block;
     color: #7b828e;
     font-size: 8px;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
@@ -392,7 +392,7 @@
 
 .quote-totals-table td:last-child {
     color: #141b25;
-    font-weight: 800;
+    font-weight: 700;
     text-align: right;
 }
 

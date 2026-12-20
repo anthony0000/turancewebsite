@@ -188,66 +188,6 @@
             box-shadow: 0 18px 38px rgba(74, 57, 27, 0.18);
         }
 
-        .letter-preview-sheet .letter-document {
-            width: 100%;
-            height: auto;
-            min-height: 0;
-            aspect-ratio: 210 / 297;
-            font-size: 1.35vw;
-        }
-
-        .letter-preview-sheet .letter-content {
-            padding: 22.5% 9.5% 15.5%;
-        }
-
-        .letter-preview-sheet .letter-date {
-            margin-top: 4.2%;
-            font-size: clamp(7px, 0.95vw, 10.5px);
-        }
-
-        .letter-preview-sheet .letter-recipient {
-            margin-top: 5.2%;
-        }
-
-        .letter-preview-sheet .letter-recipient strong {
-            font-size: clamp(8px, 1.05vw, 12px);
-        }
-
-        .letter-preview-sheet .letter-recipient-line,
-        .letter-preview-sheet .letter-recipient-address,
-        .letter-preview-sheet .letter-body,
-        .letter-preview-sheet .letter-greeting,
-        .letter-preview-sheet .letter-signoff,
-        .letter-preview-sheet .letter-signoff strong,
-        .letter-preview-sheet .letter-signatory-title {
-            font-size: clamp(7px, 0.95vw, 11px);
-        }
-
-        .letter-preview-sheet .letter-copy {
-            margin-top: 5.8%;
-        }
-
-        .letter-preview-sheet .letter-subject {
-            margin-bottom: 4.8%;
-            font-size: clamp(7px, 0.95vw, 11px);
-        }
-
-        .letter-preview-sheet .letter-greeting {
-            margin-bottom: 3.8%;
-        }
-
-        .letter-preview-sheet .letter-body {
-            min-height: 70px;
-        }
-
-        .letter-preview-sheet .letter-signoff {
-            margin-top: 5.3%;
-        }
-
-        .letter-preview-sheet .letter-signoff p {
-            margin-bottom: 4.2%;
-        }
-
         .letter-actions {
             display: flex;
             flex-wrap: wrap;
@@ -285,10 +225,6 @@
             .letter-preview-panel {
                 position: static;
             }
-
-            .letter-preview-sheet .letter-document {
-                font-size: 1.8vw;
-            }
         }
 
         @media (max-width: 620px) {
@@ -298,10 +234,6 @@
 
             .letter-preview-sheet {
                 width: 100%;
-            }
-
-            .letter-preview-sheet .letter-document {
-                font-size: 2.35vw;
             }
         }
 
@@ -404,24 +336,10 @@
         body.is-admin .letter-preview-badge { border-color: #eadfc6; color: #8a6414; background: #faf6ec; }
         body.is-admin .letter-preview-stage { padding: 22px; border-color: #ece6d9; border-radius: 8px; background: #f1ece2; }
         .letter-preview-sheet { width: 100%; max-width: 650px; margin: 0 auto; }
-        body.is-admin .letter-preview-sheet .letter-document { width: 210mm; height: 297mm; min-height: 297mm; aspect-ratio: auto; background: #fff; font-size: 11px; line-height: 1.55; transform-origin: top left; }
-        body.is-admin .letter-preview-sheet .letter-content { top: 68mm; right: 20mm; bottom: 48mm; left: 20mm; padding: 0; }
-        body.is-admin .letter-preview-sheet .letter-date { margin-top: 12px; font-size: 10.5px; }
-        body.is-admin .letter-preview-sheet .letter-recipient { margin-top: 16px; }
-        body.is-admin .letter-preview-sheet .letter-recipient strong,
-        body.is-admin .letter-preview-sheet .letter-signoff strong { font-size: 12px; }
-        body.is-admin .letter-preview-sheet .letter-recipient-line,
-        body.is-admin .letter-preview-sheet .letter-recipient-address,
-        body.is-admin .letter-preview-sheet .letter-body,
-        body.is-admin .letter-preview-sheet .letter-greeting,
-        body.is-admin .letter-preview-sheet .letter-signoff,
-        body.is-admin .letter-preview-sheet .letter-signatory-title { font-size: 11px; }
-        body.is-admin .letter-preview-sheet .letter-copy { margin-top: 18px; }
-        body.is-admin .letter-preview-sheet .letter-subject { margin-bottom: 15px; font-size: 11px; }
-        body.is-admin .letter-preview-sheet .letter-greeting { margin-bottom: 12px; }
-        body.is-admin .letter-preview-sheet .letter-body { min-height: 100px; }
-        body.is-admin .letter-preview-sheet .letter-signoff { margin-top: 16px; }
-        body.is-admin .letter-preview-sheet .letter-signoff p { margin-bottom: 10px; }
+        /* The page renders at true A4 size and is scaled to fit by script. Type sizes and
+           spacing come only from letters/partials/document-styles, the stylesheet the PDF
+           uses, so the preview and the export cannot drift apart. */
+        body.is-admin .letter-preview-sheet .letter-document { width: 210mm; height: 297mm; min-height: 297mm; background: #fff; transform-origin: top left; }
 
         .letter-preview-guidance { display: flex; gap: 8px; align-items: flex-start; margin: 13px 2px 0; color: #6f6757; font-size: 13px; line-height: 1.5; }
         .letter-preview-guidance::before { content: '●'; color: #b8892b; font-size: 11px; line-height: 1.8; }

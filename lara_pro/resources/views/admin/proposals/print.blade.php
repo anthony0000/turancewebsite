@@ -32,6 +32,7 @@
             color: #ffffff;
             cursor: pointer;
             padding: 10px 14px;
+            font: 600 14px/1.2 'Urbanist', sans-serif;
             text-decoration: none;
         }
 
