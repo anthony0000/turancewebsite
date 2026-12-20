@@ -1,8 +1,6 @@
 <section class="tt-page tt-page--archive" id="saved-quotes">
     <header class="tt-subpage-head">
         <div>
-            <span class="eyebrow">Invoice archive</span>
-            <h1>Saved invoices</h1>
             <p>Preview, edit, export, or generate an MOU from one focused workspace.</p>
         </div>
         <span class="tt-page-badge"><i class="tt-page-badge__gold"></i>{{ number_format($quoteCount) }} {{ \Illuminate\Support\Str::plural('invoice', $quoteCount) }} saved</span>

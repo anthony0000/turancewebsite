@@ -27,8 +27,9 @@
 
         <header class="fm-heading">
             <div>
-                <span class="eyebrow">{{ $canManageProjectFiles ? 'Company workspace' : 'Team access' }}</span>
-                <h1>{{ $canManageProjectFiles ? 'File management' : 'Shared project files' }}</h1>
+                @unless ($canManageProjectFiles)
+                    <h1>Shared project files</h1>
+                @endunless
                 <p>{{ $canManageProjectFiles ? 'Organise company documents and every project file in one secure library.' : 'Find the project documents that have been shared with you.' }}</p>
             </div>
             <div class="fm-heading__actions">

@@ -10,8 +10,8 @@
     <div class="pm-backlog-view" data-read-only="{{ $canManageWorkspace ? '0' : '1' }}">
         <section class="panel pm-hero pm-backlog-hero">
             <div>
-                <span class="eyebrow">{{ $project->project_number }} · Planning workspace</span>
-                <h2>Shape the next sprint with confidence.</h2>
+                <span class="eyebrow">{{ $project->project_number }} · {{ $project->name }}</span>
+                <h2>Backlog</h2>
                 <p>Keep unscheduled work visible, then commit it when the team has enough context to deliver.</p>
             </div>
             <div class="pm-actions">

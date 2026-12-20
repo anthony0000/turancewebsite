@@ -20,7 +20,7 @@
         </div>
     </section>
 
-    <div style="margin-top: 24px;">
+    <div>
         @include('admin.credentials.partials.vault')
     </div>
 @endsection

@@ -70,7 +70,7 @@ it('stores project credentials encrypted and keeps secrets out of the project pa
         ->withSession(credentialAdminSession())
         ->get(route('admin.credentials.index'))
         ->assertOk()
-        ->assertSee('Secure access management')
+        ->assertSee('Maintain encrypted project access details')
         ->assertSee('Atlas Platform')
         ->assertSee('Project access vaults')
         ->assertSee(route('admin.credentials.show', $project), false);

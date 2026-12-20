@@ -42,8 +42,6 @@
 
     <section class="panel hero-banner">
         <div>
-            <span class="eyebrow">Team access</span>
-            <h1>Staff accounts with clear boundaries.</h1>
             <p>Create separate admin logins for your team and choose exactly which workspace areas each person can use.</p>
             <div class="hero-actions">
                 <a class="button" href="{{ route('admin.subaccounts.create') }}">Create Staff account</a>
@@ -59,7 +57,7 @@
         </div>
     </section>
 
-    <section class="panel panel-padded" style="margin-top: 24px;">
+    <section class="panel panel-padded">
         <div class="panel-head">
             <span class="eyebrow">Access register</span>
             <h2>Team accounts</h2>

@@ -7,8 +7,7 @@
     <div class="pm-dashboard">
     <section class="panel pm-hero">
         <div>
-            <span class="eyebrow">Workspace control</span>
-            <h2>Assign and track work</h2>
+            <p>Progress, workload and what is due next, across every project you can see.</p>
         </div>
         <div class="pm-actions">
             @if ($canCreateProject)

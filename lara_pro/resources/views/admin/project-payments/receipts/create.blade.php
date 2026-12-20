@@ -9,7 +9,7 @@
 @section('content')
 <div class="ppi-page">
     <section class="panel ppi-hero">
-        <div><span class="eyebrow">Record payment</span><h2>Record a payment with its proof.</h2><p>Pick the project and, for client payments, the invoice: the amount, currency and payer fill in for you. An invoice is marked as paid as soon as it is settled.</p></div>
+        <div><p>Pick the project and, for client payments, the invoice: the amount, currency and payer fill in for you. An invoice is marked as paid as soon as it is settled.</p></div>
         <div class="ppi-actions"><a class="ghost-button" href="{{ route('admin.project-payments.receipts.index') }}">Receipt ledger</a><a class="ghost-button" href="{{ route('admin.project-payments.index') }}">Payment invoices</a></div>
     </section>
 

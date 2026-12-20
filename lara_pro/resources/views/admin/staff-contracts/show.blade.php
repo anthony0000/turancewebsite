@@ -97,12 +97,9 @@
 
     <section class="panel hero-banner">
         <div>
-            <span class="eyebrow">Staff contract preview</span>
-            <h1>{{ $contract->staff_name }} is assigned to {{ $contract->project->name }}.</h1>
-            <p>
-                Review the source invoice, project reference, agreed price, terms, and signing section below. Export
-                the same saved document as a PDF when it is ready to circulate.
-            </p>
+            <span class="eyebrow">Staff contract · {{ $contract->project->name }}</span>
+            <h1>{{ $contract->staff_name }}</h1>
+            <p>Review the source invoice, agreed price, terms and signing section, then export the PDF to circulate.</p>
             <div class="hero-actions">
                 <a class="button" href="{{ route('admin.staff-contracts.pdf', $contract) }}">Download Contract PDF</a>
                 @if ($contract->hasSignedDocument())
@@ -140,7 +137,7 @@
         </div>
     </section>
 
-    <div class="staff-contract-preview-shell" style="margin-top: 24px;">
+    <div class="staff-contract-preview-shell">
         <section class="panel staff-contract-document-stage">
             @include('admin.staff-contracts.partials.document', [
                 'contract' => $contract,

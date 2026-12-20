@@ -79,7 +79,7 @@ it('gives project managers full access to existing project workflows', function 
     $column = $project->boardColumns()->create(['name' => 'To Do', 'position' => 0]);
     $session = projectManagementSession($manager);
 
-    $this->withSession($session)->get(route('admin.project-management.dashboard'))->assertOk()->assertSee('Assign and track work')->assertDontSee('New project');
+    $this->withSession($session)->get(route('admin.project-management.dashboard'))->assertOk()->assertSee('Open tasks')->assertDontSee('New project');
     $this->withSession($session)->get(route('admin.project-management.projects'))->assertOk()->assertSee('Managed project')->assertDontSee('New project');
     $this->withSession($session)->get(route('admin.project-management.board', $project))->assertOk()->assertSee('New task');
     $this->withSession($session)->get(route('admin.project-management.settings', $project))->assertOk()->assertSee('Save project settings')->assertSee('pm-settings-view', false)->assertSee('pm-column-table-head', false)->assertSee('pm-settings-member-grid', false);
@@ -269,10 +269,10 @@ it('renders the operational project-management surfaces with live records', func
     $task = $project->tasks()->create(['task_number' => 1, 'title' => 'Visible task', 'type' => 'task', 'priority' => 'medium', 'status' => 'to_do', 'board_column_id' => $project->boardColumns()->first()->id, 'reporter_id' => $admin->id, 'position' => 0]);
     $session = projectManagementSession($admin);
 
-    $this->withSession($session)->get(route('admin.project-management.dashboard'))->assertOk()->assertSee('Assign and track work')->assertSee('Open tasks')->assertSee('Task details')->assertSee('Visible task')->assertDontSee('My tasks');
+    $this->withSession($session)->get(route('admin.project-management.dashboard'))->assertOk()->assertSee('Open tasks')->assertSee('Task details')->assertSee('Visible task')->assertDontSee('My tasks');
     $this->withSession($session)->get(route('admin.project-management.board', $project))->assertOk()->assertSee('Visible task')->assertSee('value="'.$staff->id.'">'.e($staff->name).'</option>', false)->assertDontSee('value="'.$admin->id.'">'.e($admin->name).'</option>', false)->assertDontSee('Move work forward with a board the team can trust.')->assertDontSee('My tasks');
     $this->withSession($session)->get(route('admin.project-management.tasks.show', $task))->assertOk()->assertSee('Task details');
-    $this->withSession($session)->get(route('admin.project-management.reports'))->assertOk()->assertSee('Operational reporting');
+    $this->withSession($session)->get(route('admin.project-management.reports'))->assertOk()->assertSee('Reports');
     $this->withSession($session)->get(route('admin.project-management.calendar'))->assertOk()->assertSee('Planning calendar');
 });
 

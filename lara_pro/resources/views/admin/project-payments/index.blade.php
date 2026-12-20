@@ -16,8 +16,6 @@
 <div class="ppi-page ppi-dashboard">
     <header class="ppi-dashboard-header">
         <div>
-            <span class="eyebrow">Project finance</span>
-            <h2>Project payments</h2>
             <p>Create milestone invoices, follow outstanding balances, and keep receipts in one register.</p>
         </div>
         <div class="ppi-actions ppi-dashboard-header__actions">

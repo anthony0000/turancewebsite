@@ -122,7 +122,7 @@ it('builds an editable payment invoice from project completion and calculates to
     $this->withSession(projectPaymentSession($admin))
         ->get(route('admin.project-payments.index'))
         ->assertOk()
-        ->assertSee('Project finance')
+        ->assertSee('follow outstanding balances')
         ->assertSee('Collection performance')
         ->assertSee('Receipts')
         ->assertSee('Payment register')

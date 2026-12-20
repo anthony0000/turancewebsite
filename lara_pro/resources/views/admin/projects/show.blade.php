@@ -39,7 +39,7 @@
         </div>
     </section>
 
-    <div class="project-detail-grid" style="margin-top: 24px;">
+    <div class="project-detail-grid">
         <section class="panel panel-padded">
             @if ($canViewProjectFiles)
                 <div class="panel-head panel-head--row">

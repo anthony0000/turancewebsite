@@ -19,8 +19,6 @@
 @section('content')
     <section class="panel hero-banner">
         <div>
-            <span class="eyebrow">Private client previews</span>
-            <h1>Site previews</h1>
             <p>Share an interactive website build or a proposal through a link that expires, caps how many times it opens, and can be revoked at any moment. Opening a link yourself while signed in never uses up an open.</p>
         </div>
         <div class="hero-callout" data-sp-stats>

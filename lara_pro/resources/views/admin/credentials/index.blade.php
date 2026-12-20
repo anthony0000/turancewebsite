@@ -5,8 +5,6 @@
 @section('content')
     <section class="panel hero-banner credential-hero">
         <div>
-            <span class="eyebrow">Secure access management</span>
-            <h1>Credentials</h1>
             <p>Maintain encrypted project access details in a dedicated workspace and prepare a branded credential handover when delivery is complete.</p>
         </div>
         <div class="hero-callout">
@@ -15,7 +13,7 @@
         </div>
     </section>
 
-    <section class="panel panel-padded credential-directory" style="margin-top: 24px;">
+    <section class="panel panel-padded credential-directory">
         <div class="panel-head panel-head--row credential-directory__head">
             <div>
                 <span class="eyebrow">Project vaults</span>

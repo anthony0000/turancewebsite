@@ -4,8 +4,8 @@
     <div class="pm-settings-view">
         <section class="panel pm-hero">
             <div>
-                <span class="eyebrow">{{ $project->project_number }} &middot; Configuration</span>
-                <h2>Keep the workspace aligned with how the team delivers.</h2>
+                <span class="eyebrow">{{ $project->project_number }} &middot; {{ $project->name }}</span>
+                <h2>Project settings</h2>
                 <p>Project metadata, manual progress rules, board columns, and labels are managed here.</p>
             </div>
             <a class="ghost-button" href="{{ route('admin.project-management.projects.show', $project) }}">Back to project</a>

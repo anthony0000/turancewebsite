@@ -1,8 +1,6 @@
 <section class="tt-page tt-page--promotion" id="promotion-control">
     <header class="tt-subpage-head">
         <div>
-            <span class="eyebrow">Campaign control</span>
-            <h1>Promotion control</h1>
             <p>Manage the public anniversary offer and the default invoice discount in one place.</p>
         </div>
         <span class="tt-page-badge"><i class="tt-page-badge__gold"></i>{{ ($anniversaryPromo['is_active'] ?? false) ? 'Live campaign' : 'Campaign inactive' }}</span>

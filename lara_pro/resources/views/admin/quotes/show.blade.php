@@ -12,12 +12,9 @@
 
     <section class="panel hero-banner">
         <div>
-            <span class="eyebrow">Invoice Preview</span>
-            <h1>{{ $quote->company_name }} invoice ready for review, PDF export, and MOU generation.</h1>
-            <p>
-                This preview shows the saved invoice sheet before download. Because the invoice has been generated, the
-                contract MOU can now be exported from the same approved record.
-            </p>
+            <span class="eyebrow">{{ $quote->quote_number }}</span>
+            <h1>{{ $quote->company_name }}</h1>
+            <p>{{ $quote->project_title }}. Download the invoice PDF or the contract MOU from this saved record.</p>
             <div class="hero-actions">
                 <a class="button" href="{{ route('admin.quotes.pdf', $quote) }}">Download PDF</a>
                 <a class="button" href="{{ route('admin.quotes.mou', $quote) }}">Download MOU</a>

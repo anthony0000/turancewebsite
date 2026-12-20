@@ -85,12 +85,8 @@
 
     <section class="panel hero-banner">
         <div>
-            <span class="eyebrow">Staff contract builder</span>
-            <h1>{{ $pageTitle }}.</h1>
-            <p>
-                Select the existing invoice, then capture the staff engagement, agreed price, working terms, and
-                signatures in one document that can be reviewed and exported as a PDF.
-            </p>
+            <h1>{{ $pageTitle }}</h1>
+            <p>Select the invoice, then capture the engagement, agreed price, working terms and signatures in one document.</p>
         </div>
         <div class="hero-callout">
             <div class="callout-card">

@@ -570,15 +570,6 @@
     @endif
 
     @if ($showBuilder)
-    <div class="section-heading tt-builder-head" id="invoice-studio">
-        <div>
-            <span class="eyebrow">Invoice Studio</span>
-            <h2>Create the next invoice.</h2>
-            <p>Brief <span aria-hidden="true">→</span> client <span aria-hidden="true">→</span> scope <span aria-hidden="true">→</span> send.</p>
-        </div>
-        <span class="tt-page-badge"><i class="tt-page-badge__gold"></i>4-step workflow</span>
-    </div>
-
     <div class="dashboard-grid tt-builder-layout">
         <section class="panel panel-padded tt-section tt-builder-main" id="quote-builder">
             <div class="panel-head">

@@ -1386,7 +1386,7 @@
         </section>
     </form>
 
-    <section class="panel panel-padded" id="proposal-archive" style="margin-top: 24px;">
+    <section class="panel panel-padded" id="proposal-archive">
         <div class="panel-head">
             <span class="eyebrow">Archive</span>
             <h2>Saved proposals</h2>

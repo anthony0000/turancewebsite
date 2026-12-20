@@ -11,7 +11,7 @@
 @section('content')
 <div class="va-page">
     <header class="va-heading">
-        <div><span class="eyebrow">Audience & acquisition</span><h1>Understand your website traffic.</h1><p>Explore how often your site is visited, which pages get attention, and where traffic comes from.</p></div>
+        <div><p>Explore how often your site is visited, which pages get attention, and where traffic comes from.</p></div>
         <div class="va-heading-actions">
             <span class="va-updated">Updated {{ $generatedAt->format('M j, H:i') }} · {{ config('app.timezone') }}</span>
             @if ($trackingReady)<a class="button" href="{{ route('admin.visits.export', $filters) }}">Export filtered visits <span aria-hidden="true">↓</span></a>@endif

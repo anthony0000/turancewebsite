@@ -2,7 +2,6 @@
     <div class="pm-staff-task-summary">
     <section class="panel pm-hero">
         <div>
-            <span class="eyebrow">Assigned work</span>
             <h2>My tasks</h2>
             <p>Only tasks assigned to you are shown here.</p>
         </div>

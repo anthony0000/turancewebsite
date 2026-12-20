@@ -104,7 +104,7 @@ it('resolves the invoice archive route before the quote wildcard route', functio
         ->get(route('admin.quotes.archive'))
         ->assertOk()
         ->assertSee('Invoice Archive')
-        ->assertSee('Saved invoices');
+        ->assertSee('Preview, edit, export, or generate an MOU');
 });
 
 it('prefills new invoices with a clear value proposition and next step', function () {
@@ -129,7 +129,7 @@ it('resolves the activity route before the quote wildcard route', function () {
         ->get(route('admin.quotes.activity'))
         ->assertOk()
         ->assertSee('Activity')
-        ->assertSee('Activity at a glance')
+        ->assertSee('Recent traffic, leads, and invoice output.')
         ->assertSee('chart-grid-line--vertical', false)
         ->assertSee('tt-legend-dot--visits', false)
         ->assertSee('<path class="chart-line chart-line--visits"', false)

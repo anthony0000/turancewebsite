@@ -215,43 +215,16 @@
 
     <section class="panel hero-banner">
         <div>
-            <span class="eyebrow">Invoice-linked agreements</span>
-            <h1>Keep every contract staff engagement clear, priced, and ready to sign.</h1>
-            <p>
-                Create a formal staff contract from an existing invoice, record the agreed price and terms, and keep
-                both signing parties in one exportable document.
-            </p>
+            <p>Create a staff contract from one of the {{ number_format($invoiceCount) }} existing {{ \Illuminate\Support\Str::plural('invoice', $invoiceCount) }}, record the agreed price and terms, and export it for both parties to sign.</p>
             <div class="hero-actions">
                 <a class="button" href="{{ route('admin.staff-contracts.create') }}">Create Staff Contract</a>
                 <a class="ghost-button" href="{{ route('admin.proposals.index') }}">Open Proposal Studio</a>
             </div>
         </div>
 
-        <div class="hero-callout">
-            <div class="callout-card">
-                <span class="metric-label">Invoices available</span>
-                <strong>{{ number_format($invoiceCount) }}</strong>
-                <p>Existing invoices available to the staff agreement register.</p>
-            </div>
-            <div class="callout-card">
-                <span class="metric-label">Agreement value</span>
-                <strong>{{ number_format($totalValue, 2) }}</strong>
-                <p>{{ number_format($signedCount) }} signed {{ $signedCount === 1 ? 'agreement' : 'agreements' }}. Each contract retains its own currency.</p>
-            </div>
-            <div class="callout-card">
-                <span class="metric-label">Profit left (NGN)</span>
-                @if ($profitSummary['available'])
-                    <strong class="staff-contract-profit-value{{ $profitSummary['value'] < 0 ? ' is-negative' : '' }}">NGN {{ number_format($profitSummary['value'], 2) }}</strong>
-                    <p>Invoice value less all staff fees across {{ number_format($profitSummary['invoiceCount']) }} linked {{ \Illuminate\Support\Str::plural('invoice', $profitSummary['invoiceCount']) }}.</p>
-                @else
-                    <strong>Unavailable</strong>
-                    <p>A linked invoice is needed to calculate profit.</p>
-                @endif
-            </div>
-        </div>
     </section>
 
-    <section class="kpi-grid" style="margin-top: 24px;">
+    <section class="kpi-grid">
         <article class="panel kpi-card kpi-card--quotes">
             <span class="metric-label">Total contracts</span>
             <strong class="kpi-value">{{ number_format($contracts->count()) }}</strong>
@@ -263,18 +236,23 @@
             <span class="kpi-meta">Pending signature, signed, or active.</span>
         </article>
         <article class="panel kpi-card kpi-card--pipeline">
-            <span class="metric-label">Signed agreements</span>
-            <strong class="kpi-value">{{ number_format($signedCount) }}</strong>
-            <span class="kpi-meta">Ready to use as the engagement record.</span>
+            <span class="metric-label">Agreement value</span>
+            <strong class="kpi-value">{{ number_format($totalValue, 2) }}</strong>
+            <span class="kpi-meta">{{ number_format($signedCount) }} signed {{ $signedCount === 1 ? 'agreement' : 'agreements' }}. Each contract keeps its own currency.</span>
         </article>
         <article class="panel kpi-card kpi-card--traffic">
-            <span class="metric-label">Invoices available</span>
-            <strong class="kpi-value">{{ number_format($invoiceCount) }}</strong>
-            <span class="kpi-meta">The required source for every new contract.</span>
+            <span class="metric-label">Profit left (NGN)</span>
+            @if ($profitSummary['available'])
+                <strong class="kpi-value staff-contract-profit-value{{ $profitSummary['value'] < 0 ? ' is-negative' : '' }}">NGN {{ number_format($profitSummary['value'], 2) }}</strong>
+                <span class="kpi-meta">Invoice value less all staff fees across {{ number_format($profitSummary['invoiceCount']) }} linked {{ \Illuminate\Support\Str::plural('invoice', $profitSummary['invoiceCount']) }}.</span>
+            @else
+                <strong class="kpi-value">Unavailable</strong>
+                <span class="kpi-meta">A linked invoice is needed to calculate profit.</span>
+            @endif
         </article>
     </section>
 
-    <section class="analytics-grid staff-contract-analytics" style="margin-top: 24px;">
+    <section class="analytics-grid staff-contract-analytics">
         <article class="panel panel-padded">
             <div class="panel-head panel-head--tight">
                 <span class="eyebrow">Agreement activity</span>
@@ -328,7 +306,7 @@
         </article>
     </section>
 
-    <section class="panel panel-padded" style="margin-top: 24px;">
+    <section class="panel panel-padded">
         <div class="panel-head panel-head--tight">
             <span class="eyebrow">Signature flow</span>
             <h2 class="panel-title">Contract status mix</h2>
@@ -359,7 +337,7 @@
         @endif
     </section>
 
-    <section class="panel panel-padded" style="margin-top: 24px;">
+    <section class="panel panel-padded">
         <div class="panel-head">
             <span class="eyebrow">Contract register</span>
             <h2>Invoice-linked staff documents</h2>

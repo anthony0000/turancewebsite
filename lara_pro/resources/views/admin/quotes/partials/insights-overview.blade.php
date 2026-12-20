@@ -6,7 +6,7 @@
 
 <section class="tt-page tt-page--insights" id="business-insights">
     <header class="tt-subpage-head">
-        <div><span class="eyebrow">Business insights</span><h1>Patterns behind the pipeline</h1><p>Template demand, category focus, and commercial movement.</p></div>
+        <div><p>Template demand, category focus, and commercial movement.</p></div>
         <span class="tt-page-badge"><i class="tt-page-badge__gold"></i>Decision view</span>
     </header>
 

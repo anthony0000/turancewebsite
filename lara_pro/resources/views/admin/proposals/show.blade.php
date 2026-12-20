@@ -50,12 +50,9 @@
 
     <section class="panel hero-banner">
         <div>
-            <span class="eyebrow">Proposal Preview</span>
-            <h1>{{ $proposal->title }} is ready for review, sharing, and export.</h1>
-            <p>
-                Review the full client-ready proposal below. Export PDF or Word, open a print-ready page, or share the
-                online link when the status moves from draft to sent.
-            </p>
+            <span class="eyebrow">{{ $proposal->reference_number }}</span>
+            <h1>{{ $proposal->title }}</h1>
+            <p>Export PDF or Word, open a print-ready page, or share the online link once the status moves to sent.</p>
             <div class="hero-actions">
                 <a class="button" href="{{ route('admin.proposals.pdf', $proposal) }}">PDF Export</a>
                 <a class="button" href="{{ route('admin.proposals.word', $proposal) }}">Word Export</a>

@@ -9,7 +9,7 @@
 @section('content')
 <div class="ppi-page">
     <section class="panel ppi-hero">
-        <div><span class="eyebrow">Progress billing</span><h2>Turn project completion into a clear payment request.</h2><p>Select a live project, confirm the completion percentage, and edit every client-facing detail before generating the PDF.</p></div>
+        <div><p>Select a live project, confirm the completion percentage, and edit every client-facing detail before generating the PDF.</p></div>
         <div class="ppi-actions"><a class="ghost-button" href="{{ route('admin.project-payments.index') }}">Payment invoices</a></div>
     </section>
 

@@ -5,7 +5,6 @@
 
     <section class="panel pm-hero">
         <div>
-            <span class="eyebrow">Team signals</span>
             <h2>Notifications</h2>
             <p>Assignments, task progress, mentions, and project updates stay tied to the work that needs your attention.</p>
         </div>

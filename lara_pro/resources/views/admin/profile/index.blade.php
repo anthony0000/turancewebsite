@@ -5,8 +5,6 @@
 @section('content')
     <section class="panel hero-banner profile-hero">
         <div>
-            <span class="eyebrow">Account centre</span>
-            <h1>Admin profile & settings.</h1>
             <p>Keep your identity and security details current. Your account access level is shown alongside your profile.</p>
         </div>
         <div class="hero-callout profile-hero__summary">

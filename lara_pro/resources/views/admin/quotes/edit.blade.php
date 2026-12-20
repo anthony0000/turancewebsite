@@ -15,12 +15,9 @@
 
     <section class="panel hero-banner">
         <div>
-            <span class="eyebrow">Edit Invoice</span>
-            <h1>Update {{ $quote->company_name }} and regenerate the saved invoice.</h1>
-            <p>
-                Adjust the commercial details, delivery scope, and final messaging below. Saving returns you to the
-                preview, where the PDF and MOU downloads will use the updated invoice record.
-            </p>
+            <span class="eyebrow">Editing {{ $quote->quote_number }}</span>
+            <h1>{{ $quote->company_name }}</h1>
+            <p>Saving returns you to the preview; the PDF and MOU downloads use the updated invoice.</p>
             <div class="hero-actions">
                 <a class="ghost-button" href="{{ route('admin.quotes.show', $quote) }}">Back to Preview</a>
                 <a class="ghost-button" href="{{ route('admin.quotes.pdf', $quote) }}">Download Current PDF</a>
