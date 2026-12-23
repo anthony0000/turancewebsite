@@ -8,6 +8,7 @@ use App\Models\Lead;
 use App\Models\LeadNote;
 use App\Models\User;
 use App\Support\AdminAccess;
+use App\Support\DashboardCharts;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -65,6 +66,7 @@ class AdminLeadController extends Controller
                 'wonCount' => $wonCount,
                 'winRate' => $wonCount + $lostCount > 0 ? (int) round($wonCount / ($wonCount + $lostCount) * 100) : null,
             ],
+            'charts' => app(DashboardCharts::class)->pipeline(),
             'unimportedCount' => $this->unimportedEnquiries()->count(),
             'owners' => $this->owners(),
             'currency' => Lead::currency(),

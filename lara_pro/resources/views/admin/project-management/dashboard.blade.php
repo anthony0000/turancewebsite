@@ -45,6 +45,8 @@
     <section class="pm-saved-views"><div class="pm-panel-head"><div><h3>Saved views</h3></div></div><div class="pm-actions pm-saved-views__links">@forelse ($savedFilters as $savedFilter)<a class="pm-chip" href="{{ route('admin.project-management.dashboard', $savedFilter->filters ?: []) }}">{{ $savedFilter->name }}</a><form method="POST" action="{{ route('admin.project-management.filters.destroy', $savedFilter) }}">@csrf @method('DELETE')<button class="pm-icon-link" type="submit" aria-label="Remove {{ $savedFilter->name }}">×</button></form>@empty<span class="pm-muted">No saved views yet.</span>@endforelse</div><form class="pm-inline-form" method="POST" action="{{ route('admin.project-management.filters.store') }}">@csrf<div class="field"><label for="saved-filter-name">Save as</label><input id="saved-filter-name" name="name" required placeholder="Open tasks"></div>@foreach ($filters as $key => $value)<input type="hidden" name="filters[{{ $key }}]" value="{{ $value }}">@endforeach<button class="ghost-button" type="submit">Save view</button></form></section>
     </details>
 
+    @include('admin.partials.charts')
+
     <div class="pm-grid">
         <section class="panel pm-panel">
             <div class="pm-panel-head"><div><h3>Project progress</h3></div><a class="pm-icon-link" href="{{ route('admin.project-management.projects') }}">All projects</a></div>
@@ -105,10 +107,8 @@
 
     <div class="pm-grid-wide">
         <section class="panel pm-panel"><div class="pm-panel-head"><div><h3>Upcoming milestones</h3><p>Commitments that are approaching next.</p></div></div><div class="pm-list">@forelse ($upcomingMilestones as $milestone)<div class="pm-list-item"><div><strong>{{ $milestone->title }}</strong><span>{{ $milestone->project->project_number }} · due {{ optional($milestone->due_on)->format('M d, Y') }}</span></div><span class="pm-chip">{{ $milestone->status }}</span></div>@empty<div class="pm-empty">No upcoming milestones.</div>@endforelse</div></section>
-        <section class="panel pm-panel"><div class="pm-panel-head"><div><h3>Team workload</h3><p>Open task distribution by assignee.</p></div></div><div class="pm-list">@forelse ($workload as $person)<div class="pm-list-item"><div><strong>{{ $person['name'] }}</strong><span>{{ $person['hours'] }} estimated hours</span></div><span class="pm-chip">{{ $person['count'] }} tasks</span></div>@empty<div class="pm-empty">No assigned tasks in this view.</div>@endforelse</div></section>
+        <section class="panel pm-panel"><div class="pm-panel-head"><div><h3>Recent activity</h3><p>Important changes across the visible workspace.</p></div><a class="pm-icon-link" href="{{ route('admin.project-management.notifications') }}">Notifications</a></div><div class="pm-list">@forelse ($recentActivity as $activity)<div class="pm-list-item"><div><strong>{{ Str::headline(str_replace('.', ' ', $activity->action)) }}</strong><span>{{ $activity->actor_name ?: 'System' }} · {{ $activity->project_name ?: 'Workspace' }} · {{ \Illuminate\Support\Carbon::parse($activity->created_at)->diffForHumans() }}</span></div></div>@empty<div class="pm-empty">Activity will appear as the team starts moving work.</div>@endforelse</div></section>
     </div>
-
-    <section class="panel pm-panel"><div class="pm-panel-head"><div><h3>Recent activity</h3><p>Important changes across the visible workspace.</p></div><a class="pm-icon-link" href="{{ route('admin.project-management.notifications') }}">Notifications</a></div><div class="pm-list">@forelse ($recentActivity as $activity)<div class="pm-list-item"><div><strong>{{ Str::headline(str_replace('.', ' ', $activity->action)) }}</strong><span>{{ $activity->actor_name ?: 'System' }} · {{ $activity->project_name ?: 'Workspace' }} · {{ \Illuminate\Support\Carbon::parse($activity->created_at)->diffForHumans() }}</span></div></div>@empty<div class="pm-empty">Activity will appear as the team starts moving work.</div>@endforelse</div></section>
     </div>
     @endif
 @endsection

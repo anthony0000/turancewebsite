@@ -60,6 +60,8 @@
         </article>
     </section>
 
+    @include('admin.partials.charts')
+
     <section class="panel ppi-register">
         <div class="ppi-register__head">
             <div><span class="eyebrow">Payment register</span><h3>Invoices</h3></div>

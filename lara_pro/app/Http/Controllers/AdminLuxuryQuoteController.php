@@ -7,6 +7,7 @@ use App\Models\LuxuryQuote;
 use App\Models\PageVisit;
 use App\Models\Project;
 use App\Models\PromotionSetting;
+use App\Support\DashboardCharts;
 use App\Support\DocumentTypography;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Contracts\View\View;
@@ -93,6 +94,12 @@ class AdminLuxuryQuoteController extends Controller
             [
                 'adminSection' => $section,
                 'dashboardPeriodDays' => $periodDays,
+                'charts' => match ($section) {
+                    'overview' => app(DashboardCharts::class)->overview(),
+                    'activity' => app(DashboardCharts::class)->activity(),
+                    'insights' => app(DashboardCharts::class)->insights(),
+                    default => [],
+                },
             ],
         ));
     }

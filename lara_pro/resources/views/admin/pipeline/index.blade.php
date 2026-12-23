@@ -140,6 +140,8 @@
         </section>
     </div>
 
+    @include('admin.partials.charts')
+
     <section class="pl-board-wrap" aria-labelledby="pl-board-title">
         <div class="pl-board-head">
             <div>
@@ -313,7 +315,7 @@
     .pl-search input { width: 260px; min-width: 0; }
     .pl-search .ghost-button { flex: none; white-space: nowrap; }
 
-    .pl-board { display: grid; grid-template-columns: repeat(5, minmax(200px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 6px; }
+    .pl-board { position: relative; display: grid; grid-template-columns: repeat(5, minmax(200px, 1fr)); gap: 12px; overflow-x: auto; padding-bottom: 6px; }
     .pl-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 12px; border: 1px solid var(--line-soft); border-radius: var(--radius-lg); background: var(--tint); }
     .pl-col__head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 2px 6px; }
     .pl-col__head h3 { margin: 0; font-size: 13px; font-weight: 700; }

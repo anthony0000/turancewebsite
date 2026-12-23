@@ -1,6 +1,6 @@
 @php
     $insightPipelineProgress = $totalPipeline > 0
-        ? max(8, min(96, (int) round(($currentPipeline / $totalPipeline) * 100)))
+        ? max(0, min(100, (int) round(($currentPipeline / $totalPipeline) * 100)))
         : 0;
 @endphp
 
@@ -16,6 +16,8 @@
         <div class="tt-metric"><span class="metric-label">Invoice conversion</span><strong>{{ $dashboardHighlights[2]['value'] }}</strong><span class="tt-metric-trend">Last 30 days</span></div>
         <div class="tt-metric"><span class="metric-label">Lead capture</span><strong>{{ $dashboardHighlights[3]['value'] }}</strong><span class="tt-metric-trend">Last 30 days</span></div>
     </div>
+
+    @include('admin.partials.charts')
 
     <div class="tt-insights-grid">
         <section class="tt-section">

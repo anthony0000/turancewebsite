@@ -55,6 +55,7 @@ class AdminProjectPaymentInvoiceController extends Controller
             'invoices' => $query->paginate(15)->withQueryString(),
             'projects' => Project::query()->whereNotIn('status', ['archived', 'cancelled'])->orderBy('name')->get(),
             'summary' => $summary,
+            'charts' => app(\App\Support\DashboardCharts::class)->payments(),
             'outstandingTotal' => $this->formatCurrencySummary($totalsByCurrency->where('status', 'unpaid')),
             'paidTotal' => $this->formatCurrencySummary($totalsByCurrency->where('status', 'paid')),
             'filters' => ['q' => $search, 'status' => $status, 'project' => $request->integer('project')],

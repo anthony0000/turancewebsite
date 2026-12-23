@@ -15,6 +15,7 @@ use App\Models\Task;
 use App\Models\TimeEntry;
 use App\Models\User;
 use App\Support\AdminAccess;
+use App\Support\DashboardCharts;
 use App\Support\ProjectManagementAccess;
 use App\Support\StaffDailyMotivation;
 use Illuminate\Contracts\View\View;
@@ -80,13 +81,6 @@ class AdminProjectManagementController extends Controller
                 'projects.name as project_name',
             ]);
 
-        $workload = $openTasks->whereNotNull('assignee_id')
-            ->groupBy('assignee_id')
-            ->map(fn ($group) => [
-                'name' => $group->first()->assignee?->name ?? 'Unassigned',
-                'count' => $group->count(),
-                'hours' => round((float) $group->sum('estimated_hours'), 1),
-            ])->values();
         $taskOverview = $tasks->sortByDesc('updated_at')->take(10)->values();
 
         return view('admin.project-management.dashboard', [
@@ -100,7 +94,7 @@ class AdminProjectManagementController extends Controller
             'overdueTasks' => $overdueTasks->count(),
             'upcomingMilestones' => Milestone::query()->whereIn('project_id', $projectIds ?: [0])->where('status', '!=', 'completed')->whereNotNull('due_on')->orderBy('due_on')->limit(8)->with('project')->get(),
             'recentActivity' => $recentActivity,
-            'workload' => $workload,
+            'charts' => app(DashboardCharts::class)->projects($tasks),
             'taskOverview' => $taskOverview,
             'statusBreakdown' => $tasks->groupBy('status')->map->count(),
             'priorityBreakdown' => $tasks->groupBy('priority')->map->count(),
@@ -456,7 +450,7 @@ class AdminProjectManagementController extends Controller
             'tasks' => $tasks,
             'completed' => $completed,
             'statusBreakdown' => $tasks->groupBy('status')->map->count(),
-            'memberBreakdown' => $completed->groupBy('assignee_id')->map(fn ($items) => ['name' => $items->first()->assignee?->name ?? 'Unassigned', 'count' => $items->count()])->values(),
+            'charts' => app(DashboardCharts::class)->projectReports($tasks),
             'estimatedHours' => round((float) $tasks->sum('estimated_hours'), 1),
             'loggedHours' => round((float) TimeEntry::query()->whereIn('task_id', $tasks->modelKeys() ?: [0])->sum('minutes') / 60, 1),
             'assignees' => $this->availableTaskAssignees(),

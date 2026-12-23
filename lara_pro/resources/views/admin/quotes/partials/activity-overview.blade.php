@@ -43,6 +43,8 @@
         </aside>
     </div>
 
+    @include('admin.partials.charts')
+
     <div class="tt-detail-strip" aria-label="Activity summary">
         <div class="tt-detail-item"><span>{{ $dashboardPeriodDays ?? 14 }}-day visits</span><strong>{{ number_format($dailyOverview['totals']['visits']) }}</strong></div>
         <div class="tt-detail-item"><span>{{ $dashboardPeriodDays ?? 14 }}-day invoices</span><strong>{{ number_format($dailyOverview['totals']['quotes']) }}</strong></div>

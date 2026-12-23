@@ -121,6 +121,8 @@
         @endif
     </div>
 
+    @include('admin.partials.charts')
+
     <div class="ov-row ov-row--top">
         <section class="ov-card ov-invoices ov-rise">
             <div class="ov-card__head">
