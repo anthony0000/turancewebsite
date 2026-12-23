@@ -274,7 +274,7 @@
     .pl-optional { color: var(--icon); font-weight: 500; }
     .pl-muted { margin: 0; color: var(--muted); font-size: 14px; }
     .pl-text-button { padding: 0; border: 0; background: none; color: var(--gold-ink); font: 600 13px/1.4 var(--font-sans); cursor: pointer; text-decoration: none; }
-    .pl-text-button:hover { color: #5E440C; }
+    .pl-text-button:hover { color: light-dark(#5E440C, #DCBE89); }
 
     .pl-import { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 24px; padding: 14px 18px; border: 1px solid var(--tint-line); border-radius: var(--radius-lg); background: var(--warn-bg); }
     .pl-import p { margin: 0; color: var(--warn-ink); font-size: 14px; }
@@ -328,7 +328,7 @@
     .pl-card__link span { color: var(--muted); font-size: 12px; line-height: 1.4; }
     .pl-card__meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .pl-card__value { color: var(--soft); font-size: 13px; font-weight: 600; }
-    .pl-when { padding: 2px 7px; border-radius: 6px; background: #F1EEE8; color: var(--soft); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .pl-when { padding: 2px 7px; border-radius: 6px; background: light-dark(#F1EEE8, #292520); color: var(--soft); font-size: 11px; font-weight: 700; white-space: nowrap; }
     .pl-when--today { background: var(--warn-bg); color: var(--warn-ink); }
     .pl-when--overdue { background: var(--danger-bg); color: var(--danger); }
 
@@ -336,7 +336,7 @@
     .pl-closed__head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px; }
     .pl-tabs { display: flex; gap: 4px; padding: 4px; border-radius: var(--radius-md); background: var(--bg); }
     .pl-tabs a { padding: 6px 14px; border-radius: var(--radius-sm); color: var(--muted); font-size: 13px; font-weight: 700; }
-    .pl-tabs a[aria-current="page"] { background: var(--card); box-shadow: 0 1px 3px rgba(23, 21, 15, .12); color: var(--ink); }
+    .pl-tabs a[aria-current="page"] { background: var(--card); box-shadow: 0 1px 3px light-dark(rgba(23, 21, 15, .12), rgba(0, 0, 0, 0.31)); color: var(--ink); }
     .pl-table-lead { display: grid; gap: 2px; }
     .pl-table-lead small { color: var(--muted); font-size: 12px; }
     .pl-table-lead:hover strong { color: var(--gold-ink); }

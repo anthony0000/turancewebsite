@@ -17,7 +17,7 @@
         .proposal-document-stage {
             padding: 24px;
             overflow-x: auto;
-            background: #ece6d9;
+            background: light-dark(#ece6d9, #2D2A24);
         }
 
         .proposal-document-stage .proposal-document {
@@ -37,7 +37,7 @@
             padding: 0 12px;
             border: 1px solid var(--line);
             border-radius: 8px;
-            background: rgba(255, 255, 255, 0.86);
+            background: light-dark(rgba(255, 255, 255, 0.86), rgba(29, 26, 22, 0.86));
         }
 
         @media (max-width: 1120px) {

@@ -50,8 +50,8 @@
         .contract-status--signed,
         .quote-table td .contract-status--signed {
             border-color: rgba(47, 128, 84, 0.2);
-            background: #eaf5ee;
-            color: #34734e;
+            background: light-dark(#eaf5ee, #27241E);
+            color: light-dark(#34734e, #92D2A9);
         }
 
         .contract-status--signed::before {
@@ -62,8 +62,8 @@
         .contract-status--active,
         .quote-table td .contract-status--active {
             border-color: rgba(45, 126, 119, 0.2);
-            background: #e8f4f2;
-            color: #2e716b;
+            background: light-dark(#e8f4f2, #28241F);
+            color: light-dark(#2e716b, #8DD0C8);
         }
 
         .contract-status--active::before {
@@ -74,8 +74,8 @@
         .contract-status--pending_signature,
         .quote-table td .contract-status--pending_signature {
             border-color: rgba(184, 137, 43, 0.22);
-            background: #faf6ec;
-            color: #8a6414;
+            background: light-dark(#faf6ec, #25211C);
+            color: light-dark(#8a6414, #E3BA71);
         }
 
         .contract-status--pending_signature::before {
@@ -85,9 +85,9 @@
 
         .contract-status--draft,
         .quote-table td .contract-status--draft {
-            border-color: #ece6d9;
-            background: #fbf9f4;
-            color: #6f6757;
+            border-color: light-dark(#ece6d9, #322D27);
+            background: light-dark(#fbf9f4, #231F1A);
+            color: light-dark(#6f6757, #A79F94);
         }
 
         .contract-status--draft::before {
@@ -98,8 +98,8 @@
         .contract-status--completed,
         .quote-table td .contract-status--completed {
             border-color: rgba(91, 107, 166, 0.2);
-            background: #f1ece2;
-            color: #5669a1;
+            background: light-dark(#f1ece2, #2A2621);
+            color: light-dark(#5669a1, #A8BFFC);
         }
 
         .contract-status--completed::before {
@@ -110,8 +110,8 @@
         .contract-status--terminated,
         .quote-table td .contract-status--terminated {
             border-color: rgba(185, 74, 61, 0.2);
-            background: #fff0ef;
-            color: #a24d48;
+            background: light-dark(#fff0ef, #26221D);
+            color: light-dark(#a24d48, #FFA59D);
         }
 
         .contract-status--terminated::before {
@@ -153,7 +153,7 @@
             max-width: none;
             border-radius: 10px 10px 4px 4px;
             background: linear-gradient(180deg, var(--quote), var(--pipeline));
-            box-shadow: 0 12px 22px rgba(102, 76, 20, 0.14);
+            box-shadow: 0 12px 22px light-dark(rgba(102, 76, 20, 0.14), rgba(0, 0, 0, 0.36));
         }
 
         .staff-contract-month-chart .month-bar strong {

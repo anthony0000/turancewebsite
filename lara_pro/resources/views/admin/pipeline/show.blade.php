@@ -329,7 +329,7 @@
     .pl-kinds label { position: relative; margin: 0; cursor: pointer; }
     .pl-kinds input { position: absolute; opacity: 0; pointer-events: none; }
     .pl-kinds span { display: inline-block; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 99px; background: var(--card); color: var(--soft); font-size: 13px; font-weight: 600; }
-    .pl-kinds input:checked + span { border-color: var(--ink); background: var(--ink); color: #FFFFFF; }
+    .pl-kinds input:checked + span { border-color: var(--solid); background: var(--solid); color: #FFFFFF; }
     .pl-kinds input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
 
     .pl-follow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }

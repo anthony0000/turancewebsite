@@ -81,7 +81,7 @@
                 <svg viewBox="0 0 {{ $trend['width'] }} {{ $trend['height'] }}" preserveAspectRatio="none" aria-hidden="true">
                     <defs><linearGradient id="ov-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8892B" stop-opacity=".22"/><stop offset="1" stop-color="#B8892B" stop-opacity="0"/></linearGradient></defs>
                     @foreach ($trend['ticks'] as $tick)
-                        <line x1="0" y1="{{ $tick['y'] }}" x2="{{ $trend['width'] }}" y2="{{ $tick['y'] }}" stroke="{{ $loop->last ? '#ECE6D9' : '#F1ECE2' }}" vector-effect="non-scaling-stroke"/>
+                        <line x1="0" y1="{{ $tick['y'] }}" x2="{{ $trend['width'] }}" y2="{{ $tick['y'] }}" style="stroke: var({{ $loop->last ? '--line' : '--line-soft' }})" vector-effect="non-scaling-stroke"/>
                     @endforeach
                     <path d="{{ $trend['series']['visits']['area'] }}" fill="url(#ov-fill)"/>
                     <path class="ov-draw" d="{{ $trend['series']['visits']['path'] }}" fill="none" stroke="#B8892B" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" pathLength="1"/>

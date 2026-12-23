@@ -206,7 +206,7 @@
     .ci-periods { display: flex; gap: 4px; padding: 4px; border-radius: var(--radius-md); background: var(--side); }
     .ci-periods a { padding: 7px 12px; border-radius: var(--radius-sm); color: var(--muted); font-size: 13px; font-weight: 700; }
     .ci-periods a:hover { color: var(--ink); }
-    .ci-periods a.active { background: var(--card); box-shadow: 0 1px 3px rgba(23, 21, 15, .12); color: var(--ink); }
+    .ci-periods a.active { background: var(--card); box-shadow: 0 1px 3px light-dark(rgba(23, 21, 15, .12), rgba(0, 0, 0, 0.31)); color: var(--ink); }
 
     .ci-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     .ci-kpi { display: grid; gap: 4px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--card); box-shadow: var(--shadow); }
@@ -219,7 +219,7 @@
     .is-admin .admin-main .ci-scroll { overflow-x: auto; }
 
     /* One series, one hue: magnitude reads from length, the exact figure sits beside it. */
-    .ci-bar { display: block; height: 8px; overflow: hidden; border-radius: 4px; background: #EFE9DC; }
+    .ci-bar { display: block; height: 8px; overflow: hidden; border-radius: 4px; background: light-dark(#EFE9DC, #2C2823); }
     .ci-bar > span { display: block; height: 100%; border-radius: 4px; background: var(--gold); }
 
     .ci-funnel { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }

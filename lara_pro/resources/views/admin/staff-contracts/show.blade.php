@@ -15,7 +15,7 @@
         .staff-contract-document-stage {
             padding: 24px;
             overflow-x: auto;
-            background: #ece6d9;
+            background: light-dark(#ece6d9, #2D2A24);
         }
 
         .staff-contract-document-stage .staff-contract-document {
@@ -60,9 +60,9 @@
         .signed-document-preview {
             overflow: hidden;
             margin-top: 18px;
-            border: 1px solid rgba(23, 21, 15, 0.12);
+            border: 1px solid light-dark(rgba(23, 21, 15, 0.12), rgba(243, 237, 224, 0.12));
             border-radius: 14px;
-            background: #fbf9f4;
+            background: light-dark(#fbf9f4, #231F1A);
         }
 
         .signed-document-preview iframe {
@@ -70,7 +70,7 @@
             width: 100%;
             min-height: 760px;
             border: 0;
-            background: #fff;
+            background: light-dark(#fff, #1E1A15);
         }
 
         .signed-document-preview img {
@@ -78,7 +78,7 @@
             width: 100%;
             max-height: 760px;
             object-fit: contain;
-            background: #fff;
+            background: light-dark(#fff, #1E1A15);
         }
 
         @media (max-width: 1120px) {

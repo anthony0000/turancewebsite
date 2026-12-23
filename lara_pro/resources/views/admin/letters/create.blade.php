@@ -82,9 +82,9 @@
         .letter-rich-editor {
             min-height: 225px;
             padding: 14px;
-            border: 1px solid var(--border, #ece6d9);
+            border: 1px solid var(--border, light-dark(#ece6d9, #322D27));
             border-radius: 10px;
-            background: #fff;
+            background: light-dark(#fff, #1E1A15);
             line-height: 1.6;
             outline: none;
             overflow-wrap: anywhere;
@@ -113,18 +113,18 @@
         .letter-toolbar button {
             min-width: 36px;
             padding: 6px 10px;
-            border: 1px solid var(--border, #ece6d9);
+            border: 1px solid var(--border, light-dark(#ece6d9, #322D27));
             border-radius: 7px;
-            background: #fff;
+            background: light-dark(#fff, #1E1A15);
             cursor: pointer;
         }
 
         .letter-toolbar button:hover { background: rgba(184, 137, 43, 0.1); }
 
-        .letter-delete-draft { min-height: 38px; padding: 0 14px; border: 1px solid rgba(185, 74, 61, .3); border-radius: 6px; background: #fff; color: #9f352f; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .letter-delete-draft { min-height: 38px; padding: 0 14px; border: 1px solid rgba(185, 74, 61, .3); border-radius: 6px; background: light-dark(#fff, #1E1A15); color: light-dark(#9f352f, #FDA79D); font-size: 13px; font-weight: 700; cursor: pointer; }
         .letter-delete-draft:hover { background: rgba(185, 74, 61, .08); }
-        .letter-actions-note kbd { padding: 1px 5px; border: 1px solid #ece6d9; border-radius: 4px; background: #faf6ec; font: inherit; font-size: 12px; }
-        .letter-actions-note [data-dirty-note].is-dirty { color: #8a6414; font-weight: 700; }
+        .letter-actions-note kbd { padding: 1px 5px; border: 1px solid light-dark(#ece6d9, #322D27); border-radius: 4px; background: light-dark(#faf6ec, #25211C); font: inherit; font-size: 12px; }
+        .letter-actions-note [data-dirty-note].is-dirty { color: light-dark(#8a6414, #E3BA71); font-weight: 700; }
 
         .letter-editor .form-help {
             margin: -7px 0 0;
@@ -137,7 +137,7 @@
             position: sticky;
             top: 24px;
             padding: 18px;
-            background: rgba(255, 255, 255, 0.66);
+            background: light-dark(rgba(255, 255, 255, 0.66), rgba(29, 26, 22, 0.66));
         }
 
         .letter-preview-head {
@@ -178,14 +178,14 @@
             border: 1px solid rgba(184, 137, 43, 0.13);
             border-radius: 16px;
             background:
-                linear-gradient(135deg, rgba(255, 255, 255, 0.76), rgba(246, 238, 220, 0.8)),
-                #faf6ec;
+                linear-gradient(135deg, light-dark(rgba(255, 255, 255, 0.76), rgba(29, 26, 22, 0.76)), light-dark(rgba(246, 238, 220, 0.8), rgba(29, 26, 22, 0.8))),
+                light-dark(#faf6ec, #25211C);
         }
 
         .letter-preview-sheet {
             width: min(100%, 650px);
             margin: 0 auto;
-            box-shadow: 0 18px 38px rgba(74, 57, 27, 0.18);
+            box-shadow: 0 18px 38px light-dark(rgba(74, 57, 27, 0.18), rgba(0, 0, 0, 0.47));
         }
 
         .letter-actions {
@@ -239,8 +239,8 @@
 
         /* Letter studio: a focused workspace with document-first hierarchy. */
         body.is-admin .letter-generator {
-            --studio-ink: #17150f;
-            --studio-muted: #6f6757;
+            --studio-ink: light-dark(#17150f, #F6EDE2);
+            --studio-muted: light-dark(#6f6757, #A79F94);
             --studio-gold: #b8892b;
             gap: 20px;
             color: var(--studio-ink);
@@ -253,10 +253,10 @@
             gap: 32px;
             overflow: hidden;
             padding: 34px 38px;
-            border: 1px solid #17150f;
+            border: 1px solid light-dark(#17150f, #C5BCB0);
             border-radius: 18px;
-            background: radial-gradient(circle at 85% 15%, #33485a 0, transparent 38%), #17150f;
-            box-shadow: 0 20px 42px rgba(23, 21, 15, .15);
+            background: radial-gradient(circle at 85% 15%, #33485a 0, transparent 38%), light-dark(#17150f, #3A3328);
+            box-shadow: 0 20px 42px light-dark(rgba(23, 21, 15, .15), rgba(0, 0, 0, 0.39));
         }
 
         .letter-hero::after {
@@ -302,48 +302,48 @@
 
         body.is-admin .letter-editor,
         body.is-admin .letter-preview-panel {
-            border: 1px solid #ece6d9;
+            border: 1px solid light-dark(#ece6d9, #322D27);
             border-radius: 12px;
-            background: #fff;
-            box-shadow: 0 10px 28px rgba(23, 21, 15, .05);
+            background: light-dark(#fff, #1E1A15);
+            box-shadow: 0 10px 28px light-dark(rgba(23, 21, 15, .05), rgba(0, 0, 0, 0.13));
         }
 
         body.is-admin .letter-editor { gap: 0; padding: 0 24px; }
-        body.is-admin .letter-editor .form-section { gap: 17px; padding: 27px 0; border-bottom: 1px solid #f1ece2; }
+        body.is-admin .letter-editor .form-section { gap: 17px; padding: 27px 0; border-bottom: 1px solid light-dark(#f1ece2, #302B24); }
         body.is-admin .letter-editor .form-section h2 { margin: 0; color: var(--studio-ink); font-size: 17px; font-weight: 700; letter-spacing: -.025em; }
-        body.is-admin .letter-editor .form-section .eyebrow { margin-bottom: 6px; color: #b8892b; font-size: 12px; }
+        body.is-admin .letter-editor .form-section .eyebrow { margin-bottom: 6px; color: light-dark(#b8892b, #E5B663); font-size: 12px; }
         body.is-admin .letter-editor .section-copy { margin: 5px 0 0; color: var(--studio-muted); font-size: 13px; line-height: 1.55; }
         body.is-admin .letter-editor .form-grid { gap: 15px; }
         body.is-admin .letter-editor .field,
         body.is-admin .letter-editor .field-full { gap: 6px; }
-        body.is-admin .letter-editor label { color: #4a4438; font-size: 13px; font-weight: 700; letter-spacing: .02em; text-transform: none; }
+        body.is-admin .letter-editor label { color: light-dark(#4a4438, #CEC6BB); font-size: 13px; font-weight: 700; letter-spacing: .02em; text-transform: none; }
         body.is-admin .letter-editor input,
         body.is-admin .letter-editor select,
         body.is-admin .letter-editor textarea,
-        body.is-admin .letter-rich-editor { min-height: 42px; padding: 10px 12px; border: 1px solid #ece6d9; border-radius: 6px; background: #fff; color: var(--studio-ink); box-shadow: none; font-size: 14px; }
+        body.is-admin .letter-rich-editor { min-height: 42px; padding: 10px 12px; border: 1px solid light-dark(#ece6d9, #322D27); border-radius: 6px; background: light-dark(#fff, #1E1A15); color: var(--studio-ink); box-shadow: none; font-size: 14px; }
         body.is-admin .letter-editor textarea { min-height: 78px; }
         body.is-admin .letter-rich-editor { min-height: 225px; line-height: 1.65; }
         body.is-admin .letter-rich-editor:focus { border-color: #b8892b; box-shadow: 0 0 0 3px rgba(184, 137, 43, .12); }
         body.is-admin .letter-toolbar { margin: 5px 0 8px; }
-        body.is-admin .letter-toolbar button { min-width: 34px; min-height: 32px; padding: 5px 9px; border-color: #ece6d9; border-radius: 5px; color: #4a4438; font-size: 13px; }
-        body.is-admin .letter-toolbar button:hover { border-color: #b8892b; color: #8a6414; }
+        body.is-admin .letter-toolbar button { min-width: 34px; min-height: 32px; padding: 5px 9px; border-color: light-dark(#ece6d9, #322D27); border-radius: 5px; color: light-dark(#4a4438, #CEC6BB); font-size: 13px; }
+        body.is-admin .letter-toolbar button:hover { border-color: #b8892b; color: light-dark(#8a6414, #E3BA71); }
 
         body.is-admin .letter-preview-panel { top: 20px; padding: 20px; }
         body.is-admin .letter-preview-head { align-items: center; margin-bottom: 16px; }
-        body.is-admin .letter-preview-head .eyebrow { margin-bottom: 4px; color: #b8892b; }
+        body.is-admin .letter-preview-head .eyebrow { margin-bottom: 4px; color: light-dark(#b8892b, #E5B663); }
         body.is-admin .letter-preview-head h2 { color: var(--studio-ink); font-size: 18px; font-weight: 700; }
         body.is-admin .letter-preview-head p { color: var(--studio-muted); font-size: 13px; }
-        body.is-admin .letter-preview-badge { border-color: #eadfc6; color: #8a6414; background: #faf6ec; }
-        body.is-admin .letter-preview-stage { padding: 22px; border-color: #ece6d9; border-radius: 8px; background: #f1ece2; }
+        body.is-admin .letter-preview-badge { border-color: light-dark(#eadfc6, #373226); color: light-dark(#8a6414, #E3BA71); background: light-dark(#faf6ec, #25211C); }
+        body.is-admin .letter-preview-stage { padding: 22px; border-color: light-dark(#ece6d9, #322D27); border-radius: 8px; background: light-dark(#f1ece2, #2A2621); }
         .letter-preview-sheet { width: 100%; max-width: 650px; margin: 0 auto; }
         /* The page renders at true A4 size and is scaled to fit by script. Type sizes and
            spacing come only from letters/partials/document-styles, the stylesheet the PDF
            uses, so the preview and the export cannot drift apart. */
-        body.is-admin .letter-preview-sheet .letter-document { width: 210mm; height: 297mm; min-height: 297mm; background: #fff; transform-origin: top left; }
+        body.is-admin .letter-preview-sheet .letter-document { width: 210mm; height: 297mm; min-height: 297mm; background: light-dark(#fff, #1E1A15); transform-origin: top left; }
 
-        .letter-preview-guidance { display: flex; gap: 8px; align-items: flex-start; margin: 13px 2px 0; color: #6f6757; font-size: 13px; line-height: 1.5; }
-        .letter-preview-guidance::before { content: '●'; color: #b8892b; font-size: 11px; line-height: 1.8; }
-        .letter-preview-overflow { display: none; margin: 12px 2px 0; padding: 10px 12px; border: 1px solid #eadfc6; border-radius: 6px; background: #faf6ec; color: #8a6414; font-size: 13px; line-height: 1.5; }
+        .letter-preview-guidance { display: flex; gap: 8px; align-items: flex-start; margin: 13px 2px 0; color: light-dark(#6f6757, #A79F94); font-size: 13px; line-height: 1.5; }
+        .letter-preview-guidance::before { content: '●'; color: light-dark(#b8892b, #E5B663); font-size: 11px; line-height: 1.8; }
+        .letter-preview-overflow { display: none; margin: 12px 2px 0; padding: 10px 12px; border: 1px solid light-dark(#eadfc6, #373226); border-radius: 6px; background: light-dark(#faf6ec, #25211C); color: light-dark(#8a6414, #E3BA71); font-size: 13px; line-height: 1.5; }
         .letter-preview-overflow.is-visible { display: block; }
         body.is-admin .letter-actions { padding: 20px 0 24px; }
         body.is-admin .letter-actions-note { color: var(--studio-muted); }
@@ -354,13 +354,13 @@
         .letter-hero-state { color: var(--studio-muted); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
         .letter-hero-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
         .letter-hero-hint { color: var(--studio-muted); font-size: 13px; }
-        body.is-admin .letter-hero-controls select { min-height: 40px; max-width: 340px; padding: 6px 34px 6px 12px; border: 1px solid #ece6d9; border-radius: 10px; background-color: #fff; color: var(--studio-ink); font-size: 13px; }
+        body.is-admin .letter-hero-controls select { min-height: 40px; max-width: 340px; padding: 6px 34px 6px 12px; border: 1px solid light-dark(#ece6d9, #322D27); border-radius: 10px; background-color: light-dark(#fff, #1E1A15); color: var(--studio-ink); font-size: 13px; }
 
-        .field-optional { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #f4efe4; color: #7a7263; font-size: 11px; font-weight: 600; letter-spacing: .02em; vertical-align: 1px; }
+        .field-optional { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: light-dark(#f4efe4, #292520); color: light-dark(#7a7263, #A0998E); font-size: 11px; font-weight: 600; letter-spacing: .02em; vertical-align: 1px; }
 
         .letter-save-state { display: inline-flex; align-items: center; gap: 6px; }
         .letter-save-state::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #5f9b6e; }
-        .letter-save-state.is-dirty { color: #8a6414 !important; font-weight: 700; }
+        .letter-save-state.is-dirty { color: light-dark(#8a6414, #E3BA71) !important; font-weight: 700; }
         .letter-save-state.is-dirty::before { background: #d39b2a; }
         .letter-preview-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
         .letter-preview-actions .button { margin-left: auto; }

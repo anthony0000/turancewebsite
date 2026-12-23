@@ -47,6 +47,10 @@
                 {{ $adminPageAction[0] }}
             </a>
         @endif
+        <button class="ad-icon-button ad-theme" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme" title="Switch theme">
+            <svg class="ad-theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+            <svg class="ad-theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg>
+        </button>
         <details class="ad-profile">
             <summary aria-label="Open profile menu"><span class="ad-avatar">{{ $initials }}</span></summary>
             <div class="ad-profile__panel">

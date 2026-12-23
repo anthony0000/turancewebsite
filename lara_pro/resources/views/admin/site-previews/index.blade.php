@@ -386,7 +386,7 @@
 
     .sp-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 20px; padding: 4px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--line-soft); }
     .sp-tabs button { min-height: 36px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: 600 14px/1 var(--font-sans); cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
-    .sp-tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(23, 21, 15, .08), 0 0 0 1px var(--line); }
+    .sp-tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px light-dark(rgba(23, 21, 15, .08), rgba(0, 0, 0, 0.21)), 0 0 0 1px var(--line); }
     .sp-tabs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
 
     .sp-form { display: grid; gap: 16px; }
@@ -401,7 +401,7 @@
     .sp-field-hint { margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.45; }
 
     .sp-drop { position: relative; display: grid; justify-items: center; gap: 4px; padding: 22px 16px; border: 1.5px dashed var(--sand); border-radius: 14px; background: var(--tint); text-align: center; cursor: pointer; transition: border-color .2s, background .2s; }
-    .sp-drop:hover, .sp-drop.is-dragging { border-color: var(--gold); background: #F6EED9; }
+    .sp-drop:hover, .sp-drop.is-dragging { border-color: var(--gold); background: light-dark(#F6EED9, #292520); }
     .sp-drop.has-file { border-style: solid; border-color: var(--gold); }
     .is-admin .admin-main .sp-drop input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; opacity: 0; cursor: pointer; }
     .sp-drop:focus-within { outline: 2px solid var(--gold); outline-offset: 2px; }
@@ -418,7 +418,7 @@
     .sp-tips ul { margin: 10px 0 0; padding-left: 18px; line-height: 1.55; }
     .sp-tips li + li { margin-top: 4px; }
     .sp-note { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--warn-bg); color: var(--warn-ink); font-size: 13px; line-height: 1.5; }
-    .sp-form code, .sp-drop code, .sp-note code { padding: 1px 5px; border-radius: 5px; background: rgba(23, 21, 15, .06); font-size: .92em; }
+    .sp-form code, .sp-drop code, .sp-note code { padding: 1px 5px; border-radius: 5px; background: light-dark(rgba(23, 21, 15, .06), rgba(243, 237, 224, 0.06)); font-size: .92em; }
 
     .sp-group { display: flex; align-items: center; gap: 8px; margin: 22px 0 10px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     .sp-links .panel-head + .sp-group { margin-top: 0; }
@@ -427,7 +427,7 @@
 
     .sp-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); transition: border-color .2s, box-shadow .2s; }
     .sp-item:hover { border-color: var(--tint-line); box-shadow: var(--shadow); }
-    .sp-item:not(.sp-item--active):not(.sp-item--limit) { background: #FCFBF8; }
+    .sp-item:not(.sp-item--active):not(.sp-item--limit) { background: light-dark(#FCFBF8, #211E18); }
     .sp-item:not(.sp-item--active):not(.sp-item--limit) :is(h4, .sp-item__type) { opacity: .6; }
     .sp-item__head { display: flex; align-items: center; gap: 12px; }
     .sp-item__type { display: grid; flex: none; width: 38px; height: 38px; place-items: center; border-radius: 11px; background: var(--primary-soft); color: var(--primary-strong); box-shadow: 0 0 0 1px var(--tint-line); }

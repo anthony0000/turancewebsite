@@ -2,23 +2,23 @@
  * This layer intentionally sits after page-level styles so the admin feels
  * like one product rather than a collection of independently styled tools. */
 body.is-admin {
-    --bg: #fbf9f4;
-    --surface: #ffffff;
-    --surface-soft: #fbf9f4;
-    --panel: #ffffff;
-    --panel-soft: #fbf9f4;
-    --text: #17150f;
-    --muted: #6f6757;
-    --muted-strong: #4a4438;
-    --line: #ece6d9;
-    --line-soft: #f1ece2;
+    --bg: light-dark(#fbf9f4, #231F1A);
+    --surface: light-dark(#ffffff, #1E1A15);
+    --surface-soft: light-dark(#fbf9f4, #231F1A);
+    --panel: light-dark(#ffffff, #1E1A15);
+    --panel-soft: light-dark(#fbf9f4, #231F1A);
+    --text: light-dark(#17150f, #F6EDE2);
+    --muted: light-dark(#6f6757, #A79F94);
+    --muted-strong: light-dark(#4a4438, #CEC6BB);
+    --line: light-dark(#ece6d9, #322D27);
+    --line-soft: light-dark(#f1ece2, #302B24);
     --primary: #b8892b;
-    --primary-strong: #8a6414;
-    --primary-soft: #faf6ec;
-    --accent: #17150f;
+    --primary-strong: light-dark(#8a6414, #E3BA71);
+    --primary-soft: light-dark(#faf6ec, #25211C);
+    --accent: light-dark(#17150f, #3A3328);
     --accent-soft: #f1ece2;
-    --shadow: 0 18px 46px rgba(23, 21, 15, .09);
-    --shadow-soft: 0 8px 24px rgba(23, 21, 15, .06);
+    --shadow: 0 18px 46px light-dark(rgba(23, 21, 15, .09), rgba(0, 0, 0, 0.23));
+    --shadow-soft: 0 8px 24px light-dark(rgba(23, 21, 15, .06), rgba(0, 0, 0, 0.16));
     --radius: 12px;
     background: var(--bg);
     color: var(--text);
@@ -41,9 +41,9 @@ body.is-admin:not(.is-dashboard-overview) .admin-workspace--with-sidebar .admin-
 /* Dark navigation rail gives the product a stable visual anchor. */
 body.is-admin .admin-sidebar {
     border: 0;
-    border-right: 1px solid #17150f;
-    background: #17150f;
-    box-shadow: 14px 0 34px rgba(14, 18, 25, .08);
+    border-right: 1px solid light-dark(#17150f, #3A3328);
+    background: light-dark(#17150f, #3A3328);
+    box-shadow: 14px 0 34px light-dark(rgba(14, 18, 25, .08), rgba(0, 0, 0, 0.21));
 }
 
 body.is-admin .admin-sidebar-inner {
@@ -66,7 +66,7 @@ body.is-admin .admin-sidebar-brand:hover {
 body.is-admin .admin-sidebar .admin-brand-mark {
     border-color: rgba(222, 178, 78, .28);
     background: #b8892b;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+    box-shadow: 0 8px 20px light-dark(rgba(0, 0, 0, .2), rgba(0, 0, 0, 0.52));
 }
 
 body.is-admin .admin-sidebar .admin-brand-copy strong {
@@ -75,7 +75,7 @@ body.is-admin .admin-sidebar .admin-brand-copy strong {
 
 body.is-admin .admin-sidebar .admin-brand-copy span,
 body.is-admin .admin-nav-label {
-    color: #6f6757;
+    color: light-dark(#6f6757, #A79F94);
 }
 
 body.is-admin .admin-sidebar .admin-icon-button {
@@ -87,7 +87,7 @@ body.is-admin .admin-sidebar .admin-icon-button {
 body.is-admin .admin-sidebar .admin-icon-button:hover {
     border-color: rgba(222, 178, 78, .28);
     background: rgba(222, 178, 78, .1);
-    color: #b8892b;
+    color: light-dark(#b8892b, #E5B663);
 }
 
 body.is-admin .admin-nav {
@@ -113,7 +113,7 @@ body.is-admin .admin-nav-link strong {
 }
 
 body.is-admin .admin-nav-link span:not(.admin-nav-icon) {
-    color: #6f6757;
+    color: light-dark(#6f6757, #A79F94);
 }
 
 body.is-admin .admin-nav-link:hover {
@@ -134,7 +134,7 @@ body.is-admin .admin-nav-link:hover strong {
 }
 
 body.is-admin .admin-nav-link.active span:not(.admin-nav-icon) {
-    color: #b8892b;
+    color: light-dark(#b8892b, #E5B663);
 }
 
 body.is-admin .admin-nav-link.active::before {
@@ -150,7 +150,7 @@ body.is-admin .admin-sidebar-meta {
     background: rgba(255, 255, 255, .035);
 }
 
-body.is-admin .admin-sidebar-meta span { color: #6f6757; }
+body.is-admin .admin-sidebar-meta span { color: light-dark(#6f6757, #A79F94); }
 body.is-admin .admin-sidebar-meta strong { color: #f1ece2; }
 
 /* Compact application bar. */
@@ -161,14 +161,14 @@ body.is-admin:not(.is-dashboard-overview) .admin-pagebar {
     padding: 12px 32px;
     border: 0;
     border-bottom: 1px solid rgba(212, 217, 224, .9);
-    background: rgba(248, 249, 251, .92);
-    box-shadow: 0 5px 18px rgba(23, 21, 15, .035);
+    background: light-dark(rgba(248, 249, 251, .92), rgba(29, 26, 22, 0.92));
+    box-shadow: 0 5px 18px light-dark(rgba(23, 21, 15, .035), rgba(0, 0, 0, 0.09));
     backdrop-filter: blur(18px);
 }
 
 body.is-admin .admin-pagebar h1,
 body.is-admin:not(.is-dashboard-overview) .admin-pagebar h1 {
-    color: #17150f;
+    color: light-dark(#17150f, #F6EDE2);
     font-family: var(--font-display);
     font-size: 20px !important;
     font-weight: 720 !important;
@@ -177,7 +177,7 @@ body.is-admin:not(.is-dashboard-overview) .admin-pagebar h1 {
 
 body.is-admin .admin-pagebar .eyebrow,
 body.is-admin:not(.is-dashboard-overview) .admin-pagebar .eyebrow {
-    color: #6f6757;
+    color: light-dark(#6f6757, #A79F94);
     font-size: 11px;
     letter-spacing: .12em;
 }
@@ -185,10 +185,10 @@ body.is-admin:not(.is-dashboard-overview) .admin-pagebar .eyebrow {
 body.is-admin .admin-profile-menu summary,
 body.is-admin .admin-search-trigger,
 body.is-admin .admin-date-pill {
-    border-color: #ece6d9;
+    border-color: light-dark(#ece6d9, #322D27);
     border-radius: 9px;
-    background: #ffffff;
-    box-shadow: 0 3px 10px rgba(23, 21, 15, .035);
+    background: light-dark(#ffffff, #1E1A15);
+    box-shadow: 0 3px 10px light-dark(rgba(23, 21, 15, .035), rgba(0, 0, 0, 0.09));
 }
 
 /* Major screens use a compact command header instead of a blank white band. */
@@ -205,12 +205,12 @@ body.is-admin:not(.is-dashboard-overview) .admin-main > .page-header {
     gap: 28px;
     overflow: hidden;
     padding: 26px 28px;
-    border: 1px solid #17150f;
+    border: 1px solid light-dark(#17150f, #C5BCB0);
     border-radius: 16px;
     background:
         radial-gradient(circle at 87% 15%, rgba(211, 164, 61, .2), transparent 18rem),
-        linear-gradient(130deg, #17150f 0%, #17150f 64%, #17150f 100%);
-    box-shadow: 0 18px 42px rgba(23, 21, 15, .16);
+        linear-gradient(130deg, light-dark(#17150f, #3A3328) 0%, light-dark(#17150f, #3A3328) 64%, light-dark(#17150f, #3A3328) 100%);
+    box-shadow: 0 18px 42px light-dark(rgba(23, 21, 15, .16), rgba(0, 0, 0, 0.42));
 }
 
 body.is-admin .admin-main > .hero-banner::before,
@@ -286,7 +286,7 @@ body.is-admin .page-header .button,
 body.is-admin .pm-hero .button {
     border-color: #b8892b;
     background: #b8892b;
-    color: #17150f;
+    color: light-dark(#17150f, #F6EDE2);
     box-shadow: none;
 }
 
@@ -395,9 +395,9 @@ body.is-admin:not(.is-dashboard-overview) .panel:not(.hero-banner):not(.page-hea
 body.is-admin:not(.is-dashboard-overview) .admin-main > .panel:not(.hero-banner):not(.page-header):not(.pm-hero),
 body.is-admin:not(.is-dashboard-overview) .admin-main > .dashboard-grid > .panel,
 body.is-admin:not(.is-dashboard-overview) .admin-main > .dashboard-grid > .tt-section {
-    border: 1px solid #ece6d9;
+    border: 1px solid light-dark(#ece6d9, #322D27);
     border-radius: 14px;
-    background: #ffffff;
+    background: light-dark(#ffffff, #1E1A15);
     box-shadow: var(--shadow-soft);
 }
 
@@ -414,7 +414,7 @@ body.is-admin .panel-head h2,
 body.is-admin:not(.is-dashboard-overview) .panel-head h2,
 body.is-admin .panel-title,
 body.is-admin:not(.is-dashboard-overview) .panel-title {
-    color: #17150f;
+    color: light-dark(#17150f, #F6EDE2);
     font-family: var(--font-display);
     font-size: 18px;
     font-weight: 680;
@@ -423,16 +423,16 @@ body.is-admin:not(.is-dashboard-overview) .panel-title {
 
 body.is-admin .panel-head p,
 body.is-admin:not(.is-dashboard-overview) .panel-head p {
-    color: #6f6757;
+    color: light-dark(#6f6757, #A79F94);
     font-size: 13px;
 }
 
 body.is-admin .admin-pill {
     min-height: 28px;
-    border-color: #eadfc6;
+    border-color: light-dark(#eadfc6, #373226);
     border-radius: 7px;
-    background: #faf6ec;
-    color: #8a6414;
+    background: light-dark(#faf6ec, #25211C);
+    color: light-dark(#8a6414, #E3BA71);
     font-size: 11px;
 }
 
@@ -440,11 +440,11 @@ body.is-admin .button,
 body.is-admin button.button,
 body.is-admin:not(.is-dashboard-overview) .button {
     min-height: 38px;
-    border: 1px solid #17150f;
+    border: 1px solid light-dark(#17150f, #3A3328);
     border-radius: 8px;
-    background: #17150f;
+    background: light-dark(#17150f, #3A3328);
     color: #ffffff;
-    box-shadow: 0 7px 16px rgba(23, 21, 15, .12);
+    box-shadow: 0 7px 16px light-dark(rgba(23, 21, 15, .12), rgba(0, 0, 0, 0.31));
     font-size: 13px;
 }
 
@@ -459,19 +459,19 @@ body.is-admin .ghost-button,
 body.is-admin button.ghost-button,
 body.is-admin:not(.is-dashboard-overview) .ghost-button {
     min-height: 38px;
-    border-color: #ece6d9;
+    border-color: light-dark(#ece6d9, #322D27);
     border-radius: 8px;
-    background: #ffffff;
-    color: #4a4438;
+    background: light-dark(#ffffff, #1E1A15);
+    color: light-dark(#4a4438, #CEC6BB);
     font-size: 13px;
 }
 
 body.is-admin .ghost-button:hover,
 body.is-admin button.ghost-button:hover,
 body.is-admin:not(.is-dashboard-overview) .ghost-button:hover {
-    border-color: #d9c08a;
-    background: #faf6ec;
-    color: #8a6414;
+    border-color: light-dark(#d9c08a, #4F4327);
+    background: light-dark(#faf6ec, #25211C);
+    color: light-dark(#8a6414, #E3BA71);
 }
 
 body.is-admin .callout-card,
@@ -480,10 +480,10 @@ body.is-admin .mini-card,
 body.is-admin .kpi-card,
 body.is-admin .highlight-card,
 body.is-admin .template-card {
-    border-color: #ece6d9;
+    border-color: light-dark(#ece6d9, #322D27);
     border-radius: 12px;
-    background: #ffffff;
-    box-shadow: 0 6px 18px rgba(23, 21, 15, .045);
+    background: light-dark(#ffffff, #1E1A15);
+    box-shadow: 0 6px 18px light-dark(rgba(23, 21, 15, .045), rgba(0, 0, 0, 0.12));
 }
 
 body.is-admin .kpi-grid,
@@ -497,14 +497,14 @@ body.is-admin:not(.is-dashboard-overview) .kpi-card,
 body.is-admin:not(.is-dashboard-overview) .kpi-card:hover {
     min-height: 112px;
     padding: 17px;
-    border: 1px solid #ece6d9;
+    border: 1px solid light-dark(#ece6d9, #322D27);
     border-radius: 12px;
-    background: #ffffff;
-    box-shadow: 0 6px 18px rgba(23, 21, 15, .045);
+    background: light-dark(#ffffff, #1E1A15);
+    box-shadow: 0 6px 18px light-dark(rgba(23, 21, 15, .045), rgba(0, 0, 0, 0.12));
 }
 
 body.is-admin .kpi-card:first-child { padding-left: 17px; }
-body.is-admin .kpi-value { color: #17150f; font-size: 27px; font-weight: 720; }
+body.is-admin .kpi-value { color: light-dark(#17150f, #F6EDE2); font-size: 27px; font-weight: 720; }
 
 body.is-admin .field input,
 body.is-admin .field select,
@@ -519,10 +519,10 @@ body.is-admin:not(.is-dashboard-overview) .field-full input,
 body.is-admin:not(.is-dashboard-overview) .field-full select,
 body.is-admin:not(.is-dashboard-overview) .field-full textarea {
     min-height: 42px;
-    border: 1px solid #ece6d9;
+    border: 1px solid light-dark(#ece6d9, #322D27);
     border-radius: 8px;
-    background: #fbf9f4;
-    color: #17150f;
+    background: light-dark(#fbf9f4, #231F1A);
+    color: light-dark(#17150f, #F6EDE2);
     box-shadow: none;
 }
 
@@ -533,7 +533,7 @@ body.is-admin .field-full input:focus,
 body.is-admin .field-full select:focus,
 body.is-admin .field-full textarea:focus {
     border-color: #b8892b;
-    background: #ffffff;
+    background: light-dark(#ffffff, #1E1A15);
     box-shadow: 0 0 0 3px rgba(189, 138, 32, .12);
     outline: none;
 }
@@ -542,41 +542,41 @@ body.is-admin .table-wrap,
 body.is-admin:not(.is-dashboard-overview) .table-wrap {
     overflow: hidden;
     overflow-x: auto;
-    border: 1px solid #ece6d9;
+    border: 1px solid light-dark(#ece6d9, #322D27);
     border-radius: 11px;
-    background: #ffffff;
+    background: light-dark(#ffffff, #1E1A15);
 }
 
 body.is-admin .quote-table th,
 body.is-admin:not(.is-dashboard-overview) .quote-table th {
     padding: 12px 13px;
-    border-bottom: 1px solid #ece6d9;
-    background: #fbf9f4;
-    color: #6f6757;
+    border-bottom: 1px solid light-dark(#ece6d9, #322D27);
+    background: light-dark(#fbf9f4, #231F1A);
+    color: light-dark(#6f6757, #A79F94);
     font-size: 11px;
 }
 
 body.is-admin .quote-table td,
 body.is-admin:not(.is-dashboard-overview) .quote-table td {
     padding: 13px;
-    border-bottom-color: #f1ece2;
-    color: #4a4438;
+    border-bottom-color: light-dark(#f1ece2, #302B24);
+    color: light-dark(#4a4438, #CEC6BB);
     font-size: 13px;
 }
 
 body.is-admin .quote-table tbody tr:hover,
 body.is-admin:not(.is-dashboard-overview) .quote-table tbody tr:hover {
-    background: #faf6ec;
+    background: light-dark(#faf6ec, #25211C);
 }
 
 /* Project management joins the same visual language. */
 body.is-admin .pm-subnav,
 body.is-admin:not(.is-dashboard-overview) .pm-subnav {
     padding: 7px;
-    border: 1px solid #ece6d9;
+    border: 1px solid light-dark(#ece6d9, #322D27);
     border-radius: 11px;
-    background: #ffffff;
-    box-shadow: 0 6px 18px rgba(23, 21, 15, .04);
+    background: light-dark(#ffffff, #1E1A15);
+    box-shadow: 0 6px 18px light-dark(rgba(23, 21, 15, .04), rgba(0, 0, 0, 0.1));
 }
 
 body.is-admin .pm-subnav a,
@@ -588,8 +588,8 @@ body.is-admin .pm-subnav-more summary {
 body.is-admin .pm-subnav a.active,
 body.is-admin .pm-subnav a:hover,
 body.is-admin .pm-subnav-more summary:hover {
-    background: #faf6ec;
-    color: #8a6414;
+    background: light-dark(#faf6ec, #25211C);
+    color: light-dark(#8a6414, #E3BA71);
 }
 
 body.is-admin .pm-hero,
@@ -597,12 +597,12 @@ body.is-admin:not(.is-dashboard-overview) .admin-main .pm-shell .pm-hero {
     position: relative;
     overflow: hidden;
     padding: 24px 26px;
-    border: 1px solid #17150f;
+    border: 1px solid light-dark(#17150f, #C5BCB0);
     border-radius: 15px;
     background:
         radial-gradient(circle at 88% 10%, rgba(211, 164, 61, .18), transparent 15rem),
-        linear-gradient(130deg, #17150f, #17150f);
-    box-shadow: 0 16px 36px rgba(23, 21, 15, .14);
+        linear-gradient(130deg, light-dark(#17150f, #3A3328), light-dark(#17150f, #3A3328));
+    box-shadow: 0 16px 36px light-dark(rgba(23, 21, 15, .14), rgba(0, 0, 0, 0.36));
 }
 
 body.is-admin .pm-hero h2,
@@ -629,10 +629,10 @@ body.is-admin .pm-hero .eyebrow { color: #d9c08a; }
 body.is-admin .pm-panel,
 body.is-admin .pm-column,
 body.is-admin .pm-stat {
-    border-color: #ece6d9;
+    border-color: light-dark(#ece6d9, #322D27);
     border-radius: 12px;
-    background: #ffffff;
-    box-shadow: 0 6px 18px rgba(23, 21, 15, .045);
+    background: light-dark(#ffffff, #1E1A15);
+    box-shadow: 0 6px 18px light-dark(rgba(23, 21, 15, .045), rgba(0, 0, 0, 0.12));
 }
 
 body.is-admin .pm-tabs a {
@@ -641,8 +641,8 @@ body.is-admin .pm-tabs a {
 
 body.is-admin .pm-tabs a.active,
 body.is-admin .pm-tabs a.active:hover {
-    border-color: #17150f;
-    background: #17150f;
+    border-color: light-dark(#17150f, #3A3328);
+    background: light-dark(#17150f, #3A3328);
 }
 
 /* Dedicated feature cards inherit the system without losing their identity. */
@@ -652,30 +652,30 @@ body.is-admin .project-file-card,
 body.is-admin .project-file-manager-row,
 body.is-admin .proposal-builder-panel,
 body.is-admin .proposal-template-card {
-    border-color: #ece6d9;
+    border-color: light-dark(#ece6d9, #322D27);
     border-radius: 12px;
-    background: #ffffff;
-    box-shadow: 0 6px 18px rgba(23, 21, 15, .045);
+    background: light-dark(#ffffff, #1E1A15);
+    box-shadow: 0 6px 18px light-dark(rgba(23, 21, 15, .045), rgba(0, 0, 0, 0.12));
 }
 
 body.is-admin .credential-create,
 body.is-admin .project-files-empty,
 body.is-admin .pm-empty {
-    border-color: #ece6d9;
+    border-color: light-dark(#ece6d9, #322D27);
     border-radius: 11px;
-    background: #fbf9f4;
+    background: light-dark(#fbf9f4, #231F1A);
 }
 
 body.is-admin .credential-card__marker,
 body.is-admin .credential-project-card__mark,
 body.is-admin .project-file-card__icon {
-    background: #faf6ec;
-    color: #8a6414;
+    background: light-dark(#faf6ec, #25211C);
+    color: light-dark(#8a6414, #E3BA71);
 }
 
 body.is-admin .admin-alert-stack .alert {
     border-radius: 10px;
-    box-shadow: 0 16px 34px rgba(23, 21, 15, .13);
+    box-shadow: 0 16px 34px light-dark(rgba(23, 21, 15, .13), rgba(0, 0, 0, 0.34));
 }
 
 @media (max-width: 1100px) {
