@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Lead;
 use App\Models\LuxuryQuote;
 use App\Models\Project;
 use App\Models\ProjectFile;
@@ -32,6 +33,13 @@ class AdminSearchController extends Controller
         }
 
         $results = collect()
+            ->concat($this->matches(Lead::query(), ['name', 'company', 'email', 'phone'], $term)
+                ->map(fn (Lead $lead): array => [
+                    'type' => 'Lead',
+                    'title' => $lead->displayName(),
+                    'detail' => collect([$lead->company ? $lead->name : null, $lead->stageLabel()])->filter()->implode(' · '),
+                    'url' => route('admin.pipeline.show', $lead),
+                ]))
             ->concat($this->matches(LuxuryQuote::query(), ['quote_number', 'company_name', 'recipient_name', 'project_title'], $term)
                 ->map(fn (LuxuryQuote $quote): array => [
                     'type' => 'Invoice',

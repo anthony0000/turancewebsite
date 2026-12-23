@@ -9,6 +9,8 @@
     $isProposalEditor = request()->routeIs('admin.proposals.edit');
     $isProposalWorkspace = request()->routeIs('admin.proposals.*');
     $isSitePreviewWorkspace = request()->routeIs('admin.site-previews.*');
+    $isPipelineWorkspace = request()->routeIs('admin.pipeline.*');
+    $isContactInsights = request()->routeIs('admin.contact-insights.*');
     $isStaffContractDashboard = request()->routeIs('admin.staff-contracts.index');
     $isStaffContractPreview = request()->routeIs('admin.staff-contracts.show');
     $isStaffContractEditor = request()->routeIs('admin.staff-contracts.edit');
@@ -27,6 +29,7 @@
     $canInvoices = \App\Support\AdminAccess::can('invoices');
     $canProposals = \App\Support\AdminAccess::can('proposals');
     $canSitePreviews = \App\Support\AdminAccess::can('site-previews');
+    $canPipeline = \App\Support\AdminAccess::can('pipeline');
     $canStaffContracts = \App\Support\AdminAccess::can('staff-contracts');
     $canProjects = \App\Support\AdminAccess::can('projects');
     $canProjectManagement = \App\Support\AdminAccess::can('project-management');
@@ -43,6 +46,8 @@
     $isQuoteBuilder = request()->routeIs('admin.quotes.create');
     $isQuoteArchive = request()->routeIs('admin.quotes.archive');
     $currentAdminView = match (true) {
+        $isPipelineWorkspace => 'Sales Pipeline',
+        $isContactInsights => 'Contact page',
         $isSitePreviewWorkspace => 'Site Previews',
         $isVisitAnalytics => 'Website visits',
         $isCredentialWorkspace => 'Credentials',
@@ -72,6 +77,8 @@
         default => 'Analytics Dashboard',
     };
     $currentAdminHint = match (true) {
+        $isPipelineWorkspace => 'Follow every enquiry through to a won or lost deal, and never miss a follow-up.',
+        $isContactInsights => 'See where enquiries come from and where the contact form loses people.',
         $isSitePreviewWorkspace => 'Share interactive website and proposal previews through limited links.',
         $isVisitAnalytics => 'Explore traffic, pages, referrers, and visitor technology over time.',
         $isCredentialWorkspace => 'Store encrypted project access details and export secure letterhead handover documents.',
@@ -101,6 +108,8 @@
         default => 'Track demand and create the next invoice.',
     };
     $adminPageTitle = match (true) {
+        $isPipelineWorkspace => 'Sales Pipeline',
+        $isContactInsights => 'Contact page',
         $isSitePreviewWorkspace => 'Site Previews',
         $isVisitAnalytics => 'Website visits',
         $isCredentialWorkspace => 'Credentials',
@@ -131,6 +140,8 @@
     };
     // Resolve once so desktop and compact navigation expose the same action.
     $adminPageAction = match (true) {
+        $isPipelineWorkspace => ['New lead', 'admin.pipeline.create', true],
+        $isContactInsights => $canPipeline ? ['Open pipeline', 'admin.pipeline.index', false] : null,
         $isVisitAnalytics => ['Activity overview', 'admin.quotes.activity', false],
         $isSubaccountWorkspace => ['New staff account', 'admin.subaccounts.create', true],
         $isAdminProfile => $isFullAdmin ? ['Manage staff accounts', 'admin.subaccounts.index', false] : null,

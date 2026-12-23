@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\AdminContactInsightsController;
+use App\Http\Controllers\AdminLeadController;
 use App\Http\Controllers\AdminLetterController;
 use App\Http\Controllers\AdminLuxuryQuoteController;
 use App\Http\Controllers\AdminProfileController;
@@ -16,6 +18,7 @@ use App\Http\Controllers\AdminStaffContractController;
 use App\Http\Controllers\AdminSubaccountController;
 use App\Http\Controllers\AdminVisitAnalyticsController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\ContactFormTrackingController;
 use App\Http\Controllers\PublicMcpController;
 use App\Http\Controllers\ProjectManagementApiController;
 use App\Http\Controllers\SitePreviewController;
@@ -129,6 +132,9 @@ Route::redirect('/contact.html', '/contact', 301);
 Route::post('/contact', [ContactController::class, 'store'])
     ->middleware('throttle:contact')
     ->name('contact.store');
+Route::post('/contact/track', [ContactFormTrackingController::class, 'store'])
+    ->middleware('throttle:60,1')
+    ->name('contact.track');
 Route::get('/privacy', fn () => view('legal-page', ['legal' => config('legal.privacy')]))->name('privacy.show');
 Route::get('/terms', fn () => view('legal-page', ['legal' => config('legal.terms')]))->name('terms.show');
 Route::redirect('/privacy-policy', '/privacy', 301);
@@ -186,6 +192,19 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::get('/profile', [AdminProfileController::class, 'edit'])->name('profile');
         Route::put('/profile', [AdminProfileController::class, 'update'])->name('profile.update');
+
+        Route::middleware('admin.permission:pipeline')->prefix('pipeline')->name('pipeline.')->group(function () {
+            Route::get('/', [AdminLeadController::class, 'index'])->name('index');
+            Route::get('/new', [AdminLeadController::class, 'create'])->name('create');
+            Route::post('/', [AdminLeadController::class, 'store'])->name('store');
+            Route::post('/import-enquiries', [AdminLeadController::class, 'importEnquiries'])->name('import');
+            Route::get('/{lead}', [AdminLeadController::class, 'show'])->name('show');
+            Route::put('/{lead}', [AdminLeadController::class, 'update'])->name('update');
+            Route::patch('/{lead}/stage', [AdminLeadController::class, 'updateStage'])->name('stage');
+            Route::post('/{lead}/notes', [AdminLeadController::class, 'storeNote'])->name('notes.store');
+            Route::patch('/{lead}/snooze', [AdminLeadController::class, 'snooze'])->name('snooze');
+            Route::delete('/{lead}', [AdminLeadController::class, 'destroy'])->name('destroy');
+        });
 
         Route::middleware('admin.permission:site-previews')->prefix('site-previews')->name('site-previews.')->group(function () {
             Route::get('/', [AdminSitePreviewController::class, 'index'])->name('index');
@@ -324,6 +343,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
             ->middleware('admin.permission:activity')->name('visits.index');
         Route::get('/visits/export', [AdminVisitAnalyticsController::class, 'export'])
             ->middleware('admin.permission:activity')->name('visits.export');
+        Route::get('/contact-page', [AdminContactInsightsController::class, 'index'])
+            ->middleware('admin.permission:activity')->name('contact-insights.index');
 
         // Keep named quote sections ahead of the {luxuryQuote} wildcard so
         // values such as "activity" are not treated as invoice IDs.

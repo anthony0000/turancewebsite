@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Mail\ContactMessageReceived;
+use App\Models\ContactFormSession;
 use App\Models\ContactMessage;
+use App\Models\Lead;
+use App\Support\ContactAttribution;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -27,10 +30,11 @@ class ContactController extends Controller
         $serviceTopic = config('contact.service_topics.'.(string) $request->query('service'));
         $anniversaryPromo = app(\App\Support\AnniversaryPromotion::class)->current();
 
+        $selectedTopic = in_array($serviceTopic, config('contact.topics', []), true) ? $serviceTopic : null;
+
         return view('contact', [
-            'selectedTopic' => in_array($serviceTopic, config('contact.topics', []), true)
-                ? $serviceTopic
-                : null,
+            'selectedTopic' => $selectedTopic,
+            'formSessionId' => $this->formSessionFor($request, $selectedTopic),
             'contactContext' => Crypt::encryptString(json_encode([
                 'issued_at' => now()->timestamp,
                 'nonce' => Str::random(32),
@@ -42,6 +46,23 @@ class ContactController extends Controller
     }
 
     public function store(Request $request): JsonResponse|RedirectResponse
+    {
+        $formSession = $this->openFormSession($request->input('form_session'));
+
+        try {
+            return $this->handleSubmission($request, $formSession);
+        } catch (ValidationException $exception) {
+            try {
+                $formSession?->recordServerErrors(array_keys($exception->errors()));
+            } catch (Throwable $trackingException) {
+                report($trackingException);
+            }
+
+            throw $exception;
+        }
+    }
+
+    private function handleSubmission(Request $request, ?ContactFormSession $formSession): JsonResponse|RedirectResponse
     {
         if ($request->filled('company_fax')) {
             return $this->successResponse($request);
@@ -117,6 +138,25 @@ class ContactController extends Controller
         try {
             $contactMessage = ContactMessage::create($messagePayload);
             $storedInDatabase = true;
+
+            // Tracking and pipeline problems must never cost us the enquiry itself.
+            try {
+                $formSession?->forceFill([
+                    'submitted_at' => now(),
+                    'contact_message_id' => $contactMessage->id,
+                    'started_at' => $formSession->started_at ?? now(),
+                    'furthest_section' => 4,
+                    'submit_attempts' => max(1, $formSession->submit_attempts),
+                ])->save();
+            } catch (Throwable $exception) {
+                report($exception);
+            }
+
+            try {
+                Lead::fromContactMessage($contactMessage);
+            } catch (Throwable $exception) {
+                report($exception);
+            }
         } catch (Throwable $exception) {
             report($exception);
 
@@ -168,6 +208,71 @@ class ContactController extends Controller
         }
 
         return $this->successResponse($request);
+    }
+
+    /**
+     * The tracking row for this view of the form. A form shown again after a validation error
+     * keeps its row, so one attempt is one session. Admins, bots and the thank-you view are skipped.
+     */
+    private function formSessionFor(Request $request, ?string $selectedTopic): ?string
+    {
+        if (session('contact_success') || session(config('luxury-quotes.admin.session_key', 'luxury_quote_admin_authenticated'))) {
+            return null;
+        }
+
+        try {
+            if ($existing = $this->openFormSession($request->old('form_session'))) {
+                return $existing->uuid;
+            }
+
+            [$device, $isBot] = ContactAttribution::device($request->userAgent());
+
+            if ($isBot) {
+                return null;
+            }
+
+            $attribution = ContactAttribution::current($request);
+
+            return ContactFormSession::query()->create([
+                'uuid' => (string) Str::uuid(),
+                'visitor_hash' => $this->visitorHash($request),
+                ...$attribution,
+                'entry_path' => ContactAttribution::previousPage($request),
+                'preselected_topic' => $selectedTopic,
+                'device' => $device,
+                'is_bot' => false,
+            ])->uuid;
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return null;
+        }
+    }
+
+    private function openFormSession(mixed $uuid): ?ContactFormSession
+    {
+        if (! is_string($uuid) || ! Str::isUuid($uuid)) {
+            return null;
+        }
+
+        try {
+            return ContactFormSession::query()
+                ->where('uuid', $uuid)
+                ->whereNull('submitted_at')
+                ->where('created_at', '>=', now()->subDay())
+                ->first();
+        } catch (Throwable $exception) {
+            report($exception);
+
+            return null;
+        }
+    }
+
+    private function visitorHash(Request $request): ?string
+    {
+        return $request->hasSession()
+            ? hash_hmac('sha256', $request->session()->getId(), (string) config('app.key'))
+            : null;
     }
 
     private function successResponse(Request $request): JsonResponse|RedirectResponse

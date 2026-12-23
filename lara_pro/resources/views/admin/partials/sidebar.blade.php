@@ -2,6 +2,7 @@
     $homeRoute = match (true) {
         $canInvoices => 'admin.quotes.index',
         $canProposals => 'admin.proposals.index',
+        $canPipeline => 'admin.pipeline.index',
         $canSitePreviews => 'admin.site-previews.index',
         $canStaffContracts => 'admin.staff-contracts.index',
         $canProjects => 'admin.projects.index',
@@ -15,7 +16,9 @@
     $navGroups = [
         '' => [
             [$canInvoices, 'Overview', 'admin.quotes.index', request()->routeIs('admin.quotes.index'), '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'],
+            [$canPipeline, 'Pipeline', 'admin.pipeline.index', $isPipelineWorkspace, '<path d="M3 4h18l-7 8v6l-4 2v-8z"/>'],
             [$canActivity, 'Website visits', 'admin.visits.index', $isVisitAnalytics, '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'],
+            [$canActivity, 'Contact page', 'admin.contact-insights.index', $isContactInsights, '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'],
             [$canActivity, 'Activity', 'admin.quotes.activity', $isQuoteActivity, '<path d="M3 17l6-6 4 4 8-8"/>'],
             [$canInsights, 'Insights', 'admin.quotes.insights', $isQuoteInsights, '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>'],
             [$canPromotion, 'Promotion', 'admin.quotes.promotion', $isQuotePromotion, '<path d="M4 9v6h4l6 5V4L8 9z"/><path d="M18 9.5a4 4 0 0 1 0 5"/>'],

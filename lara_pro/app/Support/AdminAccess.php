@@ -17,6 +17,10 @@ final class AdminAccess
             'label' => 'Invoices',
             'description' => 'View, create, edit, and export invoices.',
         ],
+        'pipeline' => [
+            'label' => 'Sales pipeline',
+            'description' => 'Work website enquiries and other leads through to won or lost, with follow-up dates and deal values.',
+        ],
         'proposals' => [
             'label' => 'Proposals',
             'description' => 'Build, edit, share, and export proposals.',

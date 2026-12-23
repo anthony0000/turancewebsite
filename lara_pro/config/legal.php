@@ -6,7 +6,7 @@ return [
         'eyebrow' => 'Your information, handled carefully',
         'title' => 'Privacy that respects the relationship.',
         'intro' => 'This policy explains what Turance Technologies collects through this website, why we use it and the choices available to you.',
-        'updated' => '12 October 2026',
+        'updated' => '23 December 2026',
         'sections' => [
             [
                 'title' => 'What we collect',
@@ -26,7 +26,7 @@ return [
             ],
             [
                 'title' => 'Cookies and similar technologies',
-                'body' => 'The website uses essential cookies for security, sessions and form functionality. We record basic page visits on the server for aggregate analytics; this does not require an analytics cookie. The cookie prompt saves your choice in your browser so it is not shown on every visit. You can reopen it from Cookie preferences in the footer, and you can also manage cookies in your browser settings.',
+                'body' => 'The website uses essential cookies for security, sessions and form functionality. We record basic page visits on the server for aggregate analytics; this does not require an analytics cookie. On the contact page we also record how a visit reached the site (the referring site, the landing page and any campaign tags in the link), how far through the form it got, and which fields were left incomplete or rejected, so we can improve the form. This records which fields were used, not what you type in them; your answers reach us only when you send the form. If you choose Essential only, or your browser sends a Global Privacy Control signal, your browser does not send these form progress details. The cookie prompt saves your choice in your browser so it is not shown on every visit. You can reopen it from Cookie preferences in the footer, and you can also manage cookies in your browser settings.',
             ],
             [
                 'title' => 'Your choices',

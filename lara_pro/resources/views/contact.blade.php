@@ -70,9 +70,11 @@
                     @endif
 
                     <form class="tn-form" id="project-enquiry-form" action="{{ route('contact.store') }}" method="post"
-                        data-turnstile-required="{{ $turnstileRequired ? 'true' : 'false' }}">
+                        data-turnstile-required="{{ $turnstileRequired ? 'true' : 'false' }}"
+                        @if ($formSessionId ?? null) data-track-url="{{ route('contact.track') }}" @endif>
                         @csrf
                         <input type="hidden" name="contact_context" value="{{ $contactContext }}">
+                        @if ($formSessionId ?? null)<input type="hidden" name="form_session" value="{{ $formSessionId }}">@endif
                         <div class="tn-form__trap" aria-hidden="true">
                             <label for="company-fax">Leave this field empty</label>
                             <input type="text" id="company-fax" name="company_fax" value=""
@@ -265,4 +267,7 @@
     @endif
     <script src="{{ asset('/assets/js/obsidian.js') }}?v=1.2" defer></script>
     <script src="{{ asset('/assets/js/contact-reference.js') }}?v=1.3" defer></script>
+    @if ($formSessionId ?? null)
+        <script src="{{ asset('/assets/js/contact-tracking.js') }}?v=1.0" defer></script>
+    @endif
 @endpush

@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\PageVisit;
+use App\Support\ContactAttribution;
 use App\Support\VisitCountryResolver;
 use Closure;
 use Illuminate\Http\Request;
@@ -15,9 +16,29 @@ class TrackPageVisit
 {
     public function handle(Request $request, Closure $next): Response
     {
+        // First-touch details are needed while the page renders: the contact form reads them.
+        if ($this->isPublicPageRequest($request)) {
+            try {
+                ContactAttribution::capture($request);
+            } catch (Throwable $exception) {
+                report($exception);
+            }
+        }
+
         $response = $next($request);
 
-        if (! $this->shouldTrack($request, $response)) {
+        if (! $this->isPublicPageRequest($request) || ! $this->isHtmlPage($response)) {
+            return $response;
+        }
+
+        try {
+            ContactAttribution::rememberPage($request);
+        } catch (Throwable $exception) {
+            report($exception);
+        }
+
+        // Artisan and the test suite render pages too; only real traffic becomes a visit.
+        if (app()->runningInConsole()) {
             return $response;
         }
 
@@ -58,12 +79,19 @@ class TrackPageVisit
         return $response;
     }
 
-    private function shouldTrack(Request $request, Response $response): bool
+    private function isHtmlPage(Response $response): bool
     {
-        if (app()->runningInConsole()) {
+        if ($response->isRedirection() || $response->getStatusCode() >= 400) {
             return false;
         }
 
+        $contentType = (string) $response->headers->get('Content-Type', '');
+
+        return $contentType === '' || str_contains($contentType, 'text/html');
+    }
+
+    private function isPublicPageRequest(Request $request): bool
+    {
         if (! $request->isMethod('GET') && ! $request->isMethod('HEAD')) {
             return false;
         }
@@ -79,17 +107,7 @@ class TrackPageVisit
 
         $routeName = (string) $request->route()?->getName();
 
-        if (str_starts_with($routeName, 'admin.')) {
-            return false;
-        }
-
-        if ($response->isRedirection() || $response->getStatusCode() >= 400) {
-            return false;
-        }
-
-        $contentType = (string) $response->headers->get('Content-Type', '');
-
-        return $contentType === '' || str_contains($contentType, 'text/html');
+        return ! str_starts_with($routeName, 'admin.');
     }
 
     private function resolvePageGroup(Request $request): string
