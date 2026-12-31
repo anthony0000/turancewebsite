@@ -37,17 +37,23 @@
   });
 
   const manifesto = $("[data-manifesto]");
-  const goldWords = new Set((manifesto?.dataset.manifesto || "").split(" "));
   const words = [];
   if (manifesto && !still) {
-    const copy = manifesto.textContent.trim().split(/\s+/);
+    // Words light up one by one. Chinese has no spaces, so there each character counts as a word.
+    const pattern = /\s+|[\u3400-\u9fff][\u3000-\u303f\uff00-\uffef]*|[^\s\u3400-\u9fff]+/g;
+    const copy = [...manifesto.childNodes].flatMap((node) => (node.textContent.match(pattern) || [])
+      .map((word) => ({ word, gold: node.nodeType === Node.ELEMENT_NODE && node.hasAttribute("data-gold") })));
     manifesto.textContent = "";
-    copy.forEach((word, index) => {
+    copy.forEach(({ word, gold }) => {
+      if (!word.trim()) {
+        manifesto.append(" ");
+        return;
+      }
       const span = document.createElement("span");
-      span.className = goldWords.has(word) ? "tn-word tn-word--gold" : "tn-word";
+      span.className = gold ? "tn-word tn-word--gold" : "tn-word";
       span.textContent = word;
       words.push(span);
-      manifesto.append(span, index < copy.length - 1 ? " " : "");
+      manifesto.append(span);
     });
   }
 
@@ -94,8 +100,8 @@
 
   /* Hero details ----------------------------------------------------------- */
   const slot = $("[data-slot]");
-  const slotWords = ["websites", "mobile apps", "custom software", "SaaS platforms", "brand identities"];
-  if (slot && !still && typeof slot.animate === "function") {
+  const slotWords = JSON.parse(slot?.dataset.slot || "[]");
+  if (slotWords.length > 1 && !still && typeof slot.animate === "function") {
     let current = 0;
     window.setInterval(() => {
       if (paused || document.hidden || window.scrollY > window.innerHeight) return;
@@ -118,7 +124,7 @@
     const time = new Intl.DateTimeFormat("en-GB", {
       timeZone: "Africa/Lagos", hour: "2-digit", minute: "2-digit", second: "2-digit",
     });
-    const updateClock = () => { clock.textContent = `Abuja ${time.format(new Date())} WAT`; };
+    const updateClock = () => { clock.textContent = `${clock.dataset.clock} ${time.format(new Date())} WAT`; };
     updateClock();
     window.setInterval(updateClock, 1000);
   }
@@ -381,11 +387,12 @@
   /* Pause control ----------------------------------------------------------- */
   const pauseButton = $("[data-pause]");
   if (pauseButton && !still) {
+    const pauseLabel = pauseButton.textContent;
     pauseButton.hidden = false;
     pauseButton.addEventListener("click", () => {
       paused = !paused;
       site.classList.toggle("is-paused", paused);
-      pauseButton.textContent = paused ? "Resume motion" : "Pause motion";
+      pauseButton.textContent = paused ? pauseButton.dataset.resumeLabel : pauseLabel;
       lineFields.forEach((sync) => sync());
     });
   }

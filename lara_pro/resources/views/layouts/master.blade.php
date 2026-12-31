@@ -1,29 +1,35 @@
+@use('App\Support\Locales')
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ Locales::setting('hreflang') }}">
 
 <head>
     @php
         $siteUrl = rtrim(config('seo.site_url'), '/');
-        $routeName = optional(request()->route())->getName();
+        $routeName = Locales::routeName();
         $fallbackRoutes = [
             'contact.html' => 'contact.show',
         ];
         $seoRouteName = $routeName ?: ($fallbackRoutes[trim(request()->path(), '/')] ?? 'home');
-        $seoPages = config('seo.pages', []);
-        $pageSeo = $seoPages[$seoRouteName] ?? config('seo.default');
+        $seoPages = Locales::config('seo.pages', []);
+        $pageSeo = $seoPages[$seoRouteName] ?? Locales::config('seo.default');
         $title = html_entity_decode(
-            trim($__env->yieldContent('seo_title', $pageSeo['title'] ?? config('seo.default.title'))),
+            trim($__env->yieldContent('seo_title', $pageSeo['title'] ?? Locales::config('seo.default.title'))),
             ENT_QUOTES | ENT_HTML5,
             'UTF-8'
         );
-        $description = trim($__env->yieldContent('seo_description', $pageSeo['description'] ?? config('seo.default.description')));
+        $description = html_entity_decode(
+            trim($__env->yieldContent('seo_description', $pageSeo['description'] ?? Locales::config('seo.default.description'))),
+            ENT_QUOTES | ENT_HTML5,
+            'UTF-8'
+        );
+        $alternates = array_map(fn (string $path) => $siteUrl.'/'.ltrim($path, '/'), Locales::alternates());
         $image = trim($__env->yieldContent('seo_image', config('seo.image')));
         $robots = trim($__env->yieldContent('seo_robots', 'index, follow, max-image-preview:large'));
         $canonicalOverride = trim($__env->yieldContent('seo_canonical', ''));
-        $canonicalPath = route($pageSeo['route'] ?? 'home', [], false);
+        $canonicalPath = Locales::route($pageSeo['route'] ?? 'home', [], false);
         $canonical = $canonicalOverride ?: $siteUrl.'/'.ltrim($canonicalPath, '/');
-        $keywords = implode(', ', config('seo.keywords', []));
-        $serviceItems = collect(config('seo.service_items', []))->values();
+        $keywords = implode(', ', Locales::config('seo.keywords', []));
+        $serviceItems = collect(Locales::config('seo.service_items', []))->values();
 
         $organization = [
             '@type' => 'Organization',
@@ -40,7 +46,7 @@
             ],
             'image' => config('seo.image'),
             'slogan' => config('seo.tagline'),
-            'description' => config('seo.default.description'),
+            'description' => Locales::config('seo.default.description'),
             'email' => config('seo.email'),
             'telephone' => config('seo.phone'),
             'priceRange' => '$$',
@@ -66,7 +72,7 @@
             'knowsAbout' => $serviceItems->pluck('name')->all(),
             'hasOfferCatalog' => [
                 '@type' => 'OfferCatalog',
-                'name' => 'Digital product and brand services',
+                'name' => __('Digital product and brand services'),
                 'itemListElement' => $serviceItems
                     ->map(fn ($service) => [
                         '@type' => 'Offer',
@@ -74,7 +80,7 @@
                             '@type' => 'Service',
                             'name' => $service['name'],
                             'description' => $service['description'],
-                            'url' => $siteUrl.'/'.ltrim(route($service['route'], [], false), '/'),
+                            'url' => $siteUrl.'/'.ltrim(Locales::route($service['route'], [], false), '/'),
                         ],
                     ])
                     ->all(),
@@ -91,9 +97,9 @@
                 '@id' => $siteUrl.'/#website',
                 'url' => $siteUrl,
                 'name' => config('seo.site_name'),
-                'description' => config('seo.default.description'),
+                'description' => Locales::config('seo.default.description'),
                 'publisher' => ['@id' => $siteUrl.'/#organization'],
-                'inLanguage' => 'en',
+                'inLanguage' => Locales::setting('hreflang'),
             ],
             $organization,
             [
@@ -108,7 +114,7 @@
                     '@type' => 'ImageObject',
                     'url' => $image,
                 ],
-                'inLanguage' => 'en',
+                'inLanguage' => Locales::setting('hreflang'),
             ],
         ];
 
@@ -129,13 +135,13 @@
             $schemaGraph[] = [
                 '@type' => 'ItemList',
                 '@id' => $siteUrl.'/service#services',
-                'name' => 'Turance Technologies services',
+                'name' => __('Turance Technologies services'),
                 'itemListElement' => $serviceItems
                     ->map(fn ($service, $index) => [
                         '@type' => 'ListItem',
                         'position' => $index + 1,
                         'name' => $service['name'],
-                        'url' => $siteUrl.'/'.ltrim(route($service['route'], [], false), '/'),
+                        'url' => $siteUrl.'/'.ltrim(Locales::route($service['route'], [], false), '/'),
                         'description' => $service['description'],
                     ])
                     ->all(),
@@ -143,7 +149,7 @@
         }
 
         $breadcrumbItems = collect([
-            ['name' => 'Home', 'url' => $siteUrl.'/'],
+            ['name' => __('Home'), 'url' => $siteUrl.'/'.ltrim(Locales::route('home', [], false), '/')],
         ]);
 
         if (! empty($pageSeo['parent_route'])) {
@@ -152,7 +158,7 @@
             if ($parentSeo) {
                 $breadcrumbItems->push([
                     'name' => $parentSeo['breadcrumb'] ?? $parentSeo['title'],
-                    'url' => $siteUrl.'/'.ltrim(route($parentSeo['route'], [], false), '/'),
+                    'url' => $siteUrl.'/'.ltrim(Locales::route($parentSeo['route'], [], false), '/'),
                 ]);
             }
         }
@@ -181,9 +187,9 @@
         }
 
         $pageFaqs = match (true) {
-            $seoRouteName === 'home' => config('seo.home_faqs', []),
-            $seoRouteName === 'service.show' => config('seo.services_faqs', []),
-            str_starts_with((string) $seoRouteName, 'services.') => config(
+            $seoRouteName === 'home' => Locales::config('seo.home_faqs', []),
+            $seoRouteName === 'service.show' => Locales::config('seo.services_faqs', []),
+            str_starts_with((string) $seoRouteName, 'services.') => Locales::config(
                 'service-pages.'.\Illuminate\Support\Str::after((string) $seoRouteName, 'services.').'.faqs',
                 []
             ),
@@ -223,9 +229,11 @@
     <meta name="author" content="{{ config('seo.site_name') }}">
     <meta name="theme-color" content="@yield('theme_color', '#071426')">
     <link rel="canonical" href="{{ $canonical }}">
-    <link rel="alternate" hreflang="en" href="{{ $canonical }}">
-    <link rel="alternate" hreflang="x-default" href="{{ $canonical }}">
-    @if ($seoRouteName === 'home')
+    @foreach ($alternates as $locale => $url)
+    <link rel="alternate" hreflang="{{ Locales::supported()[$locale]['hreflang'] }}" href="{{ $url }}">
+    @endforeach
+    <link rel="alternate" hreflang="x-default" href="{{ $alternates[Locales::default()] ?? $canonical }}">
+    @if ($seoRouteName === 'home' && Locales::isDefault())
     <link rel="alternate" type="text/markdown" href="{{ $siteUrl }}/home.md">
     @endif
 
@@ -236,7 +244,12 @@
     <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:image" content="{{ $image }}">
     <meta property="og:image:alt" content="{{ $title }}">
-    <meta property="og:locale" content="{{ config('seo.locale') }}">
+    <meta property="og:locale" content="{{ Locales::setting('og') }}">
+    @foreach (Locales::supported() as $locale => $settings)
+    @if ($alternates && $locale !== Locales::current())
+    <meta property="og:locale:alternate" content="{{ $settings['og'] }}">
+    @endif
+    @endforeach
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $title }}">
@@ -270,6 +283,7 @@
     <link rel="stylesheet" href="{{ asset('/assets/css/public-menu.css') }}?v=1.7">
     <link rel="stylesheet" href="{{ asset('/assets/css/preferred-source.css') }}?v=1.0">
     <link rel="stylesheet" href="{{ asset('/assets/css/cookie-consent.css') }}?v=1.4">
+    <link rel="stylesheet" href="{{ asset('/assets/css/languages.css') }}?v=1.0">
 </head>
 
 <body class="{{ $minimalPage ? 'tt-minimal-page' : 'page-wrapper wt-magic-cursor' }} @yield('body_class')">
@@ -286,7 +300,7 @@
 
                             <!-- logo -->
                             <div class="wt-header-logo">
-                                <a href="{{ route('home') }}">
+                                <a href="{{ Locales::route('home') }}">
                                     <img src="{{ asset('/assets/img/logo/logo.png') }}"
                                         alt="Turance Technologies">
                                 </a>
@@ -311,7 +325,7 @@
                             <div class="d-none">
                                 <nav class="wt-main-menu-content">
                                     <ul>
-                                        <li class="has-dropdown"><a href="{{ route('home') }}">Home</a>
+                                        <li class="has-dropdown"><a href="{{ Locales::route('home') }}">Home</a>
                                             <div class="wt-submenu submenu dark has-homemenu">
                                                 <div
                                                     class="row gx-6 row-cols-1 row-cols-md-1 row-cols-lg-2 row-cols-xl-3">
@@ -321,12 +335,12 @@
                                                                 alt="Turance Technologies homepage preview">
                                                             <div class="homemenu-btn">
                                                                 <a class="menu-btn show-1"
-                                                                    href="{{ route('home') }}">View Page</a>
+                                                                    href="{{ Locales::route('home') }}">View Page</a>
                                                             </div>
                                                         </div>
                                                         <div class="homemenu-content text-center">
                                                             <h4 class="homemenu-title">
-                                                                <a href="{{ route('home') }}">Home 01</a>
+                                                                <a href="{{ Locales::route('home') }}">Home 01</a>
                                                             </h4>
                                                         </div>
                                                     </div>
@@ -336,13 +350,13 @@
                                                                 alt="Website design preview">
                                                             <div class="homemenu-btn">
                                                                 <a class="menu-btn show-1"
-                                                                    href="{{ route('services.web') }}">View
+                                                                    href="{{ Locales::route('services.web') }}">View
                                                                     Page</a>
                                                             </div>
                                                         </div>
                                                         <div class="homemenu-content text-center">
                                                             <h4 class="homemenu-title">
-                                                                <a href="{{ route('services.web') }}">Website Design</a>
+                                                                <a href="{{ Locales::route('services.web') }}">Website Design</a>
                                                             </h4>
                                                         </div>
                                                     </div>
@@ -352,13 +366,13 @@
                                                                 alt="Mobile and SaaS product preview">
                                                             <div class="homemenu-btn">
                                                                 <a class="menu-btn show-1"
-                                                                    href="{{ route('services.mobile') }}">View
+                                                                    href="{{ Locales::route('services.mobile') }}">View
                                                                     Page</a>
                                                             </div>
                                                         </div>
                                                         <div class="homemenu-content text-center">
                                                             <h4 class="homemenu-title">
-                                                                <a href="{{ route('services.mobile') }}">Mobile Products</a>
+                                                                <a href="{{ Locales::route('services.mobile') }}">Mobile Products</a>
                                                             </h4>
                                                         </div>
                                                     </div>
@@ -368,38 +382,38 @@
                                                                 alt="Brand identity preview">
                                                             <div class="homemenu-btn">
                                                                 <a class="menu-btn show-1"
-                                                                    href="{{ route('services.branding') }}">View
+                                                                    href="{{ Locales::route('services.branding') }}">View
                                                                     Page</a>
                                                             </div>
                                                         </div>
                                                         <div class="homemenu-content text-center">
                                                             <h4 class="homemenu-title">
-                                                                <a href="{{ route('services.branding') }}">Brand Identity</a>
+                                                                <a href="{{ Locales::route('services.branding') }}">Brand Identity</a>
                                                             </h4>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </li>
-                                        <li class="has-dropdown"><a href="{{ route('service.show') }}">services</a>
+                                        <li class="has-dropdown"><a href="{{ Locales::route('service.show') }}">services</a>
                                             <ul class="submenu dark wt-submenu">
-                                                <li><a href="{{ route('service.show') }}">all services</a></li>
-                                                <li><a href="{{ route('services.web') }}">website design</a></li>
-                                                <li><a href="{{ route('services.mobile') }}">mobile apps</a></li>
-                                                <li><a href="{{ route('services.saas') }}">saas products</a></li>
-                                                <li><a href="{{ route('services.branding') }}">branding</a></li>
+                                                <li><a href="{{ Locales::route('service.show') }}">all services</a></li>
+                                                <li><a href="{{ Locales::route('services.web') }}">website design</a></li>
+                                                <li><a href="{{ Locales::route('services.mobile') }}">mobile apps</a></li>
+                                                <li><a href="{{ Locales::route('services.saas') }}">saas products</a></li>
+                                                <li><a href="{{ Locales::route('services.branding') }}">branding</a></li>
                                             </ul>
                                         </li>
-                                        <li class="has-dropdown"><a href="{{ route('home') }}#about">Company</a>
+                                        <li class="has-dropdown"><a href="{{ Locales::route('home') }}#about">Company</a>
                                             <ul class="submenu dark wt-submenu">
-                                                <li><a href="{{ route('home') }}#about">about</a></li>
-                                                <li><a href="{{ route('home') }}#work">selected work</a></li>
-                                                <li><a href="{{ route('home') }}#perspectives">client perspectives</a></li>
-                                                <li><a href="{{ route('service.show') }}#service-pricing">pricing</a></li>
-                                                <li><a href="{{ route('home') }}#faq">faq</a></li>
+                                                <li><a href="{{ Locales::route('home') }}#about">about</a></li>
+                                                <li><a href="{{ Locales::route('home') }}#work">selected work</a></li>
+                                                <li><a href="{{ Locales::route('home') }}#perspectives">client perspectives</a></li>
+                                                <li><a href="{{ Locales::route('service.show') }}#service-pricing">pricing</a></li>
+                                                <li><a href="{{ Locales::route('home') }}#faq">faq</a></li>
                                             </ul>
                                         </li>
-                                        <li><a href="{{ route('contact.show') }}">Contact</a></li>
+                                        <li><a href="{{ Locales::route('contact.show') }}">Contact</a></li>
                                     </ul>
                                 </nav>
                             </div>
@@ -427,7 +441,7 @@
 
                             <!-- button -->
                             <div class="wt-header-buton icon_main d-none d-sm-block">
-                                <a class="wt-header-btn" href="{{ route('contact.show') }}">Inquiries
+                                <a class="wt-header-btn" href="{{ Locales::route('contact.show') }}">Inquiries
                                     <span class="icon_box">
                                         <i class="icon_first fa-regular fa-arrow-right"></i>
                                         <i class="icon_second fa-regular fa-arrow-right"></i>
@@ -446,12 +460,12 @@
 
     @if ($minimalPage)
         @yield('content')
-        @if (request()->routeIs('service.show', 'services.*'))
-            <aside class="tt-mobile-sales-bar" aria-label="Project enquiry shortcuts" data-mobile-sales-bar>
+        @if (Locales::routeIs('service.show', 'services.*'))
+            <aside class="tt-mobile-sales-bar" aria-label="{{ __('Project enquiry shortcuts') }}" data-mobile-sales-bar>
                 <a href="{{ config('seo.whatsapp_url') }}" target="_blank" rel="noopener noreferrer"
                     data-conversion="mobile_sales_whatsapp">WhatsApp</a>
-                <a href="{{ route('contact.show') }}"
-                    data-conversion="mobile_sales_quote">Get an estimate
+                <a href="{{ Locales::route('contact.show') }}"
+                    data-conversion="mobile_sales_quote">{{ __('Get an estimate') }}
                     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" /></svg>
                 </a>
             </aside>
@@ -470,12 +484,12 @@
 
     <aside class="tt-cookie-prompt" data-cookie-prompt aria-labelledby="tt-cookie-title" aria-describedby="tt-cookie-description" hidden>
         <div class="tt-cookie-prompt__copy">
-            <strong id="tt-cookie-title">Your privacy matters</strong>
-            <p id="tt-cookie-description">We use essential cookies for site functions. We also record basic page activity to improve the website. <a href="{{ route('privacy.show') }}">Read our privacy policy</a>.</p>
+            <strong id="tt-cookie-title">{{ __('Your privacy matters') }}</strong>
+            <p id="tt-cookie-description">{{ Locales::link('We use essential cookies for site functions. We also record basic page activity to improve the website. [Read our privacy policy].', Locales::route('privacy.show')) }}</p>
         </div>
         <div class="tt-cookie-prompt__actions">
-            <button type="button" data-cookie-choice="essential">Essential only</button>
-            <button type="button" data-cookie-choice="accepted">Accept cookies</button>
+            <button type="button" data-cookie-choice="essential">{{ __('Essential only') }}</button>
+            <button type="button" data-cookie-choice="accepted">{{ __('Accept cookies') }}</button>
         </div>
     </aside>
 
@@ -517,7 +531,7 @@
             <div class="wt-offcanvas-2-left left-box">
                 <div class="wt-offcanvas-2-left-wrap d-flex justify-content-between align-items-center">
                     <div class="wtoffcanvas__logo">
-                        <a class="logo-1" href="{{ route('home') }}"><img
+                        <a class="logo-1" href="{{ Locales::route('home') }}"><img
                                 src="{{ asset('/assets/img/logo/logo.png') }}" alt="Turance Technologies"></a>
                     </div>
                     <div class="wt-offcanvas-2-close d-md-none text-end">
@@ -657,7 +671,7 @@
     <script src="{{ asset('/assets/js/wt-cursor.js') }}"></script>
     @endunless
     @stack('scripts')
-    <script src="{{ asset('/assets/js/public-menu.js') }}?v=1.1" defer></script>
+    <script src="{{ asset('/assets/js/public-menu.js') }}?v=1.2" defer></script>
     <script src="{{ asset('/assets/js/cookie-consent.js') }}?v=1.0" defer></script>
     <script src="{{ asset('/assets/js/webmcp.js') }}?v=1.0" defer></script>
 </body>

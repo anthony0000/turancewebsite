@@ -23,14 +23,16 @@ use App\Http\Controllers\PublicMcpController;
 use App\Http\Controllers\ProjectManagementApiController;
 use App\Http\Controllers\SitePreviewController;
 use App\Http\Middleware\EnsureLuxuryQuoteAdminAuthenticated;
+use App\Http\Middleware\SetPublicLocale;
 use App\Support\AdminAccess;
+use App\Support\Locales;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 
 Route::get('/sitemap.xml', function () {
     $siteUrl = rtrim(config('seo.site_url'), '/');
     $pages = collect(config('seo.pages'))
-        ->map(function (array $page) use ($siteUrl) {
+        ->flatMap(function (array $page) use ($siteUrl) {
             $viewPath = isset($page['view'])
                 ? resource_path('views/'.str_replace('.', '/', $page['view']).'.blade.php')
                 : null;
@@ -41,18 +43,24 @@ Route::get('/sitemap.xml', function () {
                 $page['route'] === 'contact.show' ? config_path('contact.php') : null,
                 in_array($page['route'], ['privacy.show', 'terms.show'], true) ? config_path('legal.php') : null,
             ], fn ($path) => $path && is_file($path));
-            $modifiedTimestamp = collect($contentFiles)
-                ->map(fn ($path) => filemtime($path))
-                ->filter()
-                ->max();
-            $modifiedAt = $modifiedTimestamp ? date('Y-m-d', $modifiedTimestamp) : null;
+            $urls = collect(config('locales.supported'))
+                ->map(fn (array $settings, string $locale): string => $siteUrl.'/'.ltrim(Locales::route($page['route'], [], false, $locale), '/'));
 
-            return array_filter([
-                'loc' => $siteUrl.'/'.ltrim(route($page['route'], [], false), '/'),
-                'lastmod' => $modifiedAt,
-                'changefreq' => $page['changefreq'] ?? 'monthly',
-                'priority' => $page['priority'] ?? '0.7',
-            ], fn ($value) => $value !== null);
+            return $urls->map(function (string $url, string $locale) use ($page, $contentFiles, $urls) {
+                $modifiedTimestamp = collect([...$contentFiles, lang_path($locale.'.json')])
+                    ->filter(fn (string $path): bool => is_file($path))
+                    ->map(fn (string $path): int|false => filemtime($path))
+                    ->filter()
+                    ->max();
+
+                return array_filter([
+                    'loc' => $url,
+                    'alternates' => $urls->all(),
+                    'lastmod' => $modifiedTimestamp ? date('Y-m-d', $modifiedTimestamp) : null,
+                    'changefreq' => $page['changefreq'] ?? 'monthly',
+                    'priority' => $page['priority'] ?? '0.7',
+                ], fn ($value) => $value !== null);
+            })->values();
         })
         ->unique('loc')
         ->values();
@@ -77,39 +85,64 @@ Route::get('/llms.txt', function () {
 Route::get('/.well-known/mcp/server-card.json', [PublicMcpController::class, 'card'])->name('mcp.card');
 Route::post('/mcp', [PublicMcpController::class, 'handle'])->name('mcp.handle');
 
-Route::get('/', function (Request $request) {
-    $links = '<'.rtrim(config('seo.site_url'), '/').'/llms.txt>; rel="describedby"; type="text/plain", '
-        .'<'.rtrim(config('seo.site_url'), '/').'/home.md>; rel="alternate"; type="text/markdown"';
+// Pages every language has. English keeps the plain addresses and names (/about, about.show);
+// the others are prefixed (/fr/about, fr.about.show). Link to them with Locales::route().
+$translatedPages = function (): void {
+    Route::get('/', function (Request $request) {
+        $links = '<'.rtrim(config('seo.site_url'), '/').'/llms.txt>; rel="describedby"; type="text/plain", '
+            .'<'.rtrim(config('seo.site_url'), '/').'/home.md>; rel="alternate"; type="text/markdown"';
 
-    if ($request->accepts('text/markdown') && ! $request->accepts('text/html')) {
-        return response()->view('seo.home-markdown')
-            ->header('Content-Type', 'text/markdown; charset=UTF-8')
+        // The Markdown version exists in English only.
+        if (! Locales::isDefault()) {
+            return response()->view('index');
+        }
+
+        if ($request->accepts('text/markdown') && ! $request->accepts('text/html')) {
+            return response()->view('seo.home-markdown')
+                ->header('Content-Type', 'text/markdown; charset=UTF-8')
+                ->header('Vary', 'Accept')
+                ->header('Link', $links);
+        }
+
+        return response()->view('index')
             ->header('Vary', 'Accept')
             ->header('Link', $links);
-    }
+    })->name('home');
+    Route::view('/about', 'about')->name('about.show');
+    Route::get('/work/{slug}', function (string $slug) {
+        $project = Locales::config('portfolio.projects')[$slug] ?? null;
+        abort_unless($project, 404);
 
-    return response()->view('index')
-        ->header('Vary', 'Accept')
-        ->header('Link', $links);
-})->name('home');
+        return view('project-detail', ['project' => $project]);
+    })->name('work.show');
+    Route::view('/service', 'services-overview')->name('service.show');
+    Route::view('/single/web', 'service-detail')->name('services.web');
+    Route::view('/single/mobile', 'service-detail')->name('services.mobile');
+    Route::view('/single/saas', 'service-detail')->name('services.saas');
+    Route::view('/single/branding', 'service-detail')->name('services.branding');
+    Route::get('/contact', [ContactController::class, 'show'])->name('contact.show');
+    Route::post('/contact', [ContactController::class, 'store'])
+        ->middleware('throttle:contact')
+        ->name('contact.store');
+    Route::get('/privacy', fn () => view('legal-page', ['legal' => Locales::config('legal.privacy')]))->name('privacy.show');
+    Route::get('/terms', fn () => view('legal-page', ['legal' => Locales::config('legal.terms')]))->name('terms.show');
+};
+
+foreach (array_keys(config('locales.supported')) as $locale) {
+    $isDefault = $locale === config('locales.default');
+
+    Route::middleware(SetPublicLocale::class.':'.$locale)
+        ->prefix($isDefault ? '' : $locale)
+        ->name($isDefault ? '' : $locale.'.')
+        ->group($translatedPages);
+}
+
 Route::get('/home.md', fn () => response()->view('seo.home-markdown')
     ->header('Content-Type', 'text/markdown; charset=UTF-8'))->name('seo.home-markdown');
-Route::view('/about', 'about')->name('about.show');
-Route::get('/work/{slug}', function (string $slug) {
-    $project = config('portfolio.projects')[$slug] ?? null;
-    abort_unless($project, 404);
-
-    return view('project-detail', ['project' => $project]);
-})->name('work.show');
-Route::view('/service', 'services-overview')->name('service.show');
 Route::redirect('/index.htm', '/', 301);
 Route::redirect('/index.html', '/', 301);
 Route::redirect('/service.html', '/service', 301);
 
-Route::view('/single/web', 'service-detail')->name('services.web');
-Route::view('/single/mobile', 'service-detail')->name('services.mobile');
-Route::view('/single/saas', 'service-detail')->name('services.saas');
-Route::view('/single/branding', 'service-detail')->name('services.branding');
 Route::redirect('/single-service.html', '/single/web', 301);
 
 // Preserve links from the previous static site without publishing duplicate pages.
@@ -127,16 +160,10 @@ Route::redirect('/portfolio-list.html', '/#work', 301);
 Route::redirect('/portfolio-single.html', '/#work', 301);
 Route::redirect('/faq.html', '/#faq', 301);
 
-Route::get('/contact', [ContactController::class, 'show'])->name('contact.show');
 Route::redirect('/contact.html', '/contact', 301);
-Route::post('/contact', [ContactController::class, 'store'])
-    ->middleware('throttle:contact')
-    ->name('contact.store');
 Route::post('/contact/track', [ContactFormTrackingController::class, 'store'])
     ->middleware('throttle:60,1')
     ->name('contact.track');
-Route::get('/privacy', fn () => view('legal-page', ['legal' => config('legal.privacy')]))->name('privacy.show');
-Route::get('/terms', fn () => view('legal-page', ['legal' => config('legal.terms')]))->name('terms.show');
 Route::redirect('/privacy-policy', '/privacy', 301);
 Route::redirect('/terms-of-service', '/terms', 301);
 Route::redirect('/terms-and-conditions', '/terms', 301);

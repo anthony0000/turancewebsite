@@ -34,6 +34,21 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  const languageMenu = document.querySelector("[data-language-menu]");
+  if (languageMenu) {
+    document.addEventListener("click", (event) => {
+      if (!languageMenu.contains(event.target)) languageMenu.open = false;
+    });
+    languageMenu.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !languageMenu.contains(event.relatedTarget)) languageMenu.open = false;
+    });
+    languageMenu.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !languageMenu.open) return;
+      languageMenu.open = false;
+      languageMenu.querySelector("summary").focus();
+    });
+  }
+
   const trigger = document.querySelector("[data-menu-open]");
   const closeButton = document.querySelector("[data-menu-close]");
   const panel = document.querySelector("[data-mobile-navigation]");
@@ -42,6 +57,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!trigger || !closeButton || !panel || !backdrop || !curtain) return;
 
   const focusableSelector = "a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])";
+  const openLabel = trigger.getAttribute("aria-label");
+  const closeLabel = trigger.dataset.closeLabel || openLabel;
   let previousFocus = null;
 
   function setOpen(open, restoreFocus = true) {
@@ -54,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
     panel.inert = !open;
     panel.setAttribute("aria-hidden", String(!open));
     trigger.setAttribute("aria-expanded", String(open));
-    trigger.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    trigger.setAttribute("aria-label", open ? closeLabel : openLabel);
     document.body.classList.toggle("tt-menu-open", open);
 
     if (open) {

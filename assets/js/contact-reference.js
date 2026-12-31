@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", function () {
     button.setAttribute("aria-busy", "true");
     const label = button.querySelector(":scope > span");
     if (label) {
-      label.textContent = "Sending enquiry";
+      label.textContent = button.dataset.sendingLabel;
     }
   });
 });

@@ -4,6 +4,7 @@ return [
     'web' => [
         'accent' => '#4a5fe6',
         'name' => 'Web Development',
+        'name_in_sentence' => 'web development',
         'eyebrow' => 'Web experiences',
         'title' => 'Websites engineered to earn attention and turn it into action.',
         'lead' => 'We design and build distinctive, fast and conversion-focused websites for organisations that need their digital presence to carry real commercial weight.',
@@ -49,6 +50,7 @@ return [
     'mobile' => [
         'accent' => '#2f8f9d',
         'name' => 'Mobile Development',
+        'name_in_sentence' => 'mobile development',
         'eyebrow' => 'Mobile products',
         'title' => 'Mobile experiences people understand from the first tap.',
         'lead' => 'We turn product ideas and operational needs into focused mobile applications with thoughtful journeys, dependable engineering and room to evolve.',
@@ -93,6 +95,7 @@ return [
     'saas' => [
         'accent' => '#b0567a',
         'name' => 'SaaS Development',
+        'name_in_sentence' => 'SaaS development',
         'eyebrow' => 'Scalable platforms',
         'title' => 'SaaS products that make complicated work feel controlled.',
         'lead' => 'We shape and build digital platforms around real workflows—bringing product strategy, interface clarity and scalable engineering into one coherent system.',
@@ -138,6 +141,7 @@ return [
     'branding' => [
         'accent' => '#d08a3c',
         'name' => 'Branding & Identity',
+        'name_in_sentence' => 'branding & identity',
         'eyebrow' => 'Brand systems',
         'title' => 'Make your brand unmistakable.',
         'lead' => 'We create strategic identities that help ambitious businesses earn recognition, communicate with clarity and show up with confidence.',

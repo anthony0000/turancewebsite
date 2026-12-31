@@ -1,0 +1,60 @@
+/* Language switcher and per-language type settings. Loaded on every public page. */
+.tn-language { position: relative; flex: none; font: 500 15px/1 Urbanist, Arial, sans-serif; }
+.tn-language summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; cursor: pointer; list-style: none; white-space: nowrap; }
+.tn-language summary::-webkit-details-marker { display: none; }
+.tn-language summary svg { width: 10px; height: 7px; fill: none; stroke: #d8b273; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.5; transition: transform .3s; }
+.tn-language[open] summary svg { transform: rotate(180deg); }
+.tn-language ul {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 60;
+  min-width: 168px;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  background: #101016;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  color: #f6f1e7;
+  list-style: none;
+}
+.tn-language li { margin: 0; padding: 0; }
+.tn-language li a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 14px; border-radius: 8px; color: inherit; text-decoration: none; transition: background-color .2s, color .2s; }
+.tn-language li a:hover { background: rgba(216, 178, 115, .14); color: #f6e3b8; }
+.tn-language li a[aria-current] { color: #d8b273; }
+.tn-language li a[aria-current]::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.tt-header .tn-language summary { color: #111110; }
+.tt-header .tn-language summary svg { stroke: #9b7238; }
+
+/* On small screens the menu drawer carries the switcher. */
+@media (max-width: 900px) { .tn-header .tn-language { display: none; } }
+@media (max-width: 950px) { .tt-header .tn-language { display: none; } }
+/* Longer French and Spanish labels need the room between the menu breakpoint and wide screens. */
+@media (max-width: 1240px) {
+  .tn-header .tn-nav { gap: 22px; }
+  .tn-header .tn-wrap { gap: 22px; }
+}
+
+.tn-languages { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; }
+.tn-drawer .tn-languages a { padding: 8px 0; border-bottom: 1px solid transparent; color: var(--drawer-muted); transition: color .3s, border-color .3s; }
+.tn-drawer .tn-languages a:hover { color: var(--drawer-gold-1); }
+.tn-drawer .tn-languages a[aria-current] { border-color: var(--drawer-gold-2); color: var(--drawer-ink); }
+
+.tt-legal-note--translation { margin: 0 0 32px; }
+.tt-legal-note--translation a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Chinese: the tight Latin tracking makes characters collide, and full-height glyphs need more leading. */
+:lang(zh) :is(h1, h2, h3, p, .tn-drawer__label, .tn-word) { letter-spacing: 0 !important; }
+.tn-page:lang(zh) :is(h1, h2, h3) { line-height: 1.22 !important; }
+/* Lines may break between any two characters, so keep the gold phrase together. */
+.tn-page:lang(zh) :is(h1, h2) .tn-gold { display: inline-block; }
+.tn-page:lang(zh) .tn-manifesto__copy { line-height: 1.4; }
+.tn-page:lang(zh) .tn-letter { padding-inline: 0; margin-inline: 0; }
+/* Brand and project names keep their own tracking. */
+.tn-page:lang(zh) .tn-case-hero h1 { letter-spacing: -.045em !important; }
+
+/* The closing headline is one long word in French and Spanish; fit it to a phone. */
+@media (max-width: 560px) {
+  .tn-page:is(:lang(fr), :lang(es)) .tn-home .tn-contact h2 { font-size: min(14.5vw, 84px); }
+}

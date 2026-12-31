@@ -3,6 +3,7 @@
 return [
     'privacy' => [
         'type' => 'Privacy policy',
+        'read_label' => 'Read the privacy policy',
         'eyebrow' => 'Your information, handled carefully',
         'title' => 'Privacy that respects the relationship.',
         'intro' => 'This policy explains what Turance Technologies collects through this website, why we use it and the choices available to you.',
@@ -40,6 +41,7 @@ return [
     ],
     'terms' => [
         'type' => 'Terms of use',
+        'read_label' => 'Read the terms of use',
         'eyebrow' => 'A clear basis for working together',
         'title' => 'The useful details, in plain language.',
         'intro' => 'These terms apply to your use of this website. A separate written proposal or service agreement will govern any project we accept.',

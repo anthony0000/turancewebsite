@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Models\PageVisit;
 use App\Support\ContactAttribution;
+use App\Support\Locales;
 use App\Support\VisitCountryResolver;
 use Closure;
 use Illuminate\Http\Request;
@@ -112,7 +113,8 @@ class TrackPageVisit
 
     private function resolvePageGroup(Request $request): string
     {
-        $routeName = (string) $request->route()?->getName();
+        // Translations of a page count towards the same group.
+        $routeName = Locales::routeName($request);
 
         return match (true) {
             $routeName === 'home' => 'Landing',

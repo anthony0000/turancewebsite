@@ -7,6 +7,7 @@ use App\Models\ContactFormSession;
 use App\Models\ContactMessage;
 use App\Models\Lead;
 use App\Support\ContactAttribution;
+use App\Support\Locales;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\JsonResponse;
@@ -91,7 +92,7 @@ class ContactController extends Controller
                 strtoupper($submittedPromoCode),
             )) {
                 throw ValidationException::withMessages([
-                    'promo_code' => 'That promo code is not valid or the offer has ended.',
+                    'promo_code' => __('That promo code is not valid or the offer has ended.'),
                 ]);
             }
 
@@ -104,13 +105,13 @@ class ContactController extends Controller
 
         if (! $this->hasValidFormContext($validated['contact_context'])) {
             throw ValidationException::withMessages([
-                'message' => 'Please refresh the page and try sending your enquiry again.',
+                'message' => __('Please refresh the page and try sending your enquiry again.'),
             ]);
         }
 
         if (! $this->passesTurnstile($request)) {
             throw ValidationException::withMessages([
-                'cf-turnstile-response' => 'We could not verify this submission. Please try again.',
+                'cf-turnstile-response' => __('We could not verify this submission. Please try again.'),
             ]);
         }
 
@@ -194,7 +195,7 @@ class ContactController extends Controller
         if (! $storedInDatabase && ! $mailDelivered) {
             Cache::forget($deduplicationKey);
 
-            $errorMessage = 'We could not send your message right now. Please try again in a moment.';
+            $errorMessage = __('We could not send your message right now. Please try again in a moment.');
 
             if ($request->expectsJson() || $request->ajax()) {
                 return response()->json([
@@ -277,7 +278,7 @@ class ContactController extends Controller
 
     private function successResponse(Request $request): JsonResponse|RedirectResponse
     {
-        $successMessage = (string) config(
+        $successMessage = (string) Locales::config(
             'contact.success_message',
             'Thanks for reaching out. We have received your message and will get back to you shortly.'
         );
@@ -288,8 +289,7 @@ class ContactController extends Controller
             ]);
         }
 
-        return redirect()
-            ->route('contact.show')
+        return redirect(Locales::route('contact.show'))
             ->with('contact_success', $successMessage);
     }
 

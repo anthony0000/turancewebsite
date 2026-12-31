@@ -1,3 +1,4 @@
+@use('App\Support\Locales')
 @extends('layouts.master')
 
 @section('minimal_page', 'true')
@@ -12,7 +13,7 @@
 @section('content')
     @php($warning = $legal['warning'] ?? null)
 
-    <a class="tt-skip-link" href="#main-content">Skip to main content</a>
+    <a class="tt-skip-link" href="#main-content">{{ __('Skip to main content') }}</a>
 
     <main class="tt-reference-home tt-legal-page" id="main-content">
         <x-home.header />
@@ -21,10 +22,10 @@
             <div class="tt-legal-hero__geometry" aria-hidden="true"><i></i><i></i><i></i><span>TT / {{ $legal['type'] }}</span></div>
             <div class="tt-section__inner tt-legal-hero__inner">
                 <div class="tt-legal-hero__topline">
-                    <nav class="tt-legal-breadcrumb" aria-label="Breadcrumb">
-                        <a href="{{ route('home') }}">Home</a><span>/</span><span>Legal</span><span>/</span><span aria-current="page">{{ $legal['type'] }}</span>
+                    <nav class="tt-legal-breadcrumb" aria-label="{{ __('Breadcrumb') }}">
+                        <a href="{{ Locales::route('home') }}">{{ __('Home') }}</a><span>/</span><span>{{ __('Legal') }}</span><span>/</span><span aria-current="page">{{ $legal['type'] }}</span>
                     </nav>
-                    <span class="tt-legal-hero__document-label">Turance policy document</span>
+                    <span class="tt-legal-hero__document-label">{{ __('Turance policy document') }}</span>
                 </div>
 
                 <div class="tt-legal-hero__layout">
@@ -34,22 +35,22 @@
                         <p class="tt-legal-hero__intro">{{ $legal['intro'] }}</p>
                     </div>
 
-                    <aside class="tt-legal-hero__summary" aria-label="Document information">
+                    <aside class="tt-legal-hero__summary" aria-label="{{ __('Document information') }}">
                         <div class="tt-legal-hero__status">
-                            <span>Document status</span>
-                            <strong><i aria-hidden="true"></i>Current</strong>
+                            <span>{{ __('Document status') }}</span>
+                            <strong><i aria-hidden="true"></i>{{ __('Current') }}</strong>
                         </div>
                         <dl>
                             <div>
-                                <dt>Last updated</dt>
-                                <dd>{{ $legal['updated'] }}</dd>
+                                <dt>{{ __('Last updated') }}</dt>
+                                <dd>{{ Locales::date($legal['updated']) }}</dd>
                             </div>
                             <div>
-                                <dt>Policy sections</dt>
+                                <dt>{{ __('Policy sections') }}</dt>
                                 <dd>{{ str_pad(count($legal['sections']), 2, '0', STR_PAD_LEFT) }}</dd>
                             </div>
                         </dl>
-                        <a href="#legal-section-1">Read the {{ strtolower($legal['type']) }}
+                        <a href="#legal-section-1">{{ $legal['read_label'] }}
                             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M5 12l5 5 5-5" /></svg>
                         </a>
                     </aside>
@@ -75,10 +76,10 @@
             </section>
         @endif
 
-        <section class="tt-legal-content tt-section" aria-label="{{ $legal['type'] }} details">
+        <section class="tt-legal-content tt-section" aria-label="{{ $legal['type'] }}">
             <div class="tt-section__inner tt-legal-content__inner">
                 <aside class="tt-legal-index">
-                    <span>On this page</span>
+                    <span>{{ __('On this page') }}</span>
                     <ol>
                         @foreach ($legal['sections'] as $section)
                             @php($sectionId = $section['id'] ?? 'legal-section-'.$loop->iteration)
@@ -87,6 +88,9 @@
                     </ol>
                 </aside>
                 <article class="tt-legal-article">
+                    @unless (Locales::isDefault())
+                        <p class="tt-legal-note tt-legal-note--translation">{{ Locales::link('This translation is provided for convenience. If it differs from the [English version], the English version applies.', Locales::alternates()['en']) }}</p>
+                    @endunless
                     @foreach ($legal['sections'] as $section)
                         @php($sectionId = $section['id'] ?? 'legal-section-'.$loop->iteration)
                         <section id="{{ $sectionId }}" class="tt-legal-section" aria-labelledby="legal-section-title-{{ $loop->iteration }}">
@@ -97,7 +101,7 @@
                             </div>
                         </section>
                     @endforeach
-                    <p class="tt-legal-note">This page is general website information, not a substitute for advice about your particular circumstances.</p>
+                    <p class="tt-legal-note">{{ __('This page is general website information, not a substitute for advice about your particular circumstances.') }}</p>
                 </article>
             </div>
         </section>
@@ -105,10 +109,10 @@
         <section class="tt-legal-cta" aria-labelledby="legal-cta-title">
             <div class="tt-section__inner tt-legal-cta__inner">
                 <div>
-                    <span class="tt-section-heading__eyebrow"><i aria-hidden="true"></i>Questions?</span>
-                    <h2 id="legal-cta-title">Need to talk something through?</h2>
+                    <span class="tt-section-heading__eyebrow"><i aria-hidden="true"></i>{{ __('Questions?') }}</span>
+                    <h2 id="legal-cta-title">{{ __('Need to talk something through?') }}</h2>
                 </div>
-                <a class="tt-primary-button" href="{{ route('contact.show') }}">Contact our team <i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" /></svg></i></a>
+                <a class="tt-primary-button" href="{{ Locales::route('contact.show') }}">{{ __('Contact our team') }} <i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5" /></svg></i></a>
             </div>
         </section>
 
